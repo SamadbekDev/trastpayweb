@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://trustbank.uz"),
   title: {
-    default: "ЧАБ «Трастбанк» — Частный акционерный банк Узбекистана",
+    default: "ЧАБ «Трастбанк» — Частный акционерный банк Узбекистана.",
     template: "%s | ЧАБ «Трастбанк»",
   },
   description:
