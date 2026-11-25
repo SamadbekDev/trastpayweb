@@ -8,24 +8,46 @@ import NewsGrid from "@/components/NewsGrid";
 import LoanCalculator from "@/components/LoanCalculator";
 import Trastpay from "@/components/Trastpay";
 import SectionSpacer from "@/components/SectionSpacer";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import { HomePageConfig } from "@/types/pageConfig";
 
 export default function HomeContent({ config }: { config: HomePageConfig }) {
   return (
     <div className="bg-[#FAFAFA]">
+      {/* Above-the-fold Hero: never deferred or hidden so LCP paints immediately */}
       <Hero config={config.hero} />
       <SectionSpacer />
-      <ProductGrid config={config.products} />
+
+      {/* ProductGrid may sit near the fold on tall desktops: animate gently without content-visibility */}
+      <ScrollReveal>
+        <ProductGrid config={config.products} />
+      </ScrollReveal>
       <SectionSpacer />
-      <CurrencyConverter config={config.currency} />
+
+      {/* Strictly below-the-fold sections: refined scroll entrance + deferred offscreen layout/paint */}
+      <ScrollReveal deferHeight="420px">
+        <CurrencyConverter config={config.currency} />
+      </ScrollReveal>
       <SectionSpacer />
-      <LoanCalculator config={config.calculator} />
+
+      <ScrollReveal deferHeight="760px">
+        <LoanCalculator config={config.calculator} />
+      </ScrollReveal>
       <SectionSpacer />
-      <NewsGrid config={config.news} />
+
+      <ScrollReveal deferHeight="460px">
+        <NewsGrid config={config.news} />
+      </ScrollReveal>
       <SectionSpacer />
-      <OffersCarousel config={config.offers} />
+
+      <ScrollReveal deferHeight="480px">
+        <OffersCarousel config={config.offers} />
+      </ScrollReveal>
       <SectionSpacer />
-      <Trastpay config={config.trastpay} />
+
+      <ScrollReveal deferHeight="520px">
+        <Trastpay config={config.trastpay} />
+      </ScrollReveal>
       <SectionSpacer />
     </div>
   );

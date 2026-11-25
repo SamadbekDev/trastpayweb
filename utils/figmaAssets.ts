@@ -9,7 +9,11 @@ const F = "/images/figma";
 
 /** placehold.co stubs of the CMS seed, keyed by "<width>x<height>:<decoded text>". */
 const PLACEHOLDERS: Record<string, string> = {
+  // home — Hero side cards («Design v.1.0»: Откройте свой счет & Бонус к ставке)
+  "160x140:Wallet": `${F}/home/hero-open-account.webp`,
+  "160x140:Bonus": `${F}/home/hero-bonus-rate.webp`,
   // home — «Продукты Trastbank»
+  "120x120:Safe": `${F}/home/product-deposits.webp`,
   "120x120:Card": `${F}/home/product-debit-card.webp`,
   "120x120:FX Card": `${F}/home/product-fx-card.webp`,
   "120x120:Cash": `${F}/home/product-credits.webp`,
@@ -17,6 +21,7 @@ const PLACEHOLDERS: Record<string, string> = {
   "120x120:Home": `${F}/home/product-mortgage.webp`,
   "120x120:Family": `${F}/home/product-family.webp`,
   "120x120:Deposit": `${F}/home/product-deposits.webp`,
+  "120x120:Transfer": `${F}/home/product-transfers.webp`,
   "120x120:Transfers": `${F}/home/product-transfers.webp`,
   // home — currency flags
   "32x32:US": `${F}/flags/us.svg`,
@@ -78,6 +83,49 @@ export const MICRO_FALLBACK = {
 };
 
 
+
+/** Hero side-card artwork from Figma «Design v.1.0» when CMS image is empty. */
+export const HERO_SIDE_CARD_FALLBACKS = {
+  openAccount: `${F}/home/hero-open-account.webp`,
+  bonusRate: `${F}/home/hero-bonus-rate.webp`,
+} as const;
+
+const PRODUCT_BY_ID: Record<string, string> = {
+  p1: `${F}/home/product-deposits.webp`,
+  p2: `${F}/home/product-debit-card.webp`,
+  p3: `${F}/home/product-fx-card.webp`,
+  p4: `${F}/home/product-credits.webp`,
+  p5: `${F}/home/product-car-loan.webp`,
+  p6: `${F}/home/product-transfers.webp`,
+  p7: `${F}/home/product-mortgage.webp`,
+  p8: `${F}/home/product-family.webp`,
+};
+
+/** Figma icon fallback for «Продукты Trastbank» when CMS icon is empty, a stub, or fails to load. */
+export function productIconFallback(id?: string, label = "", index = 0): string {
+  if (id && PRODUCT_BY_ID[id]) return PRODUCT_BY_ID[id];
+  const l = label.toLowerCase();
+  if (/вклад|omonat|deposit|счет/.test(l)) return `${F}/home/product-deposits.webp`;
+  if (/валют|valyuta|fx|currency/.test(l)) return `${F}/home/product-fx-card.webp`;
+  if (/карт|kart|card/.test(l)) return `${F}/home/product-debit-card.webp`;
+  if (/авто|avto|auto|car/.test(l)) return `${F}/home/product-car-loan.webp`;
+  if (/ипотек|ipotek|mortgage/.test(l)) return `${F}/home/product-mortgage.webp`;
+  if (/перевод|o‘tkazma|otkazma|transfer/.test(l)) return `${F}/home/product-transfers.webp`;
+  if (/сем|oila|family/.test(l)) return `${F}/home/product-family.webp`;
+  if (/кредит|kredit|loan/.test(l)) return `${F}/home/product-credits.webp`;
+  const list = Object.values(PRODUCT_BY_ID);
+  return list[index % list.length];
+}
+
+/** Figma artwork fallbacks for «Предложения для вас» / news cards when CMS image is missing. */
+export const OFFER_CARD_FALLBACKS = [
+  `${F}/home/offer-deposit.webp`,
+  `${F}/home/offer-delivery.webp`,
+  `${F}/home/trastpay.webp`,
+  `${F}/home/calculator-coins.webp`,
+] as const;
+
+export const NEWS_PROMO_FALLBACK = `${F}/home/news-telegram.webp`;
 
 /** Figma artwork for a CMS stub URL, or undefined when the URL is real content. */
 export function figmaForStub(url: string): string | undefined {

@@ -26,10 +26,11 @@ export default function TariffsGrid({
           </div>
 
           <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {content.cards.map((card) => (
+            {content.cards.map((card, index) => (
               <article
                 key={card.id}
-                className="box-border flex min-h-[176px] flex-col justify-between rounded-[18px] border border-[#E7EAF0] bg-white px-[22px] py-7"
+                style={{ ["--stagger-i" as string]: Math.min(index, 8) }}
+                className="tariff-card-enter box-border flex min-h-[176px] flex-col justify-between rounded-[18px] border border-[#E7EAF0] bg-white px-[22px] py-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#CFD9EC] hover:shadow-[0_10px_28px_rgba(10,37,64,0.06)]"
               >
                 <h3 className="max-w-[340px] text-[18px] font-bold leading-[22px] text-[#12122B]">
                   {card.title}

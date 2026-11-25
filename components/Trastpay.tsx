@@ -33,6 +33,7 @@ export default function Trastpay({ config }: TrastpayProps) {
               src={getMediaUrl(config.image)}
               alt={title}
               fill
+              loading="lazy"
               unoptimized
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 848px"

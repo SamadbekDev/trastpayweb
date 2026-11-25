@@ -14,7 +14,7 @@ export const FALLBACK_OFFICES_CONFIG: OfficesPageConfig = {
     becomeClientText: "Стать клиентом",
     becomeClientHref: "/zayavki",
     loginButtonText: "Войти",
-    loginHref: "/servisy#internet-bank",
+    loginHref: "/servisy",
   },
   officesTitle: {
     ru: "Офисы и банкоматы ЧАБ «Трастбанк»",

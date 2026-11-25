@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "@/components/ui/SkeletonImage";
+import { useState } from "react";
 import Link from "next/link";
 import { useSiteBranding } from "@/components/SiteBranding";
 import { getMediaUrl } from "@/utils/mediaHelper";
@@ -15,19 +15,9 @@ type BrandLogoProps = {
 };
 
 /**
- * Figma Frame 2087326111:
- * outer 82.19×54, padding 16, gap 11.03
- * mark 50.19×22
+ * Shared Trastbank vector mark — aligned cleanly with the 64px top navigation bar.
+ * Falls back to crisp local `/logo.svg` if CMS logo is missing or fails to load.
  */
-const FRAME =
-  "flex h-[56px] w-[96px] shrink-0 items-center justify-start px-3 pt-1 pb-3";
-const MARK = {
-  width: 73,
-  height: 32,
-  className: "h-[32px] w-[73px] object-contain object-left",
-};
-
-/** Shared Trustbank mark — CMS logo via SiteBrandingProvider / props. */
 export default function BrandLogo({
   src,
   alt,
@@ -37,22 +27,30 @@ export default function BrandLogo({
   link = true,
 }: BrandLogoProps) {
   const branding = useSiteBranding();
-  // through getMediaUrl: CMS ids / localhost API URLs become loadable from any device
-  const logoSrc = getMediaUrl(src?.trim() || branding.logo || "/logo.svg");
+  const [failed, setFailed] = useState(false);
+
+  const rawLogo = src?.trim() || branding.logo?.trim() || "/logo.svg";
+  const resolved = failed ? "/logo.svg" : getMediaUrl(rawLogo, "/logo.svg");
+  const logoSrc =
+    !resolved || resolved.includes("placehold.co") ? "/logo.svg" : resolved;
   const logoAlt = alt?.trim() || branding.logoText || "TRASTBANK";
 
   const image = (
-    <span className={`${FRAME} ${className}`.trim()}>
-      <Image
+    <span
+      className={`flex h-12 shrink-0 items-center justify-start pr-2 ${className}`.trim()}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- crisp vector SVG logo without rasterization */}
+      <img
         src={logoSrc}
         alt={logoAlt}
-        width={Math.round(MARK.width)}
-        height={Math.round(MARK.height)}
-        className={MARK.className}
-        unoptimized
-        priority={priority}
-        // the header remounts on every navigation: a shimmer behind the logo would blink
-        skeleton={false}
+        width={74}
+        height={32}
+        decoding="async"
+        fetchPriority={priority ? "high" : undefined}
+        onError={() => {
+          if (!failed && logoSrc !== "/logo.svg") setFailed(true);
+        }}
+        className="h-[30px] w-auto max-w-[110px] object-contain object-left select-none"
       />
     </span>
   );
@@ -60,7 +58,11 @@ export default function BrandLogo({
   if (!link) return image;
 
   return (
-    <Link href={href} className="flex shrink-0 items-center" aria-label={logoAlt}>
+    <Link
+      href={href}
+      className="flex shrink-0 items-center"
+      aria-label={logoAlt}
+    >
       {image}
     </Link>
   );

@@ -12,9 +12,13 @@ interface UseHomePageConfigResult {
   refetch: () => Promise<void>;
 }
 
-export function useHomePageConfig(): UseHomePageConfigResult {
-  const [config, setConfig] = useState<HomePageConfig | null>(null);
-  const [loading, setLoading] = useState(true);
+export function useHomePageConfig(
+  initialConfig?: HomePageConfig | null
+): UseHomePageConfigResult {
+  const [config, setConfig] = useState<HomePageConfig | null>(
+    initialConfig ?? null
+  );
+  const [loading, setLoading] = useState(!initialConfig);
   const [error, setError] = useState<Error | null>(null);
 
   const fetchConfig = useCallback(async () => {
@@ -35,8 +39,9 @@ export function useHomePageConfig(): UseHomePageConfigResult {
   }, []);
 
   useEffect(() => {
+    if (initialConfig) return;
     fetchConfig();
-  }, [fetchConfig]);
+  }, [fetchConfig, initialConfig]);
 
   return {
     config,

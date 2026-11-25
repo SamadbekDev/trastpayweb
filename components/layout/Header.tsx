@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "@/components/ui/SkeletonImage";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -9,10 +10,15 @@ import { useTranslation } from "react-i18next";
 import { tr } from "@/i18n/tr";
 import { NAV_DICT } from "@/i18n/dict/nav";
 import BrandLogo from "@/components/BrandLogo";
-import MegaMenu from "@/components/layout/MegaMenu";
-import SearchModal from "@/components/layout/SearchModal";
 import AccessibilityMenu from "@/components/layout/AccessibilityMenu";
 import { isMoreNavItem, MobileSiteMenu, SiteMenuNavExtras } from "@/components/layout/HeaderSiteMenu";
+
+const MegaMenu = dynamic(() => import("@/components/layout/MegaMenu"), {
+  ssr: false,
+});
+const SearchModal = dynamic(() => import("@/components/layout/SearchModal"), {
+  ssr: false,
+});
 import {
   resolveChipSection,
   sectionPath,
@@ -130,6 +136,8 @@ export default function Header({
       if (/филиал/.test(l)) return "Filiallar";
       if (/продукт/.test(l)) return "Mahsulotlar";
       if (/тариф/.test(l)) return "Tariflar";
+      if (/семь/.test(l)) return "Oila uchun";
+      if (/премиум/.test(l)) return "Premium";
     }
     if (currentLang === "en") {
       if (/частн|физ/.test(l)) return "Private Clients";
@@ -139,6 +147,8 @@ export default function Header({
       if (/филиал/.test(l)) return "Branches";
       if (/продукт/.test(l)) return "Products";
       if (/тариф/.test(l)) return "Tariffs";
+      if (/семь/.test(l)) return "For family";
+      if (/премиум/.test(l)) return "Premium";
     }
     return label;
   };
@@ -152,9 +162,7 @@ export default function Header({
     ...link,
     href: resolveUtilityHref(link),
   }));
-  const chips = (config?.chips || []).filter(
-    (chip) => !/семь|oila|family|премиум|premium/i.test(`${chip.label} ${chip.id}`)
-  );
+  const chips = config?.chips || [];
 
   return (
     <header
@@ -224,7 +232,7 @@ export default function Header({
                   "linear-gradient(100.51deg, #2D6EE3 -14.62%, #12388C 112.09%)",
               }}
             >
-              <span className="relative h-[16px] w-[38px] shrink-0">
+              <span className="relative h-[20px] w-[47px] shrink-0">
                 <Image
                   src={config?.logo?.trim() || "/logo.svg"}
                   alt={config?.logoText || "TRASTBANK"}
@@ -335,7 +343,7 @@ export default function Header({
                           : "Авторизуйтесь в Trastbank Онлайн, чтобы управлять счетами, картами, вкладами и переводами"}
                     </p>
                     <Link
-                      href="/servisy#internet-bank"
+                      href="/servisy"
                       onClick={() => setMobileProfileOpen(false)}
                       className="mt-1 inline-flex items-center gap-1 text-[14px] font-semibold text-[#2D6EE3] hover:text-[#12388C]"
                     >
@@ -512,7 +520,7 @@ export default function Header({
             <AccessibilityMenu />
 
             <Link
-              href="/servisy#internet-bank"
+              href="/servisy"
               className="hidden sm:inline-flex items-center gap-2 text-[12px] font-medium leading-5 text-[#110C30] hover:text-[#2D68FF]"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -609,28 +617,28 @@ export default function Header({
                 </div>
 
                 <div className="relative hidden min-w-[180px] max-w-[261px] flex-1 desk:block">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMegaOpen(false);
-                      setLangOpen(false);
-                      setSearchModalOpen(true);
-                    }}
-                    className="flex h-[50px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-[#E8EFEB] bg-[#F0F7FF] py-3 pl-4 pr-4 text-left transition-colors hover:bg-[#E6F1FF]"
-                  >
-                    <span className="truncate text-[16px] font-medium leading-[22px] text-[#9AA6AE]">
-                      {currentLang === "uz"
-                        ? "Bank sayti bo‘yicha qidiruv"
-                        : currentLang === "en"
-                          ? "Search bank website"
-                          : "Поиск по сайту банка"}
-                    </span>
-                    <Search
-                      size={20}
-                      className="shrink-0 text-[#110C30]"
-                      strokeWidth={2.1}
-                    />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMegaOpen(false);
+                        setLangOpen(false);
+                        setSearchModalOpen(true);
+                      }}
+                      className="flex h-[50px] w-full cursor-pointer items-center gap-3 rounded-[14px] border border-[#E8EFEB] bg-[#F0F7FF] py-3 pl-4 pr-6 text-left transition-colors hover:bg-[#E6F1FF]"
+                    >
+                      <Search
+                        size={20}
+                        className="shrink-0 text-[#9AA6AE]"
+                        strokeWidth={2}
+                      />
+                      <span className="truncate text-[16px] font-medium leading-[22px] text-[#9AA6AE]">
+                        {currentLang === "uz"
+                          ? "Bank sayti bo‘yicha qidiruv"
+                          : currentLang === "en"
+                            ? "Search bank website"
+                            : "Поиск по сайту банка"}
+                      </span>
+                    </button>
                 </div>
 
                 <button
@@ -647,7 +655,7 @@ export default function Header({
                 </button>
 
                 <Link
-                  href="/servisy#internet-bank"
+                  href="/servisy"
                   className="hidden h-[52px] shrink-0 items-center justify-center gap-2 rounded-[14px] py-3.5 pl-5 pr-4 text-[16px] font-medium md:inline-flex xl:w-[246px] xl:pl-6 xl:text-[20px] leading-6 text-white shadow-[0_1px_12px_rgba(6,52,123,0.08)] md:ml-auto"
                   style={{
                     background:
@@ -692,22 +700,26 @@ export default function Header({
       </div>
 
       <div id="site-mega-menu">
-        <MegaMenu
-          open={megaOpen}
-          onClose={() => setMegaOpen(false)}
-          logoSrc={config?.logo}
-          phone={
-            utilityLinks.find((l) => /^1287$/.test(l.label.trim()))?.label ||
-            "1287"
-          }
-        />
+        {megaOpen && (
+          <MegaMenu
+            open={megaOpen}
+            onClose={() => setMegaOpen(false)}
+            logoSrc={config?.logo}
+            phone={
+              utilityLinks.find((l) => /^1287$/.test(l.label.trim()))?.label ||
+              "1287"
+            }
+          />
+        )}
       </div>
 
-      <SearchModal
-        open={searchModalOpen}
-        lang={currentLang}
-        onClose={() => setSearchModalOpen(false)}
-      />
+      {searchModalOpen && (
+        <SearchModal
+          open={searchModalOpen}
+          lang={currentLang}
+          onClose={() => setSearchModalOpen(false)}
+        />
+      )}
 
       {mobileOpen && (
         <div className="xl:hidden fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain bg-white border-t border-black/5 px-4 py-4 pb-8">
@@ -750,7 +762,7 @@ export default function Header({
               </button>
             </div>
             <Link
-              href="/servisy#internet-bank"
+              href="/servisy"
               className="mt-1 rounded-lg bg-[#2D6EE3] px-3 py-2.5 text-center text-[14px] font-semibold text-white sm:hidden"
               onClick={() => setMobileOpen(false)}
             >

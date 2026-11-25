@@ -240,7 +240,11 @@ export default function CurrencyConverter({ config }: CurrencyConverterProps) {
           </div>
 
           <p className="text-[14px] font-semibold leading-[17px] text-[#1A1A2E]">
-            Курсы валют
+            {lang === "uz"
+              ? "Valyuta kurslari"
+              : lang === "en"
+                ? "Exchange rates"
+                : "Курсы валют"}
           </p>
 
           {/* phones: 2×2 grid (3 rates + «see all»), from sm: one row */}
@@ -248,13 +252,15 @@ export default function CurrencyConverter({ config }: CurrencyConverterProps) {
             {rates.slice(0, 3).map((rate) => (
               <div
                 key={rate.id}
-                className="flex flex-1 flex-col gap-3.5 rounded-[14px] bg-white px-5 py-[18px]"
+                className="flex flex-1 flex-col gap-3.5 rounded-[14px] bg-white px-5 py-[18px] transition-shadow duration-300 hover:shadow-[0_6px_20px_rgba(10,37,64,0.06)]"
               >
                 <div className="relative h-8 w-8 overflow-hidden rounded-full">
                   <Image
                     src={getMediaUrl(rate.flag)}
                     alt={rate.code}
                     fill
+                    sizes="32px"
+                    loading="lazy"
                     unoptimized
                     className="object-cover"
                   />

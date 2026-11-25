@@ -326,7 +326,7 @@ export const CORPORATE_PRODUCTS: CorporateProductItem[] = [
       "Платёжные поручения, выписки, платежи в бюджет, мониторинг курсов валют и шаблоны из интернет-банка 24/7.",
     rateLabel: "Онлайн 24/7",
     termLabel: "iOS / Android / Web",
-    href: "/servisy#internet-bank",
+    href: "/servisy",
   },
 ];
 

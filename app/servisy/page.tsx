@@ -26,7 +26,7 @@ export default function ServicesPage() {
             <div
               key={service.id}
               id={service.anchor}
-              className="flex flex-col justify-between gap-6 rounded-panel border border-line bg-white p-6 lg:p-8"
+              className="scroll-mt-24 flex flex-col justify-between gap-6 rounded-panel border border-line bg-white p-6 lg:p-8"
             >
               <div className="flex flex-col gap-3">
                 <span className="w-fit rounded-full bg-surface px-3 py-1 text-[12px] font-semibold text-primary">

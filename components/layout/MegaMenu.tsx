@@ -176,7 +176,7 @@ export default function MegaMenu({
                       }}
                     >
                       <Link
-                        href="/servisy#internet-bank"
+                        href="/servisy"
                         onClick={onClose}
                         className="flex h-full min-w-0 flex-1 items-center justify-center px-2.5 text-[13px] font-medium leading-4 text-white"
                       >
@@ -217,7 +217,7 @@ export default function MegaMenu({
                               : "Онлайн сервисы"}
                         </p>
                         <Link
-                          href="/servisy#internet-bank"
+                          href="/servisy"
                           onClick={onClose}
                           className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
                         >
@@ -396,7 +396,7 @@ export default function MegaMenu({
                   </button>
 
                   <Link
-                    href="/servisy#internet-bank"
+                    href="/servisy"
                     onClick={onClose}
                     className="inline-flex h-[52px] min-w-[220px] shrink-0 items-center justify-center gap-2 rounded-[14px] px-6 text-[20px] font-medium leading-6 text-white shadow-[0_1px_12px_rgba(6,52,123,0.08)]"
                     style={{

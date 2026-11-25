@@ -257,11 +257,51 @@ const resources = {
   },
 };
 
+const VALID_LANGS = new Set(["ru", "uz", "en"]);
+
+export function readSavedLanguage(): "ru" | "uz" | "en" | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const fromStorage = localStorage.getItem("app_lang")?.split("-")[0].toLowerCase();
+    if (fromStorage && VALID_LANGS.has(fromStorage)) {
+      return fromStorage as "ru" | "uz" | "en";
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+  try {
+    const match = document.cookie.match(/(?:^|;\s*)app_lang=(ru|uz|en)(?:;|$)/i);
+    if (match) return match[1].toLowerCase() as "ru" | "uz" | "en";
+  } catch {
+    /* ignore cookie errors */
+  }
+  return null;
+}
+
+export function persistLanguage(lng: string): void {
+  if (typeof window === "undefined") return;
+  const code = lng.split("-")[0].toLowerCase();
+  if (!VALID_LANGS.has(code)) return;
+  try {
+    localStorage.setItem("app_lang", code);
+  } catch {
+    /* ignore storage errors */
+  }
+  try {
+    document.cookie = `app_lang=${code}; path=/; max-age=31536000; SameSite=Lax`;
+  } catch {
+    /* ignore cookie errors */
+  }
+}
+
 if (!i18n.isInitialized) {
+  // initImmediate: false makes init() synchronous with inline resources,
+  // preventing a delayed "languageChanged('ru')" event from overwriting localStorage on reload.
   i18n.use(initReactI18next).init({
     resources,
     lng: getInitialLanguage(),
     fallbackLng: "ru",
+    initImmediate: false,
     interpolation: {
       escapeValue: false,
     },
@@ -270,14 +310,14 @@ if (!i18n.isInitialized) {
   // <html lang> follows the UI language: screen readers and the speech
   // synthesis of the accessibility menu pick their voice from it.
   const syncDocumentLang = (lng: string) => {
-    if (typeof document !== "undefined") document.documentElement.lang = lng.split("-")[0].toLowerCase();
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lng.split("-")[0].toLowerCase();
+    }
   };
   syncDocumentLang(i18n.language);
 
   i18n.on("languageChanged", (lng) => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("app_lang", lng.split("-")[0].toLowerCase());
-    }
+    persistLanguage(lng);
     syncDocumentLang(lng);
   });
 }

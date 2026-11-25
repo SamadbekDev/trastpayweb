@@ -20,6 +20,8 @@ const ROOT = "public/images/figma";
 
 /* ── what goes where (same mapping as utils/figmaAssets.ts) ── */
 const PLACEHOLDERS = {
+  "160x140:Wallet": "home/hero-open-account.webp", "160x140:Bonus": "home/hero-bonus-rate.webp",
+  "120x120:Safe": "home/product-deposits.webp", "120x120:Transfer": "home/product-transfers.webp",
   "120x120:Card": "home/product-debit-card.webp", "120x120:FX Card": "home/product-fx-card.webp",
   "120x120:Cash": "home/product-credits.webp", "120x120:Car": "home/product-car-loan.webp",
   "120x120:Home": "home/product-mortgage.webp", "120x120:Family": "home/product-family.webp",

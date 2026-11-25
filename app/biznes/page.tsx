@@ -250,7 +250,7 @@ export default function BusinessPage() {
               {t("Мобильное приложение для юридических лиц и частных предпринимателей, являющихся клиентами ЧАБ «Трастбанк».")}
             </p>
             <Link
-              href="/servisy#internet-bank"
+              href="/servisy"
               className="mt-1 inline-flex w-fit items-center gap-2 rounded-tile bg-primary px-6 py-3 text-[14px] font-semibold text-white hover:bg-primary-deep"
             >
               <span>{t("Подробнее о ДБО")}</span>

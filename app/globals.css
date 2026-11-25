@@ -99,6 +99,108 @@ body {
 .page-enter:not(:has([data-site-header])) {
   animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Lightweight CSS section transition (replaces framer-motion in SiteShell) */
+.section-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Strictly below-the-fold sections: defer layout/paint until approaching viewport */
+.defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto var(--intrinsic-h, 500px);
+}
+
+/* Refined, institutional scroll entrance (compositor-only: opacity + transform).
+   Defaults to static visible state for SSR, no-JS, and prefers-reduced-motion: reduce. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bank-reveal-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  /* Native CSS Scroll-Driven Animations (compositor thread, zero scroll JS) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .bank-reveal {
+      animation: bank-reveal-in auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  /* Fallback for browsers without view-timeline: driven by ScrollReveal IntersectionObserver */
+  .bank-reveal[data-reveal-state="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.99);
+  }
+  .bank-reveal[data-reveal-state="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Subtle staggered entrance for product tiles inside fallback observer mode */
+  .bank-reveal[data-reveal-state="hidden"] .bank-stagger-item {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  .bank-reveal[data-reveal-state="visible"] .bank-stagger-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-i, 0) * 45ms),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-i, 0) * 45ms),
+      background-color 0.2s ease;
+  }
+
+  /* Refined institutional empty-state / coming-soon emblem animations */
+  @keyframes coming-soon-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -5px, 0); }
+  }
+  @keyframes coming-soon-pulse {
+    0% { opacity: 0.75; transform: scale(0.92); }
+    70% { opacity: 0; transform: scale(1.18); }
+    100% { opacity: 0; transform: scale(1.18); }
+  }
+  .coming-soon-float {
+    animation: coming-soon-float 4.2s ease-in-out infinite;
+  }
+  .coming-soon-ring {
+    animation: coming-soon-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .coming-soon-ring-delay {
+    animation: coming-soon-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite;
+  }
+
+  /* Tariffs section & staggered card entrance (compositor-only, zero JS stutter) */
+  @keyframes tariff-card-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  .tariff-panel-enter {
+    animation: page-enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .tariff-card-enter {
+    animation: tariff-card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-i, 0) * 45ms) both;
+  }
+}
 /* Image skeleton (components/ui/SkeletonImage), images only: a flat light-grey block that gently
    pulses in the picture's box until it loads. It is a background, so the picture simply paints over
    it; the class is removed on load/error. */

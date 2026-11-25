@@ -1,7 +1,34 @@
-"use client";
-
+import type { Metadata } from "next";
 import SiteShell from "@/components/shell/SiteShell";
+import { getHomePageConfig, getTariffsPage } from "@/api/pageService";
+import type { HomePageConfig } from "@/types/pageConfig";
+import type { TariffsPageConfig } from "@/types/tariffs";
 
-export default function TariffsPage() {
-  return <SiteShell initialSection="tariffs" />;
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Тарифы",
+  description:
+    "Тарифы на банковские услуги ЧАБ «Трастбанк» для физических и юридических лиц.",
+  alternates: { canonical: "/tarify" },
+};
+
+export default async function TariffsPage() {
+  const [homeRes, tariffsRes] = await Promise.allSettled([
+    getHomePageConfig(),
+    getTariffsPage(),
+  ]);
+
+  const initialConfig: HomePageConfig | null =
+    homeRes.status === "fulfilled" ? homeRes.value : null;
+  const initialTariffs: TariffsPageConfig | null =
+    tariffsRes.status === "fulfilled" ? tariffsRes.value : null;
+
+  return (
+    <SiteShell
+      initialSection="tariffs"
+      initialConfig={initialConfig}
+      initialTariffs={initialTariffs}
+    />
+  );
 }

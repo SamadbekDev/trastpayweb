@@ -27,7 +27,7 @@ const DEFAULT_HEADER: HeaderConfig = {
   becomeClientText: "Стать клиентом",
   becomeClientHref: "/zayavki",
   loginButtonText: "Войти",
-  loginHref: "/servisy#internet-bank",
+  loginHref: "/servisy",
 };
 
 interface DepositProductHeaderProps {

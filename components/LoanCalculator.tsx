@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "@/components/ui/SkeletonImage";
 import Link from "next/link";
 import { Calendar, ChevronUp } from "lucide-react";
@@ -174,6 +174,8 @@ export default function LoanCalculator({
   const [partial, setPartial] = useState(false);
   const [paramsOpen, setParamsOpen] = useState(true);
   const [suggested, setSuggested] = useState<CalculatorSuggestedCard[]>([]);
+  const [nearViewport, setNearViewport] = useState(embedded);
+  const sectionRef = useRef<HTMLElement>(null);
   const dragScroll = useDragScroll<HTMLDivElement>();
   const dragScrollRef = dragScroll.ref;
   // «Вам также подойдёт» drifts slowly on its own (pauses on hover / touch / focus)
@@ -187,9 +189,30 @@ export default function LoanCalculator({
   );
   const autoScroll = useAutoScroll(suggestedEl, suggested.length);
 
+  // Defer catalog fetch until the calculator approaches the viewport so initial homepage load stays fast.
   useEffect(() => {
-    if (!catalogMode) {
-      setSuggested([]);
+    if (nearViewport) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [nearViewport]);
+
+  useEffect(() => {
+    if (!catalogMode || !nearViewport) {
+      if (!catalogMode) setSuggested([]);
       return;
     }
     let cancelled = false;
@@ -240,7 +263,7 @@ export default function LoanCalculator({
     return () => {
       cancelled = true;
     };
-  }, [catalogMode]);
+  }, [catalogMode, nearViewport]);
 
   useEffect(() => {
     if (!config) return;
@@ -400,6 +423,7 @@ export default function LoanCalculator({
 
   return (
     <section
+      ref={sectionRef}
       id="calculator"
       className="relative w-full overflow-hidden py-12 lg:py-16"
       style={{
@@ -415,8 +439,10 @@ export default function LoanCalculator({
             src={getMediaUrl(config.backgroundImage)}
             alt=""
             fill
+            sizes="100vw"
+            loading="lazy"
             unoptimized
-            className="object-cover opacity-50 blur-[2px] scale-105"
+            className="object-cover opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#5A93EC]/55 via-[#8EB0F0]/35 to-[#D4C09A]/45" />
         </div>
@@ -424,7 +450,7 @@ export default function LoanCalculator({
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 lg:px-[60px]">
         <div
-          className="mx-auto flex w-full max-w-[980px] flex-col gap-2.5 rounded-[40px] p-5 sm:p-10 sm:backdrop-blur-[24px]"
+          className="mx-auto flex w-full max-w-[980px] flex-col gap-2.5 rounded-[40px] p-5 sm:p-10 sm:backdrop-blur-[12px]"
           style={{
             background:
               "linear-gradient(109.17deg, rgba(255, 255, 255, 0.34) -3.74%, rgba(255, 255, 255, 0.22) 107.99%)",

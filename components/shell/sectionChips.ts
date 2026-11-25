@@ -1,13 +1,20 @@
 import { HeaderChip } from "@/types/pageConfig";
 
-export type SiteSection = "products" | "tariffs";
+export type SiteSection = "products" | "tariffs" | "family" | "premium";
 
 export function resolveChipSection(chip: HeaderChip): SiteSection | null {
-  if (/продукт/i.test(chip.label) || chip.id.includes("product")) {
+  const hay = `${chip.label} ${chip.id}`;
+  if (/продукт|mahsulot|product/i.test(hay)) {
     return "products";
   }
-  if (/тариф/i.test(chip.label) || chip.id.includes("tarif")) {
+  if (/тариф|tarif/i.test(hay)) {
     return "tariffs";
+  }
+  if (/семь|oila|family/i.test(hay)) {
+    return "family";
+  }
+  if (/премиум|premium/i.test(hay)) {
+    return "premium";
   }
   return null;
 }
@@ -20,5 +27,14 @@ export function findChipIdForSection(
 }
 
 export function sectionPath(section: SiteSection): string {
-  return section === "tariffs" ? "/tarify" : "/";
+  switch (section) {
+    case "tariffs":
+      return "/tarify";
+    case "family":
+      return "/dlya-semi";
+    case "premium":
+      return "/premium";
+    default:
+      return "/";
+  }
 }

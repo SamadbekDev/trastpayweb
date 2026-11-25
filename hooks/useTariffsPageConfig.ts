@@ -43,39 +43,52 @@ interface UseTariffsPageConfigResult {
   refetch: () => Promise<void>;
 }
 
-export function useTariffsPageConfig(): UseTariffsPageConfigResult {
+export function useTariffsPageConfig(
+  initialConfig?: TariffsPageConfig | null
+): UseTariffsPageConfigResult {
   const [config, setConfig] = useState<TariffsPageConfig | null>(
-    () => cachedTariffs
+    () => initialConfig ?? cachedTariffs
   );
-  const [loading, setLoading] = useState(!cachedTariffs);
+  const [loading, setLoading] = useState(!(initialConfig ?? cachedTariffs));
   const [error, setError] = useState<Error | null>(null);
 
-  const fetchConfig = useCallback(async (force = false) => {
-    if (!force && cachedTariffs) {
-      setConfig(cachedTariffs);
-      setLoading(false);
-      setError(null);
-      // Silent refresh from API
-      void prefetchTariffsPage(true)
-        .then((data) => setConfig(data))
-        .catch(() => undefined);
-      return;
-    }
+  const fetchConfig = useCallback(
+    async (force = false) => {
+      if (!force && initialConfig) {
+        cachedTariffs = initialConfig;
+        setConfig(initialConfig);
+        setLoading(false);
+        setError(null);
+        return;
+      }
 
-    setLoading(!cachedTariffs);
-    setError(null);
-    try {
-      const data = await prefetchTariffsPage(force);
-      setConfig(data);
-    } catch (err) {
-      if (!cachedTariffs) setConfig(null);
-      setError(
-        err instanceof Error ? err : new Error("Failed to load tariffs")
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+      if (!force && cachedTariffs) {
+        setConfig(cachedTariffs);
+        setLoading(false);
+        setError(null);
+        // Silent refresh from API
+        void prefetchTariffsPage(true)
+          .then((data) => setConfig(data))
+          .catch(() => undefined);
+        return;
+      }
+
+      setLoading(!cachedTariffs);
+      setError(null);
+      try {
+        const data = await prefetchTariffsPage(force);
+        setConfig(data);
+      } catch (err) {
+        if (!cachedTariffs) setConfig(null);
+        setError(
+          err instanceof Error ? err : new Error("Failed to load tariffs")
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [initialConfig]
+  );
 
   useEffect(() => {
     void fetchConfig(false);
