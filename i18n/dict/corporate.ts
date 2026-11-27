@@ -658,6 +658,7 @@ export const CORPORATE_DICT: Dict = {
   },
   "Станьте нашим клиентом": { uz: "Mijozimizga aylaning", en: "Become a client" },
   "Быстрые действия": { uz: "Tezkor harakatlar", en: "Quick actions" },
+  "Кредиты и финансирование для бизнеса": { uz: "Biznes uchun kreditlar va moliyalashtirish", en: "Business loans and financing" },
   "Открыть расчётный счёт и РКО": { uz: "Hisob raqam ochish va HKK", en: "Open a settlement account" },
   "Финансовый лизинг и гарантии": { uz: "Moliyaviy lizing va kafolatlar", en: "Financial leasing and guarantees" },
   "Подключить зарплатный проект": { uz: "Ish haqi loyihasini ulash", en: "Set up a payroll project" },

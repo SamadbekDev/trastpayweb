@@ -27,7 +27,8 @@ export default function Trastpay({ config }: TrastpayProps) {
   return (
     <section id="trastpay" className="w-full bg-[#FAFAFA]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-stretch gap-6 px-4 lg:flex-row lg:gap-6 lg:px-[60px]">
-        <div className="relative min-h-[320px] w-full overflow-hidden rounded-[32px] lg:h-[515px] lg:w-[848px] lg:min-h-0">
+        {/* The photo takes whatever the 400px card leaves, so the row always spans the full column */}
+        <div className="relative min-h-[320px] w-full overflow-hidden rounded-[32px] lg:h-[515px] lg:min-h-0 lg:min-w-0 lg:flex-1">
           {config.image && (
             <Image
               src={getMediaUrl(config.image)}

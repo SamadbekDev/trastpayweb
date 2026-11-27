@@ -41,7 +41,7 @@ export default function HomeContent({ config }: { config: HomePageConfig }) {
       <SectionSpacer />
 
       <ScrollReveal deferHeight="480px">
-        <OffersCarousel config={config.offers} />
+        <OffersCarousel config={config.offers} gutter="home" />
       </ScrollReveal>
       <SectionSpacer />
 

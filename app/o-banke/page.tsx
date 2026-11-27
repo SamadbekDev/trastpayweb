@@ -1,5 +1,5 @@
-import { AboutOverview } from "@/components/about/AboutViews";
+import { AboutBankHome } from "@/components/about-bank/AboutBankRoute";
 
 export default function AboutBankPage() {
-  return <AboutOverview />;
+  return <AboutBankHome />;
 }

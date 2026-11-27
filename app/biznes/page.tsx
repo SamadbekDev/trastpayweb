@@ -88,6 +88,13 @@ export default function BusinessPage() {
               </h2>
               <div className="flex flex-col divide-y divide-line">
                 <Link
+                  href="/biznes/kredity"
+                  className="flex items-center justify-between py-2.5 text-[14px] font-medium text-[#122F60] hover:text-primary"
+                >
+                  <span>{t("Кредиты и финансирование для бизнеса")}</span>
+                  <ArrowUpRight size={16} />
+                </Link>
+                <Link
                   href="/biznes/rko"
                   className="flex items-center justify-between py-2.5 text-[14px] font-medium text-[#122F60] hover:text-primary"
                 >

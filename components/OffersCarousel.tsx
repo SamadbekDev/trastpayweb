@@ -12,14 +12,29 @@ import { OFFER_CARD_FALLBACKS } from "@/utils/figmaAssets";
 import { useHScroll } from "@/hooks/useHScroll";
 import ScrollArrows from "@/components/ui/ScrollArrows";
 
+/**
+ * Horizontal inset of the section on desktop. Each page has its own column:
+ * the home page sections (hero, news, calculators…) sit at 60px, the product
+ * detail pages at 120px. Full class names so Tailwind can see them.
+ */
+const GUTTER = {
+  home: "lg:px-[60px]",
+  detail: "lg:px-[120px]",
+} as const;
+
 interface OffersCarouselProps {
   config?: OffersConfig;
+  /** Which page column to align with; `detail` (120px) is the default. */
+  gutter?: keyof typeof GUTTER;
 }
 
 /**
  * «Предложения для вас»: a horizontal strip on native scrolling (drag / swipe / wheel / arrows).
  */
-export default function OffersCarousel({ config }: OffersCarouselProps) {
+export default function OffersCarousel({
+  config,
+  gutter = "detail",
+}: OffersCarouselProps) {
   const { i18n } = useTranslation();
   const lang = (i18n.language?.split("-")[0].toLowerCase() as Language) || "ru";
   const strip = useHScroll<HTMLDivElement>();
@@ -31,7 +46,9 @@ export default function OffersCarousel({ config }: OffersCarouselProps) {
 
   return (
     <section className="w-full bg-[#FAFAFA] py-8 lg:py-10">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 lg:gap-9 lg:px-[120px]">
+      <div
+        className={`mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 lg:gap-9 ${GUTTER[gutter]}`}
+      >
         <div className="flex items-end justify-between gap-4">
           {title && (
             <h2 className="text-[28px] font-bold leading-[36px] text-[#1A1A2E] lg:text-[36px] lg:leading-[44px]">

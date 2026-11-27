@@ -44,6 +44,9 @@ const ROUTES = [
   { path: "/kontakty", priority: 0.85 },
   { path: "/karta-sajta", priority: 0.6 },
   ...ABOUT_LOCAL_PAGES.map((p) => ({ path: `${ABOUT_BASE}/${p.slug}`, priority: 0.6 })),
+  // «О банке» pages of the new design that have no counterpart in the old template (it links to /vakansii and /filialy)
+  { path: `${ABOUT_BASE}/vakansii`, priority: 0.6 },
+  { path: `${ABOUT_BASE}/filialy`, priority: 0.6 },
   ...aboutDetailParams().map((p) => ({ path: `${ABOUT_BASE}/${p.slug.join("/")}`, priority: 0.4 })),
   // Pages migrated from the old trustbank.uz (section subpages and their detail pages)
   ...LEGACY_SECTIONS.flatMap((s) =>
