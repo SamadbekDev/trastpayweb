@@ -147,7 +147,10 @@ export default function SiteShell({
           )}
         </main>
 
-        <Footer config={config.footer} />
+        <Footer
+          config={config.footer}
+          gutter={section === "products" ? "home" : "default"}
+        />
       </div>
     </SiteBrandingProvider>
   );

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutDetail, AboutSubpage, aboutDetailParams, resolveAboutDetail } from "@/components/about/AboutViews";
-import { ABOUT_LOCAL_PAGES, findAboutPage } from "@/data/aboutSection";
+import { findAboutPage } from "@/data/aboutSection";
 
 type Params = { params: Promise<{ slug: string[] }> };
 
 export const dynamicParams = false;
 
+/**
+ * The 22 single-segment pages are static routes now (app/o-banke/<slug>, Figma «Разделы о банке»; uz / en still render
+ * the old template from there), so this catch-all only serves the migrated third-level pages.
+ */
 export function generateStaticParams() {
-  return [...ABOUT_LOCAL_PAGES.map((p) => ({ slug: [p.slug] })), ...aboutDetailParams()];
+  return aboutDetailParams();
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

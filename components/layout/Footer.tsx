@@ -5,8 +5,15 @@ import { QRCodeSVG } from "qrcode.react";
 import { FooterConfig } from "@/types/pageConfig";
 import { getMediaUrl } from "@/utils/mediaHelper";
 
+/** Horizontal inset on desktop; `home` lines the footer up with the home page sections (60px). */
+const GUTTER = {
+  default: "lg:px-10",
+  home: "lg:px-[60px]",
+} as const;
+
 interface FooterProps {
   config?: FooterConfig;
+  gutter?: keyof typeof GUTTER;
 }
 
 function AppleIcon() {
@@ -32,12 +39,14 @@ function detectStorePlatform(label: string, url: string, index: number): "apple"
   return index === 0 ? "apple" : "android";
 }
 
-export default function Footer({ config }: FooterProps) {
+export default function Footer({ config, gutter = "default" }: FooterProps) {
   if (!config) return null;
 
   return (
     <footer className="w-full bg-[#004B7C] text-white/87">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 lg:p-10">
+      <div
+        className={`mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 lg:py-10 ${GUTTER[gutter]}`}
+      >
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Contacts + social */}
           <div className="flex flex-col gap-8 py-2">
