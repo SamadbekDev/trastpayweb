@@ -1,0 +1,154 @@
+/* =====================================================================
+   /home02 — /home04 with a deeper hero. Same hue as the Trastpay logo
+   (#014CE6 = hsl 220° 99% 45%), only darker: 35% → 26% → 18% lightness,
+   lit from the top right by a glow of the logo blue itself.
+   Builds on home01.css + home04.css, scoped .hv4-deep / .hvh4-deep.
+   ===================================================================== */
+
+/* ---------- hero ---------- */
+.hv1.hv4.hv4-deep .tb-hero {
+  background:
+    linear-gradient(180deg, rgba(0, 16, 61, 0) 35%, rgba(0, 16, 61, 0.55) 100%),
+    linear-gradient(90deg, #013ab2 0%, #012b84 55%, #001e5b 100%);
+}
+.hv1.hv4.hv4-deep .tb-hero__glow { background: radial-gradient(closest-side, rgba(1, 76, 230, 0.62), rgba(1, 76, 230, 0)); }
+.hv1.hv4.hv4-deep .tb-hero__trust { border-top-color: rgba(255, 255, 255, 0.16); }
+/* the blue card would melt into the darker background — lift it to the logo blue */
+.hv1.hv4.hv4-deep .tb-bankcard:not(.tb-bankcard--elite) { background: linear-gradient(135deg, #012b84 0%, #014ce6 60%, #2b6bff 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 70px rgba(0, 12, 48, 0.6); }
+.hv1.hv4.hv4-deep .tb-bankcard--elite { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 30px 70px rgba(0, 12, 48, 0.5); }
+.hv1.hv4.hv4-deep .tb-float-chip { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.24); }
+.hv1.hv4.hv4-deep .tb-ticker { background: rgba(0, 12, 48, 0.35); border-top-color: rgba(255, 255, 255, 0.14); }
+
+/* docked copy of the ticker */
+.hv1.hv4.hv4-deep.tb-dock .tb-ticker { background: linear-gradient(90deg, rgba(1, 58, 178, 0.95), rgba(0, 30, 91, 0.95)); box-shadow: 0 -18px 40px rgba(0, 16, 61, 0.35); }
+
+/* ---------- news: no card — one full-width deep-blue surface that continues the hero ---------- */
+/* it starts with the hero's bottom tone (same gradient + the same 0.55 shade) and ends in a straight edge */
+.hv1.hv4.hv4-deep .n4 {
+  position: relative; overflow: hidden; padding: 80px 0 104px;
+  background:
+    radial-gradient(900px 480px at 88% 10%, rgba(1, 76, 230, 0.42), transparent 70%),
+    radial-gradient(800px 420px at 0% 100%, rgba(1, 76, 230, 0.26), transparent 70%),
+    linear-gradient(180deg, rgba(0, 16, 61, 0.55) 0%, rgba(0, 16, 61, 0.12) 32%, rgba(0, 16, 61, 0.42) 100%),
+    linear-gradient(90deg, #013ab2 0%, #012b84 55%, #001e5b 100%);
+}
+.hv1.hv4.hv4-deep .n4__panel { padding: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.hv1.hv4.hv4-deep .n4__panel::after, .hv1.hv4.hv4-deep .n4__glow { display: none; }
+@media (max-width: 960px) {
+  .hv1.hv4.hv4-deep .n4 { padding: 56px 0 72px; }
+}
+
+/* ---------- scroll-driven dolphin echoes in deep panels (/home02) ---------- */
+.hv1.hv4.hv4-deep .dsw--news {
+  z-index: -1;
+  right: -28px;
+  bottom: 92px;
+  width: 440px;
+  color: rgba(155, 224, 255, 0.09);
+}
+.hv1.hv4.hv4-deep .tb-calc__result {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hv1.hv4.hv4-deep .dsw--calc {
+  z-index: -1;
+  right: -24px;
+  top: 22px;
+  width: 240px;
+  color: rgba(155, 224, 255, 0.11);
+}
+.hv1.hv4.hv4-deep .dsw--app {
+  z-index: 0;
+  right: 26%;
+  bottom: -24px;
+  width: 390px;
+  color: rgba(155, 224, 255, 0.085);
+}
+@media (max-width: 960px) {
+  .hv1.hv4.hv4-deep .dsw--news { right: -20px; bottom: 72px; width: 250px; }
+  .hv1.hv4.hv4-deep .dsw--calc { width: 170px; }
+  .hv1.hv4.hv4-deep .dsw--app { right: -24px; width: 240px; }
+}
+
+/* ---------- header: the same surface as the hero ---------- */
+.hvh4.hvh4-deep [data-site-header] {
+  background:
+    radial-gradient(450px circle at calc(100% - 250px) calc(100% + 200px), rgba(1, 76, 230, 0.6), rgba(1, 76, 230, 0) 100%),
+    linear-gradient(90deg, #013ab2 0%, #012b84 55%, #001e5b 100%);
+}
+.hvh4.hvh4-deep [data-hdr="bar"] { background: rgba(255, 255, 255, 0.09) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 18px 40px rgba(0, 12, 48, 0.3); }
+.hvh4.hvh4-deep [data-hdr="chips"] { background: rgba(0, 12, 48, 0.35) !important; }
+.hvh4.hvh4-deep [data-hdr="search"] { background: rgba(255, 255, 255, 0.07) !important; border-color: rgba(255, 255, 255, 0.16) !important; }
+.hvh4.hvh4-deep [data-hdr="mlogo"] { background: rgba(0, 12, 48, 0.45) !important; }
+
+/* ---------- «Предложения для вас»: heading column on the left with the logo's dolphin, big, behind it ---------- */
+.hv1.hv4.hv4-deep #hv1-offers .de--offers {
+  left: max(-30px, calc((100% - 1440px) / 2 - 30px));
+  bottom: 34px;
+  width: 540px;
+  transform: rotate(-9deg);
+  color: #e2f3ff;
+}
+.hv1.hv4.hv4-deep #hv1-offers .de--offers .de__mark { opacity: 0.34; filter: drop-shadow(0 0 34px rgba(127, 231, 255, 0.35)); }
+.hv1.hv4.hv4-deep #hv1-offers .de--offers .de__echo { opacity: 0.42; }
+.hv1.hv4.hv4-deep #hv1-offers .de--offers .de__ring { opacity: 0.14; }
+.hv1.hv4.hv4-deep #hv1-offers .de--offers .de__ring--b { opacity: 0.08; }
+@media (min-width: 1100px) {
+  .hv1.hv4.hv4-deep #hv1-offers .tb-container {
+    display: grid;
+    grid-template-columns: minmax(330px, 0.9fr) 2fr;
+    column-gap: 40px;
+    align-items: stretch;
+  }
+  .hv1.hv4.hv4-deep #hv1-offers .tb-section__head { display: block; margin: 0; padding-top: 8px; }
+  .hv1.hv4.hv4-deep #hv1-offers .tb-h2 { font-size: clamp(30px, 2.75vw, 42px); line-height: 1.1; }
+  .hv1.hv4.hv4-deep #hv1-offers .tb-offers { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+@media (max-width: 1099px) {
+  .hv1.hv4.hv4-deep #hv1-offers .de--offers { left: -60px; top: 24px; bottom: auto; width: 460px; }
+}
+@media (max-width: 640px) {
+  .hv1.hv4.hv4-deep #hv1-offers .de--offers { left: -70px; top: 12px; width: 330px; }
+}
+
+/* ---------- footer: the hero's deep surface + girih naqsh + dolphin (layout skin in shared/naqsh.css) ---------- */
+.hvh4.hvh4-deep footer[data-ftr] {
+  background:
+    radial-gradient(760px 380px at 88% 0%, rgba(1, 76, 230, 0.55), transparent 70%),
+    radial-gradient(620px 320px at 0% 100%, rgba(1, 76, 230, 0.3), transparent 70%),
+    linear-gradient(180deg, rgba(0, 16, 61, 0) 0%, rgba(0, 16, 61, 0.45) 100%),
+    linear-gradient(90deg, #013ab2 0%, #012b84 55%, #001e5b 100%);
+}
+
+/* the scroll dolphin's wave lane at the bottom is the progress indicator here — no second bar on top */
+.hv1.hv4.hv4-deep .tb-progress { display: none; }
+
+/* «Продукты Trastbank»: more open space above and below the cards so the big girih naqsh can be seen */
+.hv1.hv4.hv4-deep #hv1-products { padding: 128px 0 120px; }
+.hv1.hv4.hv4-deep #hv1-products .tb-section__head { margin-bottom: 64px; }
+@media (max-width: 960px) {
+  .hv1.hv4.hv4-deep #hv1-products { padding: 80px 0 72px; }
+  .hv1.hv4.hv4-deep #hv1-products .tb-section__head { margin-bottom: 36px; }
+}
+
+/* «Предложения для вас»: the /home03 night background — deep logo-blue gradient, dot grid, glow from below */
+.hv1.hv4.hv4-deep .tb-section--deep {
+  background:
+    radial-gradient(1200px 420px at 50% 100%, rgba(1, 76, 230, 0.55), transparent 70%),
+    radial-gradient(rgba(170, 205, 255, 0.2) 1px, transparent 1.6px) 0 0 / 24px 24px,
+    linear-gradient(135deg, #013ab2 0%, #012b84 55%, #001e5b 100%);
+}
+
+/* big girih in the deep news surface (white) and more open space around the light sections' cards */
+.hv1.hv4.hv4-deep .n4 > .nq--news { --nq-color: #ffffff; --nq-o: 0.11; }
+.hv1.hv4.hv4-deep #hv1-rates,
+.hv1.hv4.hv4-deep #hv1-calc { padding: 120px 0 112px; }
+.hv1.hv4.hv4-deep #hv1-rates .tb-section__head,
+.hv1.hv4.hv4-deep #hv1-calc .tb-section__head { margin-bottom: 60px; }
+@media (max-width: 960px) {
+  .hv1.hv4.hv4-deep #hv1-rates,
+  .hv1.hv4.hv4-deep #hv1-calc { padding: 80px 0 72px; }
+  .hv1.hv4.hv4-deep #hv1-rates .tb-section__head,
+  .hv1.hv4.hv4-deep #hv1-calc .tb-section__head { margin-bottom: 36px; }
+}

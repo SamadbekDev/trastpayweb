@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SiteShell from "@/components/shell/SiteShell";
+import TarifyPage from "@/components/home-variants/tarify/TarifyPage";
 import { getHomePageConfig, getTariffsPage } from "@/api/pageService";
 import type { HomePageConfig } from "@/types/pageConfig";
 import type { TariffsPageConfig } from "@/types/tariffs";
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tarify" },
 };
 
+/** «Тарифы» in the main page's design (components/home-variants/tarify). */
 export default async function TariffsPage() {
   const [homeRes, tariffsRes] = await Promise.allSettled([
     getHomePageConfig(),
@@ -24,11 +25,5 @@ export default async function TariffsPage() {
   const initialTariffs: TariffsPageConfig | null =
     tariffsRes.status === "fulfilled" ? tariffsRes.value : null;
 
-  return (
-    <SiteShell
-      initialSection="tariffs"
-      initialConfig={initialConfig}
-      initialTariffs={initialTariffs}
-    />
-  );
+  return <TarifyPage initialConfig={initialConfig} initialTariffs={initialTariffs} />;
 }
