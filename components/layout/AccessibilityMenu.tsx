@@ -242,6 +242,7 @@ export default function AccessibilityMenu() {
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={pickText(lang, "Специальные возможности", "Maxsus imkoniyatlar", "Accessibility options")}
+        data-hdr="icon"
         className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors ${
           open || isAnyActive ? "bg-[#FFD95A] text-[#110C30]" : "text-[#110C30] hover:bg-[#F2F4F7]"
         }`}
