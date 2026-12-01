@@ -181,6 +181,7 @@ export default function Header({
                   <Link
                     key={link.id}
                     href={link.href}
+                    data-hdr="util"
                     className="text-[11px] font-semibold uppercase tracking-[0.6px] text-[#5B6472]"
                   >
                     {navLabel(link.label)}
@@ -196,6 +197,7 @@ export default function Header({
                     setMobilePillOpen(false);
                     setLangOpen((v) => !v);
                   }}
+                  data-hdr="util"
                   className="flex h-8 items-center px-1.5 text-[12px] font-bold uppercase tracking-[0.6px] text-[#110C30] cursor-pointer"
                 >
                   {currentLang}
@@ -223,9 +225,10 @@ export default function Header({
             </div>
           </div>
 
-          <div className="relative flex h-[56px] w-full items-center gap-1.5 rounded-[20px] bg-white p-1.5 shadow-[0_4px_20px_rgba(17,12,48,0.08)]">
+          <div data-hdr="mbar" className="relative flex h-[56px] w-full items-center gap-1.5 rounded-[20px] bg-white p-1.5 shadow-[0_4px_20px_rgba(17,12,48,0.08)]">
             <Link
               href="/"
+              data-hdr="mlogo"
               className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[14px] px-3 shadow-[0_2px_10px_rgba(18,56,140,0.18)]"
               style={{
                 background:
@@ -255,6 +258,7 @@ export default function Header({
                 setMobileProfileOpen(false);
                 setMobilePillOpen((v) => !v);
               }}
+              data-hdr="mchip"
               className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-between gap-1.5 rounded-[14px] px-3 text-left text-[14px] font-medium text-[#110C30] hover:bg-[#F4F6FA]"
             >
               <span className="truncate">
@@ -291,6 +295,7 @@ export default function Header({
                 setMobilePillOpen(false);
                 setMobileProfileOpen((v) => !v);
               }}
+              data-hdr="micon"
               className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[14px] transition-colors ${
                 mobileProfileOpen
                   ? "bg-[#E6F0FF] text-[#2D6EE3]"
@@ -309,6 +314,7 @@ export default function Header({
                 setLangOpen(false);
                 setMegaOpen(true);
               }}
+              data-hdr="micon"
               className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[14px] text-[#110C30] hover:bg-[#F4F6FA]"
             >
               <Menu size={20} strokeWidth={2} />
@@ -433,7 +439,7 @@ export default function Header({
         </div>
 
         {/* Top bar — Figma: 8px 140px */}
-        <div className="hidden h-16 items-center justify-between gap-4 md:flex">
+        <div data-hdr="top" className="hidden h-16 items-center justify-between gap-4 md:flex">
           <div className="flex min-w-0 items-center gap-4">
             <BrandLogo
               src={config?.logo}
@@ -454,6 +460,8 @@ export default function Header({
                   <button
                     key={item.id}
                     type="button"
+                    data-hdr="nav"
+                    data-active={isActive || undefined}
                     onClick={() => {
                       setActiveNav(item.id);
                       if (targetHref && targetHref !== "#") {
@@ -482,6 +490,7 @@ export default function Header({
                 <Link
                   key={link.id}
                   href={link.href}
+                  data-hdr="util"
                   className="text-[12px] font-medium leading-5 tracking-[0.6px] uppercase text-[#110C30] hover:opacity-70"
                 >
                   {navLabel(link.label)}
@@ -493,6 +502,7 @@ export default function Header({
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
+                data-hdr="util"
                 className="flex items-center py-3.5 text-[12px] font-bold leading-5 tracking-[0.6px] uppercase text-[#110C30] cursor-pointer"
               >
                 {currentLang}
@@ -521,6 +531,7 @@ export default function Header({
 
             <Link
               href="/servisy"
+              data-hdr="login"
               className="hidden sm:inline-flex items-center gap-2 text-[12px] font-medium leading-5 text-[#110C30] hover:text-[#2D68FF]"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -542,6 +553,7 @@ export default function Header({
 
             <button
               type="button"
+              data-hdr="util"
               className="xl:hidden p-2 text-[#110C30] cursor-pointer"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Menu"
@@ -556,6 +568,7 @@ export default function Header({
           <div className="hidden w-full flex-col items-center justify-center pt-3 md:flex">
             <div className="flex w-full max-w-[1197px] flex-col items-start p-3">
               <div
+                data-hdr="bar"
                 className="flex h-16 w-full min-w-0 items-center gap-3 rounded-[20px] p-1.5 lg:gap-4 desk:gap-6"
                 style={{ backgroundColor: "#EAEFF8" }}
               >
@@ -563,6 +576,8 @@ export default function Header({
                   type="button"
                   aria-expanded={megaOpen}
                   aria-controls="site-mega-menu"
+                  data-hdr="menu"
+                  data-active={megaOpen || undefined}
                   onClick={() => {
                     setLangOpen(false);
                     setMobileOpen(false);
@@ -583,6 +598,7 @@ export default function Header({
                 </button>
 
                 <div
+                  data-hdr="chips"
                   className="flex h-[52px] min-w-0 flex-1 sm:flex-auto snap-x items-center gap-4 overflow-x-auto rounded-2xl p-1 [scrollbar-width:none] sm:max-w-[492px] [&::-webkit-scrollbar]:hidden"
                   style={{
                     background:
@@ -595,6 +611,8 @@ export default function Header({
                       <button
                         key={chip.id}
                         type="button"
+                        data-hdr="chip"
+                        data-active={isActive || undefined}
                         onClick={() => {
                           setActiveChip(chip.id);
                           const handled = onChipSelect?.(chip);
@@ -624,6 +642,7 @@ export default function Header({
                         setLangOpen(false);
                         setSearchModalOpen(true);
                       }}
+                      data-hdr="search"
                       className="flex h-[50px] w-full cursor-pointer items-center gap-3 rounded-[14px] border border-[#E8EFEB] bg-[#F0F7FF] py-3 pl-4 pr-6 text-left transition-colors hover:bg-[#E6F1FF]"
                     >
                       <Search
@@ -649,6 +668,7 @@ export default function Header({
                     setLangOpen(false);
                     setSearchModalOpen(true);
                   }}
+                  data-hdr="search-icon"
                   className="flex h-12 w-12 shrink-0 items-center justify-center text-[#172419] desk:hidden cursor-pointer"
                 >
                   <Search size={20} strokeWidth={2.2} />
@@ -656,6 +676,7 @@ export default function Header({
 
                 <Link
                   href="/servisy"
+                  data-hdr="cta"
                   className="hidden h-[52px] shrink-0 items-center justify-center gap-2 rounded-[14px] py-3.5 pl-5 pr-4 text-[16px] font-medium md:inline-flex xl:w-[246px] xl:pl-6 xl:text-[20px] leading-6 text-white shadow-[0_1px_12px_rgba(6,52,123,0.08)] md:ml-auto"
                   style={{
                     background:

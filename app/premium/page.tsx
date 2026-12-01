@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SiteShell from "@/components/shell/SiteShell";
+import SoonPage from "@/components/home-variants/soon/SoonPage";
 import { getHomePageConfig } from "@/api/pageService";
 import type { HomePageConfig } from "@/types/pageConfig";
 
@@ -20,5 +20,5 @@ export default async function PremiumPage() {
     // Graceful fallback
   }
 
-  return <SiteShell initialSection="premium" initialConfig={initialConfig} />;
+  return <SoonPage variant="premium" initialConfig={initialConfig} />;
 }

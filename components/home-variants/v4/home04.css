@@ -1,0 +1,225 @@
+/* =====================================================================
+   /home04 — /home01 («Trastbank 2.0») re-coloured in Trastpay blues
+   #014CE6 → #0039B3 with gradients; editorial news (from /home03);
+   3D «download the app» block. Builds on home01.css (.hv1), scoped .hv4.
+   ===================================================================== */
+.hv1.hv4 {
+  --deep-950: #00309a;
+  --deep-900: #0039b3;
+  --brand-600: #014ce6;
+  --brand-700: #0039b3;
+  --brand-100: #e6eeff;
+  --sun-400: #ffffff;
+  --on-sun: #014ce6;
+  --on-deep-muted: #c7d8ff;
+  --surface-050: #eef4ff;
+  --line-200: #d9e4fb;
+  --focus: #014ce6;
+  --grad: linear-gradient(135deg, #014ce6 0%, #0039b3 100%);
+  --grad-soft: linear-gradient(135deg, #2b6bff 0%, #014ce6 45%, #0039b3 100%);
+  --grad-text: linear-gradient(90deg, #014ce6 0%, #3d7bff 50%, #0039b3 100%);
+  --grad-ice: linear-gradient(90deg, #ffffff 0%, #bfe4ff 45%, #8fd8ff 100%);
+  --shadow-float: 0 24px 64px rgba(1, 76, 230, 0.22);
+}
+
+/* accents: gradient text instead of flat colours */
+.hv1.hv4 .tb-accent { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv1.hv4 .tb-on-deep .tb-accent { background: var(--grad-ice); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv1.hv4 .tb-on-deep .tb-eyebrow, .hv1.hv4 .tb-eyebrow.is-light { color: #bfe4ff; }
+.hv1.hv4 .tb-progress { background: linear-gradient(90deg, #014ce6, #7fe7ff); }
+
+/* buttons: white «sun» buttons on blue, gradient buttons on white */
+.hv1.hv4 .tb-btn--sun:hover { box-shadow: 0 18px 50px rgba(255, 255, 255, 0.35); }
+.hv1.hv4 .tb-btn:not(.tb-btn--sun):not(.tb-btn--ghost):not(.tb-btn--glass) { background: var(--grad-soft); }
+.hv1.hv4 .tb-btn--ghost { box-shadow: inset 0 0 0 1.5px var(--brand-600); --fg: var(--brand-600); }
+.hv1.hv4 .tb-btn--ghost:hover { --bg: var(--brand-600); --fg: #fff; }
+.hv1.hv4 .tb-on-deep .tb-btn--ghost { --bg: rgba(255, 255, 255, 0.08); --fg: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32); }
+.hv1.hv4 .tb-on-deep .tb-btn--ghost:hover { --bg: #fff; --fg: var(--brand-600); }
+.hv1.hv4 .tb-round:hover { background: var(--grad); }
+
+/* ---------- hero ---------- */
+.hv1.hv4 .tb-hero { background: linear-gradient(180deg, rgba(0, 24, 96, 0) 30%, rgba(0, 24, 96, 0.42) 100%), linear-gradient(90deg, #014ce6 0%, #0039b3 100%); }
+.hv1.hv4 .tb-hero__glow { background: radial-gradient(closest-side, rgba(127, 231, 255, 0.32), rgba(127, 231, 255, 0)); }
+.hv1.hv4 .tb-hero__title em .tb-word > span { background: var(--grad-ice); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv1.hv4 .tb-hero__trust { border-top-color: rgba(255, 255, 255, 0.22); }
+.hv1.hv4 .tb-bankcard--elite { background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 30px 70px rgba(0, 24, 96, 0.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.hv1.hv4 .tb-bankcard--elite::before { background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 255, 255, 0.08) 11px 12px); }
+.hv1.hv4 .tb-bankcard:not(.tb-bankcard--elite) { background: linear-gradient(135deg, #0a1640 0%, #002a85 50%, #014ce6 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 70px rgba(0, 24, 96, 0.55); }
+.hv1.hv4 .tb-float-chip { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3); }
+.hv1.hv4 .tb-float-chip i { background: #fff; color: #014ce6; }
+.hv1.hv4 .tb-float-chip i.is-lagoon { background: linear-gradient(135deg, #7fe7ff, #2fd8c8); color: #00309a; }
+.hv1.hv4 .tb-float-chip small { color: #d6e4ff; }
+.hv1.hv4 .tb-ticker { border-top-color: rgba(255, 255, 255, 0.2); background: rgba(0, 24, 96, 0.25); }
+.hv1.hv4 .tb-ticker__item .tb-num { color: #c7d8ff; }
+
+/* ---------- sections ---------- */
+.hv1.hv4 .tb-section--alt { background: linear-gradient(180deg, #f3f7ff 0%, #e7efff 100%); }
+.hv1.hv4 .tb-section--deep { background: radial-gradient(700px circle at 85% 10%, rgba(127, 231, 255, 0.22), transparent 60%), linear-gradient(135deg, #0039b3 0%, #014ce6 60%, #2b6bff 100%); }
+.hv1.hv4 .tb-offers__glow { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.18), transparent); }
+
+/* bento */
+.hv1.hv4 .tb-tile--brand { background: radial-gradient(500px circle at 100% 100%, rgba(127, 231, 255, 0.35), transparent 60%), var(--grad-soft); }
+.hv1.hv4 .tb-tile--deep { background: radial-gradient(420px circle at 85% 20%, rgba(43, 107, 255, 0.55), transparent 60%), linear-gradient(135deg, #00309a, #0a1640); }
+.hv1.hv4 .tb-tile--sun { background: linear-gradient(135deg, #eaf1ff 0%, #cfe0ff 100%); color: var(--ink-900); }
+.hv1.hv4 .tb-tile--sun .tb-tile__go { background: rgba(1, 76, 230, 0.1); color: var(--brand-600); }
+.hv1.hv4 .tb-tile:not(.tb-tile--brand):not(.tb-tile--deep):hover .tb-tile__go { background: var(--grad); }
+.hv1.hv4 .tb-tile--brand:hover .tb-tile__go { background: #fff; color: var(--brand-600); }
+
+/* rates + converter */
+.hv1.hv4 .tb-rates__big { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv1.hv4 .tb-conv { background: radial-gradient(420px circle at 100% 100%, rgba(127, 231, 255, 0.3), transparent 60%), linear-gradient(160deg, #0039b3 0%, #014ce6 100%); }
+.hv1.hv4 .tb-conv::before { display: none; }
+.hv1.hv4 .tb-field:focus-within { border-color: #fff; }
+.hv1.hv4 .tb-swap { border-color: #0a45d1; background: #fff; color: var(--brand-600); }
+
+/* calculator */
+.hv1.hv4 .tb-calc__result { background: radial-gradient(520px circle at 100% 0%, rgba(127, 231, 255, 0.3), transparent 55%), linear-gradient(150deg, #014ce6 0%, #0039b3 100%); }
+.hv1.hv4 .tb-range { background: linear-gradient(90deg, #2b6bff, #0039b3) 0 0 / var(--p, 50%) 100% no-repeat, var(--line-200); }
+.hv1.hv4 .tb-switch[aria-checked="true"] i { background: var(--grad); }
+.hv1.hv4 .tb-tabs__pill { background: var(--grad-soft); box-shadow: 0 8px 20px rgba(1, 76, 230, 0.3); }
+.hv1.hv4 .tb-sugg { background: linear-gradient(150deg, #0039b3, #00309a); }
+.hv1.hv4 .tb-sugg:nth-child(3n + 2) { background: var(--grad-soft); }
+
+/* ---------- news (story layout of /home03) ---------- */
+.hv1.hv4 .n4 { padding-bottom: 24px; }
+.hv1.hv4 .n4__panel { position: relative; overflow: hidden; isolation: isolate; padding: 56px; border-radius: var(--radius-xl); color: #fff; background: linear-gradient(135deg, #00309a 0%, #0039b3 40%, #014ce6 100%); box-shadow: 0 40px 90px rgba(1, 57, 179, 0.25); }
+.hv1.hv4 .n4__glow { position: absolute; z-index: -1; width: 760px; height: 760px; right: -260px; top: -320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(127, 231, 255, 0.3), transparent); pointer-events: none; }
+.hv1.hv4 .n4__panel::after { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(circle at 0% 120%, rgba(255, 255, 255, 0) 0 26px, rgba(255, 255, 255, 0.05) 27px 28px); pointer-events: none; }
+.hv1.hv4 .n4-counter { font: 500 16px/1 var(--font-display); color: #c7d8ff; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.hv1.hv4 .n4-counter b { font-size: 34px; color: #fff; letter-spacing: -0.03em; }
+.hv1.hv4 .n4-round { background: rgba(255, 255, 255, 0.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.hv1.hv4 .n4-round:hover { background: #fff; color: var(--brand-600); }
+.hv1.hv4 .n4-story { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: stretch; min-height: 420px; }
+.hv1.hv4 .n4-visual { position: relative; display: block; min-height: 380px; border-radius: var(--radius-lg); overflow: hidden; background: #0a1640; box-shadow: 0 30px 60px rgba(0, 24, 96, 0.35); }
+.hv1.hv4 .n4-visual__in { position: absolute; inset: 0; animation: hv4-wipe 1.1s var(--ease-out) both; }
+.hv1.hv4 .n4-visual__in > img { width: 100%; height: 100%; object-fit: cover; animation: hv4-zoom 7s linear both; }
+.hv1.hv4 .n4-type { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; background: radial-gradient(520px circle at 80% 0%, rgba(127, 231, 255, 0.4), transparent 60%), linear-gradient(160deg, #2b6bff 0%, #014ce6 45%, #0a1640 100%); }
+.hv1.hv4 .n4-type img { position: absolute; right: 26px; top: 26px; width: 130px; opacity: 0.55; }
+.hv1.hv4 .n4-type .big { font: 600 clamp(110px, 13vw, 200px)/0.82 var(--font-display); letter-spacing: -0.05em; background: var(--grad-ice); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv1.hv4 .n4-type .mon { margin-top: 14px; font: 500 22px/1.2 var(--font-display); color: #fff; }
+.hv1.hv4 .n4-text { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.hv1.hv4 .n4-text > * { animation: hv1-fade-up 0.8s var(--ease-out) both; }
+.hv1.hv4 .n4-text > :nth-child(2) { animation-delay: 0.08s; }
+.hv1.hv4 .n4-text > :nth-child(3) { animation-delay: 0.16s; }
+.hv1.hv4 .n4-text > :nth-child(4) { animation-delay: 0.24s; }
+.hv1.hv4 .n4-cat { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: #c7d8ff; }
+.hv1.hv4 .n4-text h3 { margin: 0; font: 500 clamp(26px, 2.9vw, 44px)/1.12 var(--font-display); letter-spacing: -0.02em; }
+.hv1.hv4 .n4-text p { margin: 0; max-width: 560px; font-size: 17px; line-height: 1.55; color: #d6e4ff; }
+.hv1.hv4 .n4-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; margin-top: 44px; }
+.hv1.hv4 .n4-track button { min-width: 0; padding: 14px 0 0; border: 0; background: none; text-align: left; cursor: pointer; color: rgba(255, 255, 255, 0.6); transition: color 300ms; }
+.hv1.hv4 .n4-track button:hover, .hv1.hv4 .n4-track button.is-active { color: #fff; }
+.hv1.hv4 .n4-track button > span { display: block; height: 3px; margin-bottom: 12px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.2); }
+.hv1.hv4 .n4-track button > span i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #fff, #7fe7ff); }
+.hv1.hv4 .n4-track button.is-done > span i { transform: scaleX(1); background: rgba(255, 255, 255, 0.55); }
+.hv1.hv4 .n4-track button.is-active > span i { animation: hv1-progress linear forwards; }
+.hv1.hv4 .n4-track b { display: block; margin-bottom: 6px; font: 600 15px/1 var(--font-display); }
+.hv1.hv4 .n4-track small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.4; }
+@keyframes hv4-wipe { from { clip-path: inset(0 100% 0 0 round 28px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+@keyframes hv4-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+/* ---------- download the app (big 3D phones) ---------- */
+/* the panel's right side matches the blue of the phone picture (~#2659C8), so the faded edges disappear */
+.hv1.hv4 .app4 { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 440px; border-radius: 32px; color: #fff; background: radial-gradient(560px circle at 76% 58%, rgba(255, 255, 255, 0.14), transparent 65%), linear-gradient(115deg, #014ce6 0%, #1d57da 48%, #2153c4 100%); box-shadow: 0 30px 80px rgba(1, 57, 179, 0.22); }
+.hv1.hv4 .app4__text { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 48px 56px; }
+.hv1.hv4 .app4__title { margin: 14px 0 0; max-width: 560px; font: 600 clamp(26px, 2.5vw, 36px)/1.12 var(--font-display); letter-spacing: -0.025em; }
+.hv1.hv4 .app4__accent { background: var(--grad-ice); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hv1.hv4 .app4__lead { margin: 14px 0 0; max-width: 440px; font-size: 16px; line-height: 1.5; color: #d6e4ff; }
+.hv1.hv4 .app4__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 26px; }
+.hv1.hv4 .app4__cta .tb-btn { height: 48px; padding: 0 22px; font-size: 15px; }
+.hv1.hv4 .app4__store { display: inline-flex; align-items: center; gap: 7px; height: 48px; padding: 0 15px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background 200ms; }
+.hv1.hv4 .app4__store:hover { background: rgba(255, 255, 255, 0.12); }
+.hv1.hv4 .app4__store { font-size: 13.5px; }
+.hv1.hv4 .app4__qr { display: flex; align-items: center; gap: 14px; max-width: 420px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 13px; line-height: 1.4; color: #c7d8ff; transition: color 200ms; }
+.hv1.hv4 .app4__qr:hover { color: #fff; }
+.hv1.hv4 .app4__qrcode { flex: none; padding: 6px; border-radius: 12px; background: #fff; }
+.hv1.hv4 .app4__qrcode svg { display: block; }
+.hv1.hv4 .app4__stage { position: relative; min-height: 440px; perspective: 1400px; }
+.hv1.hv4 .app4__light { position: absolute; left: 50%; top: 56%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.2), transparent); pointer-events: none; }
+.hv1.hv4 .app4__device { --rx: 0deg; --ry: 0deg; position: absolute; inset: 0; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 900ms var(--ease-out); }
+/* the two phones sit at ~71% / 64% of the picture: scale it so they fill the panel height and rise from its bottom edge */
+.hv1.hv4 .app4__device img { position: absolute; left: 50%; top: -52%; height: 170%; width: auto; max-width: none; transform: translateX(-71%); -webkit-mask-image: radial-gradient(ellipse 28% 42% at 70% 62%, #000 80%, transparent 100%); mask-image: radial-gradient(ellipse 28% 42% at 70% 62%, #000 80%, transparent 100%); animation: hv4-rise 1.2s var(--ease-out) both, hv4-float 7s 1.2s ease-in-out infinite; }
+@keyframes hv4-rise { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hv4-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* ---------- docked ticker (portal) ---------- */
+.hv1.hv4.tb-dock .tb-ticker { background: linear-gradient(90deg, rgba(1, 76, 230, 0.94), rgba(0, 57, 179, 0.94)); border-top-color: rgba(255, 255, 255, 0.22); box-shadow: 0 -18px 40px rgba(1, 57, 179, 0.3); }
+.hv1.hv4.tb-dock .tb-ticker__item .tb-num { color: #d6e4ff; }
+
+/* ---------- responsive ---------- */
+.hv1.hv4 .n4-story > *, .hv1.hv4 .app4 > * { min-width: 0; }
+@media (max-width: 960px) {
+  .hv1.hv4 .n4__panel { padding: 32px 22px; border-radius: var(--radius-lg); }
+  .hv1.hv4 .n4-story { grid-template-columns: 1fr; gap: 28px; }
+  .hv1.hv4 .app4 { grid-template-columns: 1fr; }
+  .hv1.hv4 .app4__text { padding: 40px 28px 8px; }
+  .hv1.hv4 .app4__stage { min-height: 380px; }
+  .hv1.hv4 .n4-visual { min-height: 260px; }
+  .hv1.hv4 .n4-track { grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 30px; }
+  .hv1.hv4 .n4-track small { display: none; }
+}
+@media (max-width: 560px) {
+  .hv1.hv4 .n4-counter b { font-size: 26px; }
+  .hv1.hv4 .app4 { border-radius: 26px; }
+  .hv1.hv4 .app4__text { padding: 32px 22px 4px; }
+  .hv1.hv4 .app4__stage { min-height: 300px; }
+  .hv1.hv4 .app4__device img { top: -55%; height: 180%; }
+  .hv1.hv4 .app4__lead { font-size: 15px; }
+  .hv1.hv4 .app4__cta { margin-top: 22px; }
+  .hv1.hv4 .app4__cta .tb-btn { width: 100%; }
+  .hv1.hv4 .app4__store { flex: 1 1 0; justify-content: center; min-width: 0; height: 44px; padding: 0 10px; font-size: 12.5px; }
+  /* a QR code is pointless on the phone that would scan it */
+  .hv1.hv4 .app4__qr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv1.hv4 .app4__device img { animation: none; }
+  .hv1.hv4 .n4-track button.is-active > span i { animation: none; transform: scaleX(1); }
+}
+
+/* =====================================================================
+   Header (the site's own menu) re-skinned for /home04 — the same blue
+   gradient as the hero, glass pills, white accents.
+   ===================================================================== */
+.hvh4 [data-site-header] {
+  background: radial-gradient(450px circle at calc(100% - 250px) calc(100% + 200px), rgba(127, 231, 255, 0.32), rgba(127, 231, 255, 0) 100%), linear-gradient(90deg, #014ce6 0%, #0039b3 100%);
+  font-family: var(--hv1-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.hvh4 [data-hdr="top"] img { filter: brightness(0) invert(1); }
+.hvh4 [data-hdr="nav"] { position: relative; color: #c7d8ff !important; transition: color 180ms; }
+.hvh4 [data-hdr="nav"]:hover, .hvh4 [data-hdr="nav"][data-active], .hvh4 [data-hdr="top"] nav > [data-hdr="nav"]:first-child { color: #fff !important; }
+.hvh4 [data-hdr="top"] nav > [data-hdr="nav"]:first-child { font-weight: 700; }
+.hvh4 [data-hdr="nav"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, #7fe7ff); transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.hvh4 [data-hdr="nav"]:hover::after, .hvh4 [data-hdr="nav"][data-active]::after, .hvh4 [data-hdr="top"] nav > [data-hdr="nav"]:first-child::after { transform: scaleX(1); }
+.hvh4 [data-hdr="util"], .hvh4 [data-hdr="login"], .hvh4 [data-hdr="icon"]:not([class*="FFD95A"]) { color: #fff !important; }
+.hvh4 [data-hdr="util"]:hover, .hvh4 [data-hdr="login"]:hover { color: #bfe4ff !important; opacity: 1 !important; }
+.hvh4 [data-hdr="login"] path { fill: currentColor; }
+.hvh4 [data-hdr="icon"]:not([class*="FFD95A"]):hover { background: rgba(255, 255, 255, 0.16) !important; }
+.hvh4 [data-hdr="bar"] { background: rgba(255, 255, 255, 0.12) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 18px 40px rgba(0, 24, 96, 0.2); border-radius: 999px; backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); }
+.hvh4 [data-hdr="menu"], .hvh4 [data-hdr="menu"] svg { color: #fff !important; }
+.hvh4 [data-hdr="menu"] { border-radius: 999px; transition: background 180ms; }
+.hvh4 [data-hdr="menu"]:hover { background: rgba(255, 255, 255, 0.12) !important; }
+.hvh4 [data-hdr="menu"][data-active] { background: rgba(255, 255, 255, 0.2) !important; box-shadow: none !important; }
+.hvh4 [data-hdr="chips"] { background: rgba(0, 24, 96, 0.22) !important; border-radius: 999px; }
+.hvh4 [data-hdr="chip"] { color: #c7d8ff !important; border-radius: 999px; }
+.hvh4 [data-hdr="chip"]:hover { color: #fff !important; }
+.hvh4 [data-hdr="chip"][data-active] { background: #fff !important; color: #014ce6 !important; box-shadow: 0 8px 20px rgba(0, 24, 96, 0.25) !important; }
+.hvh4 [data-hdr="search"] { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 255, 255, 0.22) !important; border-radius: 999px; }
+.hvh4 [data-hdr="search"]:hover { background: rgba(255, 255, 255, 0.16) !important; }
+.hvh4 [data-hdr="search"] * { color: #c7d8ff !important; }
+.hvh4 [data-hdr="search-icon"] { color: #fff !important; }
+.hvh4 [data-hdr="cta"] { background: #fff !important; color: #014ce6 !important; border-radius: 999px; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 24, 96, 0.25) !important; transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 320ms; }
+.hvh4 [data-hdr="cta"]:hover { transform: translateY(-2px); box-shadow: 0 18px 50px rgba(255, 255, 255, 0.35) !important; }
+.hvh4 [data-hdr="cta"] rect, .hvh4 [data-hdr="cta"] path { stroke: currentColor; }
+.hvh4 [data-hdr="mbar"] { background: rgba(255, 255, 255, 0.12) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24) !important; }
+.hvh4 [data-hdr="mlogo"] { background: rgba(0, 24, 96, 0.35) !important; box-shadow: none !important; }
+.hvh4 [data-hdr="mchip"] { color: #fff !important; }
+.hvh4 [data-hdr="mchip"] svg { color: #c7d8ff !important; }
+.hvh4 [data-hdr="micon"] { color: #fff !important; background: rgba(255, 255, 255, 0.12) !important; }
+.hvh4 [data-hdr="micon"] span { background: #7fe7ff !important; }
+
+/* ---------- footer of /home04: Trastpay blues + sitora naqsh + dolphin (layout skin in shared/naqsh.css) ---------- */
+.hvh4:not(.hvh4-deep):not(.hvh4-night) footer[data-ftr] {
+  background:
+    radial-gradient(760px 380px at 88% 0%, rgba(127, 231, 255, 0.22), transparent 70%),
+    radial-gradient(620px 320px at 0% 100%, rgba(255, 255, 255, 0.1), transparent 70%),
+    linear-gradient(115deg, #014ce6 0%, #0039b3 100%);
+}

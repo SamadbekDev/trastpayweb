@@ -83,7 +83,7 @@ export function NavDropdown({
 
   return (
     <div ref={ref} className={wide ? "" : "relative"}>
-      <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((v) => !v)} className={navText(active || open)}>
+      <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((v) => !v)} data-hdr="nav" data-active={active || open || undefined} className={navText(active || open)}>
         <span className="bold-stable" data-text={label}>
           {label}
         </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { FooterConfig } from "@/types/pageConfig";
@@ -14,6 +15,8 @@ const GUTTER = {
 interface FooterProps {
   config?: FooterConfig;
   gutter?: keyof typeof GUTTER;
+  /** Optional artwork behind the footer content (the home page designs put their ornament + dolphin here). */
+  decor?: ReactNode;
 }
 
 function AppleIcon() {
@@ -39,13 +42,17 @@ function detectStorePlatform(label: string, url: string, index: number): "apple"
   return index === 0 ? "apple" : "android";
 }
 
-export default function Footer({ config, gutter = "default" }: FooterProps) {
+export default function Footer({ config, gutter = "default", decor }: FooterProps) {
   if (!config) return null;
 
   return (
-    <footer className="w-full bg-[#004B7C] text-white/87">
+    <footer
+      className={`w-full bg-[#004B7C] text-white/87${decor ? " relative isolate overflow-hidden" : ""}`}
+      data-ftr={decor ? "" : undefined}
+    >
+      {decor}
       <div
-        className={`mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 lg:py-10 ${GUTTER[gutter]}`}
+        className={`mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 lg:py-10 ${GUTTER[gutter]}${decor ? " relative z-[1]" : ""}`}
       >
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Contacts + social */}
