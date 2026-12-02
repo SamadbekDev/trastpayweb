@@ -6,18 +6,14 @@ import { Crown, Users } from "lucide-react";
 import type { HomePageConfig, Language } from "@/types/pageConfig";
 import { pickText, useLang } from "@/hooks/useLang";
 import { BACK_LABEL, COPY } from "./copy";
-import VariantShell from "../VariantShell";
-import { Products, Waves } from "../v1/Home01";
+import PageShell from "../PageShell";
+import { Products, Waves } from "../sections";
 import { useHomeView } from "../shared/useHomeView";
 import { Naqsh } from "../shared/Naqsh";
-import { DolphinEmblem } from "../shared/Dolphin";
 import { Icon } from "../shared/icons";
 import { useReveal } from "../shared/motion";
 import { splitAccent } from "../shared/text";
-import { v1Display, v1Sans } from "../v1/font";
-import "../v1/home01.css";
-import "../v4/home04.css";
-import "../v2/home02.css";
+import { fontVars } from "../font";
 import "./soon.css";
 
 type Variant = "family" | "premium";
@@ -37,24 +33,14 @@ const PLANNED: Record<Variant, (lang: Language) => string[]> = {
 };
 
 /**
- * /dlya-semi and /premium in the main page's design: the same frame (re-skinned header, footer with girih + dolphin),
- * a deep Trastpay-blue «coming soon» hero and, below it, the bank's products (the white section with the mandala).
+ * /dlya-semi and /premium in the main page's design: the same frame (PageShell), a deep Trastpay-blue «coming soon»
+ * hero and, below it, the bank's products (the white section with the mandala).
  */
 export default function SoonPage({ variant, initialConfig }: { variant: Variant; initialConfig: HomePageConfig | null }) {
   return (
-    <VariantShell
-      initialConfig={initialConfig}
-      section={variant}
-      theme={`hvh4 hvh4-deep ${v1Display.variable} ${v1Sans.variable}`}
-      footerDecor={
-        <>
-          <Naqsh kind="girih" side="left" className="nq--footer" />
-          <DolphinEmblem className="de--footer" />
-        </>
-      }
-    >
+    <PageShell initialConfig={initialConfig} section={variant}>
       {(config) => <Soon variant={variant} config={config} />}
-    </VariantShell>
+    </PageShell>
   );
 }
 
@@ -69,9 +55,9 @@ function Soon({ variant, config }: { variant: Variant; config: HomePageConfig })
   const premium = variant === "premium";
 
   return (
-    <div ref={root} className={`hv1 hv4 hv4-deep sn sn--${variant} ${v1Display.variable} ${v1Sans.variable}`}>
+    <div ref={root} className={`hv1 hv4 hv4-deep sn sn--${variant} ${fontVars}`}>
       <section className="tb-hero tb-on-deep sn-hero">
-        <Waves tone="blue" />
+        <Waves />
         <div className="tb-hero__glow" aria-hidden />
         <Naqsh kind="girih" side="left" size="lg" className="nq--on-deep" />
         <div className="tb-container">
@@ -117,7 +103,7 @@ function Soon({ variant, config }: { variant: Variant; config: HomePageConfig })
         </div>
       </section>
 
-      <Products v={v} lang={lang} decor={<Naqsh kind="mandala" tone="half" side="right" />} />
+      <Products v={v} lang={lang} decor={<Naqsh kind="mandala" side="right" />} />
     </div>
   );
 }

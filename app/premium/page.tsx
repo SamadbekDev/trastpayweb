@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SoonPage from "@/components/home-variants/soon/SoonPage";
+import SoonPage from "@/components/home/soon/SoonPage";
 import { getHomePageConfig } from "@/api/pageService";
 import type { HomePageConfig } from "@/types/pageConfig";
 

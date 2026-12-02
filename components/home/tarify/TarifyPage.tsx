@@ -8,22 +8,18 @@ import { pickText, useLang } from "@/hooks/useLang";
 import { useTariffsPageConfig } from "@/hooks/useTariffsPageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { TrastbankError } from "@/components/PageStatus";
-import VariantShell from "../VariantShell";
-import { Heading, Waves } from "../v1/Home01";
+import PageShell from "../PageShell";
+import { Heading, Waves } from "../sections";
 import { Naqsh } from "../shared/Naqsh";
-import { DolphinEmblem } from "../shared/Dolphin";
 import { Icon } from "../shared/icons";
 import { useReveal } from "../shared/motion";
 import { pad2, splitAccent, vars } from "../shared/text";
-import { v1Display, v1Sans } from "../v1/font";
-import "../v1/home01.css";
-import "../v4/home04.css";
-import "../v2/home02.css";
+import { fontVars } from "../font";
 import "./tarify.css";
 
 /**
- * /tarify in the main page's design: the same frame (re-skinned header, footer with girih + dolphin), the deep
- * Trastpay-blue hero with waves and the white section with the half mandala. Content = the CMS tariffs config.
+ * /tarify in the main page's design: the same frame (PageShell), the deep Trastpay-blue hero with waves and the white
+ * section with the half mandala. Content = the CMS tariffs config.
  */
 export default function TarifyPage({
   initialConfig,
@@ -33,19 +29,9 @@ export default function TarifyPage({
   initialTariffs: TariffsPageConfig | null;
 }) {
   return (
-    <VariantShell
-      initialConfig={initialConfig}
-      section="tariffs"
-      theme={`hvh4 hvh4-deep ${v1Display.variable} ${v1Sans.variable}`}
-      footerDecor={
-        <>
-          <Naqsh kind="girih" side="left" className="nq--footer" />
-          <DolphinEmblem className="de--footer" />
-        </>
-      }
-    >
+    <PageShell initialConfig={initialConfig} section="tariffs">
       {() => <Tariffs initialConfig={initialTariffs} />}
-    </VariantShell>
+    </PageShell>
   );
 }
 
@@ -82,9 +68,9 @@ function Tariffs({ initialConfig }: { initialConfig: TariffsPageConfig | null })
   const k = `${audience}-${lang}`;
 
   return (
-    <div ref={root} className={`hv1 hv4 hv4-deep tf ${v1Display.variable} ${v1Sans.variable}`}>
+    <div ref={root} className={`hv1 hv4 hv4-deep tf ${fontVars}`}>
       <section className="tb-hero tb-on-deep tf-hero">
-        <Waves tone="blue" />
+        <Waves />
         <div className="tb-hero__glow" aria-hidden />
         <Naqsh kind="girih" side="right" size="lg" className="nq--on-deep" />
         <div className="tb-container">
@@ -158,7 +144,7 @@ function Tariffs({ initialConfig }: { initialConfig: TariffsPageConfig | null })
 
       {content && content.cards.length > 0 && (
         <section className="tb-section tb-section--alt tf-cards" id="tf-cards">
-          <Naqsh kind="mandala" tone="half" side="right" />
+          <Naqsh kind="mandala" side="right" />
           <div className="tb-container">
             <div className="tb-section__head">
               <Heading eyebrow={pickText(lang, "Документы · PDF", "Hujjatlar · PDF", "Documents · PDF")} title={content.sectionTitle} />

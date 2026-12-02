@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { usePrefersReducedMotion } from "./motion";
 import "./dolphin.css";
 
-/** The dolphin of the Trastbank logo (public/images/home-variants/logo-*.svg) without the wordmark: back, tail, belly, mouth line. */
+/** The dolphin of the Trastbank logo (public/images/home/logo-white.svg) without the wordmark: back, tail, belly, mouth line. */
 const PATHS = [
   "M94.4 32.1C94.0 31.7 94.2 31.5 94.1 31.0C91.8 14.6 64.8 10.3 52.0 10.4C48.7 10.3 47.2 8.8 44.2 6.6C41.3 4.5 36.3 1.8 34.5 1.2C30.8 0.2 33.7 5.1 34.5 6.0C34.3 2.2 43.3 9.6 44.5 10.5C47.1 12.3 48.9 13.2 51.9 13.3C62.6 13.2 73.0 15.8 79.5 19.5C86.1 23.1 88.2 25.8 88.8 30.4C88.9 30.8 88.8 31.1 89.1 31.4C89.6 31.9 94.4 36.3 91.7 36.7C95.4 38.2 97.8 38.4 98.3 37.5C98.8 36.6 96.9 34.5 94.4 32.1Z",
   "M36.1 7.5C37.1 9.6 37.3 12.1 34.5 14.1C21.5 22.4 9.3 33.6 7.5 49.8C7.4 50.6 7.4 51.1 6.7 51.6C3.4 54.2 1.2 57.7 0.0 61.7C-0.3 63.4 0.9 62.2 1.3 61.7C3.6 59.2 6.4 61.5 8.4 58.4C9.8 59.4 12.0 57.7 13.0 59.5C13.2 60.0 13.6 60.1 13.9 59.7C15.4 58.0 14.7 56.2 14.2 54.5C13.9 54.4 13.7 54.4 13.5 54.2C11.7 56.9 9.3 54.9 7.2 57.1C6.8 57.5 5.7 58.5 6.1 57.1C7.2 53.6 9.6 50.7 12.5 48.5C13.1 48.0 13.1 47.5 13.2 46.9C14.7 32.8 26.1 23.6 37.4 16.3C41.2 13.7 37.8 9.5 36.1 7.5Z",
@@ -21,56 +21,6 @@ export function Dolphin({ className }: { className?: string }) {
         <path key={i} d={d} />
       ))}
     </svg>
-  );
-}
-
-/**
- * A luminous dolphin leaping out of the water/horizon and diving back in a parabolic arc,
- * accompanied by a glowing arc trace, concentric entry/exit water rings, and crest spray droplets.
- * Size, travel, and height come from CSS variables on the placement class (see dolphin.css / home03.css).
- */
-export function DolphinLeap({ className = "", showArc = false }: { className?: string; showArc?: boolean }) {
-  const gradId = useId();
-  return (
-    <span className={`dl ${className}`} aria-hidden>
-      {showArc && (
-        <svg className="dl__arc" viewBox="0 0 240 200" fill="none" preserveAspectRatio="none">
-          <path
-            className="dl__arc-path"
-            d="M 12 188 Q 112 8 228 160"
-            stroke={`url(#${gradId})`}
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            pathLength={100}
-          />
-          <defs>
-            <linearGradient id={gradId} x1="0%" y1="100%" x2="100%" y2="80%">
-              <stop offset="0%" stopColor="rgba(127, 231, 255, 0)" />
-              <stop offset="35%" stopColor="rgba(155, 224, 255, 0.85)" />
-              <stop offset="70%" stopColor="rgba(255, 255, 255, 0.9)" />
-              <stop offset="100%" stopColor="rgba(61, 145, 255, 0)" />
-            </linearGradient>
-          </defs>
-        </svg>
-      )}
-      <span className="dl__ring" />
-      <span className="dl__ring dl__ring--late" />
-      <span className="dl__ring dl__ring--land" />
-      <span className="dl__ring dl__ring--land-late" />
-      <span className="dl__spray">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="dl__x">
-        <span className="dl__y">
-          <span className="dl__flex">
-            <Dolphin className="dl__fish" />
-          </span>
-        </span>
-      </span>
-    </span>
   );
 }
 
@@ -107,7 +57,7 @@ export function DolphinSwim({ className = "", withCurrent = false }: { className
 }
 
 /**
- * /home02 Hero staging cue: subtle luminous water ripples & surface current beneath the dolphin's
+ * Hero staging cue on «/»: subtle luminous water ripples & surface current beneath the dolphin's
  * starting crest in the hero so it feels anchored to the waves before diving on scroll.
  */
 export function DolphinHeroSurface({ className = "" }: { className?: string }) {
@@ -605,7 +555,7 @@ export function DolphinDive() {
 
   if (reduced || !mounted) return null;
   return createPortal(
-    <div className="hv1 dd-layer" aria-hidden>
+    <div className="hv1 hv4 hv4-deep dd-layer" aria-hidden>
       <svg ref={svgRef} className="dd-trail is-dark" width="100%" height="100%" aria-hidden>
         <defs>
           <linearGradient ref={laneGradRef} id={`ddl${gradId}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
