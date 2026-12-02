@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Language } from "@/types/pageConfig";
 
-/** Static captions of the experimental home pages (/home01–/home03); the content itself comes from the CMS. */
+/** Static captions of the home design; the content itself comes from the CMS. */
 const T = {
   since: {
     ru: "ЧАБ «Трастбанк» · с 1994 года",
@@ -20,12 +20,10 @@ const T = {
   calcTitleA: { ru: "Рассчитайте", uz: "O‘z foydangizni", en: "Calculate" },
   calcTitleB: { ru: "свою выгоду", uz: "hisoblang", en: "your benefit" },
   offers: { ru: "Спецпредложения", uz: "Maxsus takliflar", en: "Special offers" },
-  app: { ru: "Мобильное приложение", uz: "Mobil ilova", en: "Mobile app" },
   more: { ru: "Подробнее", uz: "Batafsil", en: "Details" },
   sum: { ru: "сум", uz: "so‘m", en: "UZS" },
   rate: { ru: "Ставка", uz: "Stavka", en: "Rate" },
   term: { ru: "Срок", uz: "Muddat", en: "Term" },
-  amount: { ru: "Сумма", uz: "Summa", en: "Amount" },
   perYear: { ru: "годовых", uz: "yillik", en: "per year" },
   live: { ru: "Онлайн-курс", uz: "Onlayn kurs", en: "Live rate" },
   prev: { ru: "Назад", uz: "Orqaga", en: "Previous" },
@@ -36,13 +34,8 @@ const T = {
   founded: { ru: "год основания", uz: "tashkil etilgan yil", en: "year founded" },
   ratingSp: { ru: "рейтинг S&P, прогноз «Стабильный»", uz: "S&P reytingi, «Barqaror» prognoz", en: "S&P rating, «Stable» outlook" },
   offices: { ru: "офисов и центров банковских услуг", uz: "ofis va bank xizmatlari markazi", en: "offices and banking centres" },
-  income: { ru: "Доход", uz: "Daromad", en: "Income" },
-  overpay: { ru: "Переплата", uz: "Ortiqcha to‘lov", en: "Interest paid" },
-  totalPay: { ru: "Всего выплат", uz: "Jami to‘lovlar", en: "Total payments" },
   scanQr: { ru: "Наведите камеру телефона, чтобы скачать", uz: "Yuklab olish uchun telefon kamerasini qarating", en: "Point your phone camera to download" },
   download: { ru: "Скачать приложение", uz: "Ilovani yuklab olish", en: "Download the app" },
-  design: { ru: "Дизайн", uz: "Dizayn", en: "Design" },
-  original: { ru: "Текущий", uz: "Asl", en: "Current" },
 } satisfies Record<string, Record<Language, string>>;
 
 export type TextKey = keyof typeof T;

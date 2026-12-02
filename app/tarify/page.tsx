@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TarifyPage from "@/components/home-variants/tarify/TarifyPage";
+import TarifyPage from "@/components/home/tarify/TarifyPage";
 import { getHomePageConfig, getTariffsPage } from "@/api/pageService";
 import type { HomePageConfig } from "@/types/pageConfig";
 import type { TariffsPageConfig } from "@/types/tariffs";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tarify" },
 };
 
-/** «Тарифы» in the main page's design (components/home-variants/tarify). */
+/** «Тарифы» in the main page's design (components/home/tarify). */
 export default async function TariffsPage() {
   const [homeRes, tariffsRes] = await Promise.allSettled([
     getHomePageConfig(),

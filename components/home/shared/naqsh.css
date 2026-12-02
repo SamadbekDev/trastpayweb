@@ -1,0 +1,166 @@
+/* =====================================================================
+   Samarkand ornaments (naqsh) behind sections — see Naqsh.tsx.
+   Quiet by design: a few percent of opacity, anchored to one side,
+   fading out towards the content and at the section edges.
+   Placement variables: --nq-color, --nq-o, --nq-w.
+   ===================================================================== */
+
+.nq {
+  --nq-color: #014ce6;
+  --nq-o: 0.14;
+  --nq-w: min(52%, 780px);
+  --nq-dir: to left;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  width: var(--nq-w);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--nq-color);
+  opacity: var(--nq-o);
+}
+.nq--right { right: 0; --nq-dir: to left; }
+.nq--left { left: 0; --nq-dir: to right; }
+
+/* the girih field fades towards the content and at the top / bottom */
+.nq--girih {
+  -webkit-mask-image:
+    linear-gradient(var(--nq-dir), #000 0%, rgba(0, 0, 0, 0.75) 32%, transparent 94%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(var(--nq-dir), #000 0%, rgba(0, 0, 0, 0.75) 32%, transparent 94%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* the ornament field on 40–50% of the section: anchored to its side, fading out towards the middle */
+.nq.nq--lg {
+  --nq-w: 46%;
+  --nq-o: 0.2;
+  width: var(--nq-w);
+  -webkit-mask-image:
+    linear-gradient(var(--nq-dir), #000 0%, rgba(0, 0, 0, 0.8) 45%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(var(--nq-dir), #000 0%, rgba(0, 0, 0, 0.8) 45%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+.nq--lg .nq__line { stroke-width: 0.9; }
+@media (max-width: 640px) {
+  .nq.nq--lg { --nq-w: 72%; }
+}
+
+.nq__svg {
+  position: absolute;
+  left: 0;
+  top: -64px;
+  display: block;
+  width: 100%;
+  height: calc(100% + 128px);
+}
+.nq__fill { fill: currentColor; fill-opacity: 0.2; stroke: none; }
+.nq__line { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linejoin: round; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* a slow parallax drift of the pattern fields while the section crosses the screen */
+  @supports (animation-timeline: view()) {
+    .nq__svg {
+      animation: nq-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes nq-turn { to { transform: rotate(360deg); } }
+@keyframes nq-drift {
+  from { transform: translate3d(0, 48px, 0); }
+  to { transform: translate3d(0, -48px, 0); }
+}
+
+/* ---------- hosts: the ornament sits above the section background, below its content ---------- */
+.hv1 .tb-section:has(> .nq) { position: relative; }
+.hv1 .tb-section:has(> .nq) > .tb-container { position: relative; z-index: 1; }
+
+/* ---------- placements on deep surfaces ---------- */
+.nq--on-deep { --nq-color: #ffffff; --nq-o: 0.17; }
+
+/* footer (PageShell → Footer decor): ornament on the left, the dolphin emblem on the right */
+.nq--footer { --nq-color: #9be0ff; --nq-o: 0.15; --nq-w: min(48%, 720px); }
+.de--footer {
+  left: 47%;
+  bottom: -64px;
+  width: min(40vw, 520px);
+  transform: rotate(-6deg);
+}
+.de--footer .de__mark { opacity: 0.22; filter: drop-shadow(0 0 30px rgba(127, 231, 255, 0.3)); }
+.de--footer .de__echo { opacity: 0.3; }
+@media (max-width: 767px) {
+  .de--footer { left: auto; width: 300px; right: -46px; bottom: -36px; }
+  .nq--footer { --nq-w: 100%; --nq-o: 0.08; }
+}
+
+/* ---------- the footer that carries the decor (Footer `decor` → [data-ftr]): layout skin ---------- */
+footer[data-ftr] { color: rgba(255, 255, 255, 0.82); }
+footer[data-ftr]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ftr-line, rgba(155, 224, 255, 0.6)) 30%, rgba(255, 255, 255, 0.8) 55%, transparent);
+}
+footer[data-ftr] > div { padding-top: 56px; padding-bottom: 40px; }
+footer[data-ftr] > div > div:last-child { padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.6); }
+footer[data-ftr] p.font-medium { color: #fff; }
+footer[data-ftr] li a { color: rgba(255, 255, 255, 0.74); transition: color 0.2s; }
+footer[data-ftr] li a:hover { color: #fff; }
+footer[data-ftr] .text-\[\#004B7C\] { color: #012b84; }
+footer[data-ftr] .bg-white\/87 { background: #fff; box-shadow: 0 10px 30px rgba(0, 12, 48, 0.35); }
+@media (max-width: 1023px) {
+  footer[data-ftr] > div { padding-top: 40px; padding-bottom: 32px; }
+}
+
+/* big ornament on deep surfaces: white, kept calm */
+.nq.nq--lg.nq--on-deep { --nq-o: 0.12; }
+.hv1.hv4 .app4 > .nq.nq--lg { --nq-w: 50%; --nq-o: 0.15; }
+
+/* =====================================================================
+   «mandala» — the medallion the user sent, on the white sections.
+   public/images/home/naqsh-mandala.svg was traced from their picture: one clean 30° wedge repeated 12 times.
+   Used as a mask, so the paint is plain CSS. One colour (the picture's navy): a single big medallion centred on the
+   section's side edge, so exactly half of it shows, as tall as the section allows; it turns slowly.
+   ===================================================================== */
+.nq.nq--mandala {
+  left: 0;
+  right: 0;
+  width: auto;
+  overflow: hidden;
+  overflow: clip; /* clip: no scroll container */
+  opacity: 1;
+}
+.nq-md {
+  position: absolute;
+  top: 50%;
+  display: block;
+  height: min(calc(100% - 48px), 1600px, 130vw);
+  aspect-ratio: 1;
+  background: #2b1e73;
+  opacity: 0.075;
+  -webkit-mask: url(/images/home/naqsh-mandala.svg) center / contain no-repeat;
+  mask: url(/images/home/naqsh-mandala.svg) center / contain no-repeat;
+}
+.nq--right .nq-md { right: 0; translate: 50% -50%; }
+.nq--left .nq-md { left: 0; translate: -50% -50%; }
+@media (max-width: 640px) {
+  /* stacked cards make the section very tall: the half medallion rises at the open heading area instead */
+  .nq-md { top: 20px; height: min(calc(100% - 40px), 150vw); }
+  .nq--right .nq-md { translate: 50% 0; }
+  .nq--left .nq-md { translate: -50% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* it only turns — no drift, its `translate` holds the 50% offset */
+  .nq-md { animation: nq-turn 210s linear infinite; }
+}

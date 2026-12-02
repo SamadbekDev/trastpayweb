@@ -9,7 +9,7 @@ import { getCreditsPage, getDepositsPage } from "@/api/pageService";
 /**
  * State and maths of the home-page calculator — the same rules as components/LoanCalculator
  * (deposit / credit / auto / mortgage tabs, toggles, annuity payment, «Вам также подойдёт»),
- * so the experimental home pages show identical numbers in their own skin.
+ * so the home page shows the same numbers as the calculator elsewhere on the site.
  */
 type Mode = "deposit" | "credit" | "auto" | "mortgage" | null;
 
@@ -246,10 +246,6 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
         ),
   };
 
-  // income (deposit) or overpayment (credit) — used for the share rings
-  const total = deposit ? result : result * months;
-  const extra = Math.max(0, total - amount);
-
   const switches = deposit
     ? [
         { id: "topUp", label: labels.topUp, on: topUp, set: setTopUp },
@@ -277,16 +273,12 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
     tabs: tabs.map((x) => ({ id: x.id, label: L(x.label) })),
     activeTab,
     setActiveTab,
-    mode,
-    deposit,
     amount,
     setAmount,
     months,
     setMonths,
     rate,
     result,
-    total,
-    extra,
     range,
     labels,
     switches,
@@ -295,5 +287,3 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
     suggested: suggestedRaw,
   };
 }
-
-export type CalcModel = ReturnType<typeof useCalcModel>;

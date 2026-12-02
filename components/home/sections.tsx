@@ -5,30 +5,30 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import type { HomePageConfig, Language } from "@/types/pageConfig";
-import type { HomeView } from "../shared/useHomeView";
-import { useConverter } from "../shared/useConverter";
-import { termText, useCalcModel } from "../shared/useCalcModel";
+import type { HomeView } from "./shared/useHomeView";
+import { useConverter } from "./shared/useConverter";
+import { termText, useCalcModel } from "./shared/useCalcModel";
 import {
   tiltHandlers,
   useCountUp,
   useIsoLayoutEffect,
   usePrefersReducedMotion,
   useTween,
-} from "../shared/motion";
-import { fmtMoney, fmtNum, fmtShort, splitAccent, t, trustFacts, vars } from "../shared/text";
-import { Icon, Logo } from "../shared/icons";
-import { v1Display, v1Sans } from "./font";
-import "./home01.css";
+} from "./shared/motion";
+import { fmtMoney, fmtNum, fmtShort, splitAccent, t, trustFacts, vars } from "./shared/text";
+import { Icon, Logo } from "./shared/icons";
+import { fontVars } from "./font";
+import "./home.css";
 
-/* Sections of the «Trastbank 2.0» home design, reused by the main page «/» (v4/Home04 with the hv4-deep skin). */
+/* Sections of the home design: the main page «/» (Home.tsx) and, in parts, /tarify, /dlya-semi and /premium. */
 
 export type P = { v: HomeView; lang: Language };
 
-export function Heading({ eyebrow, title, light }: { eyebrow: string; title: string; light?: boolean }) {
+export function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
   const { head, tail } = splitAccent(title);
   return (
     <div data-rv>
-      <span className={`tb-eyebrow${light ? " is-light" : ""}`}>{eyebrow}</span>
+      <span className="tb-eyebrow">{eyebrow}</span>
       <h2 className="tb-h2">
         {head} <span className="tb-accent">{tail}</span>
       </h2>
@@ -38,8 +38,8 @@ export function Heading({ eyebrow, title, light }: { eyebrow: string; title: str
 
 /* ================= HERO ================= */
 
-/** Animated wave lines; `blue` = light lines for the Trastpay-blue heroes («/», /tarify). */
-export function Waves({ tone = "navy" }: { tone?: "navy" | "blue" }) {
+/** Animated wave lines (white and ice-cyan) at the bottom of the Trastpay-blue heroes. */
+export function Waves() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
@@ -72,14 +72,7 @@ export function Waves({ tone = "navy" }: { tone?: "navy" | "blue" }) {
           if (x) ctx.lineTo(x, y);
           else ctx.moveTo(x, y);
         }
-        ctx.strokeStyle =
-          tone === "blue"
-            ? i % 5 === 0
-              ? `rgba(127,231,255,${0.3 - k * 0.14})`
-              : `rgba(255,255,255,${0.2 - k * 0.11})`
-            : i % 5 === 0
-              ? `rgba(47,216,200,${0.16 - k * 0.08})`
-              : `rgba(77,134,255,${0.22 - k * 0.12})`;
+        ctx.strokeStyle = i % 5 === 0 ? `rgba(127,231,255,${0.3 - k * 0.14})` : `rgba(255,255,255,${0.2 - k * 0.11})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -104,11 +97,11 @@ export function Waves({ tone = "navy" }: { tone?: "navy" | "blue" }) {
       ro.disconnect();
       io.disconnect();
     };
-  }, [tone]);
+  }, []);
   return <canvas ref={ref} className="tb-hero__canvas" aria-hidden />;
 }
 
-export function TrustFact({ value, count, label }: { value: string; count?: number; label: string }) {
+function TrustFact({ value, count, label }: { value: string; count?: number; label: string }) {
   const c = useCountUp<HTMLElement>(count);
   return (
     <div>
@@ -147,7 +140,7 @@ function TickerTrack({ rates, lang }: { rates: Rate[]; lang: Language }) {
  * that strip is out of view (scrolled past, or below the fold on phones), the same strip is docked
  * to the bottom of the screen and travels with the page.
  */
-function RatesTicker({ rates, lang, title, dockClass }: { rates: Rate[]; lang: Language; title: string; dockClass: string }) {
+function RatesTicker({ rates, lang, title }: { rates: Rate[]; lang: Language; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [docked, setDocked] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -167,7 +160,7 @@ function RatesTicker({ rates, lang, title, dockClass }: { rates: Rate[]; lang: L
       </div>
       {mounted &&
         createPortal(
-          <div className={`hv1 tb-dock ${dockClass}${docked ? " is-on" : ""}`} aria-hidden={!docked}>
+          <div className={`hv1 tb-dock ${fontVars} hv4 hv4-deep${docked ? " is-on" : ""}`} aria-hidden={!docked}>
             <div className="tb-ticker">
               <TickerTrack rates={rates} lang={lang} />
             </div>
@@ -178,8 +171,8 @@ function RatesTicker({ rates, lang, title, dockClass }: { rates: Rate[]; lang: L
   );
 }
 
-/** `decor` = extra artwork layered inside the hero (behind the content), used by the /home04 skins. */
-export function Hero({ v, lang, tone = "navy", dockClass = "", decor }: P & { tone?: "navy" | "blue"; dockClass?: string; decor?: ReactNode }) {
+/** `decor` = extra artwork layered inside the hero (behind the content): the dolphin's water surface on «/». */
+export function Hero({ v, lang, decor }: P & { decor?: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const { head, tail } = splitAccent(v.hero.title);
@@ -214,7 +207,7 @@ export function Hero({ v, lang, tone = "navy", dockClass = "", decor }: P & { to
 
   return (
     <section className="tb-hero tb-on-deep" onPointerMove={onMove}>
-      <Waves tone={tone} />
+      <Waves />
       <div className="tb-hero__glow" aria-hidden />
       {decor}
       <div className="tb-container">
@@ -259,7 +252,7 @@ export function Hero({ v, lang, tone = "navy", dockClass = "", decor }: P & { to
             <div className="tb-stage-card" data-depth="1" style={{ left: "8%", top: "16%" }}>
               <div className="tb-bankcard tb-bankcard--elite" data-tilt style={vars({ "--ry": "-14deg", "--rx": "8deg" })}>
                 <div className="tb-bankcard__top">
-                  <Logo tone="white" />
+                  <Logo />
                   <span className="tb-bankcard__tier">World Elite</span>
                 </div>
                 <div className="tb-bankcard__chip" />
@@ -273,7 +266,7 @@ export function Hero({ v, lang, tone = "navy", dockClass = "", decor }: P & { to
             <div className="tb-stage-card" data-depth="1.6" style={{ left: "22%", top: "42%" }}>
               <div className="tb-bankcard" data-tilt style={vars({ "--ry": "-10deg", "--rx": "6deg" })}>
                 <div className="tb-bankcard__top">
-                  <Logo tone="white" />
+                  <Logo />
                   <span className="tb-bankcard__tier">Visa · Humo</span>
                 </div>
                 <div className="tb-bankcard__chip" />
@@ -323,7 +316,7 @@ export function Hero({ v, lang, tone = "navy", dockClass = "", decor }: P & { to
         </div>
       </div>
 
-      <RatesTicker rates={v.currency.rates} lang={lang} title={v.currency.title} dockClass={`${v1Display.variable} ${v1Sans.variable} ${dockClass}`} />
+      <RatesTicker rates={v.currency.rates} lang={lang} title={v.currency.title} />
     </section>
   );
 }
@@ -484,7 +477,7 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
 
 /* ================= CALCULATOR ================= */
 
-export function Tabs({ items, active, onChange }: { items: { id: string; label: string }[]; active: string; onChange: (id: string) => void }) {
+function Tabs({ items, active, onChange }: { items: { id: string; label: string }[]; active: string; onChange: (id: string) => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [pill, setPill] = useState<React.CSSProperties>({ opacity: 0 });
   useIsoLayoutEffect(() => {

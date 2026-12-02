@@ -1,197 +1,10 @@
 /* =====================================================================
    The Trastbank dolphin in motion (shared/Dolphin.tsx):
-   .dl         — signature parabolic horizon leap with arc trace & ripples (/home03)
-   .dsw        — scroll-driven gliding dolphin silhouette & current lines (/home03 & /home02 panels)
-   .dd-surface — Hero wave-crest launch cue (/home02)
-   .dd         — choreographed scroll-diving dolphin with live slipstream trail (/home02)
+   .dsw        — scroll-driven gliding dolphin silhouette & current lines (news, calculator, app panels)
+   .dd-surface — hero wave-crest launch cue
+   .dd         — choreographed scroll-diving dolphin with live slipstream trail
+   .de         — big dolphin emblem behind a section (offers, footer)
    ===================================================================== */
-
-/* ---------- leap (/home03 hero & offers) ---------- */
-.hv1 .dl {
-  --w: 112px;     /* dolphin width */
-  --dx: 190px;    /* horizontal travel */
-  --h: 220px;     /* apex height above surface */
-  --from: 58px;   /* start below surface */
-  --to: 48px;     /* dive depth below landing surface */
-  --dur: 7.4s;
-  --delay: 0.9s;
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.hv1 .dl__x,
-.hv1 .dl__y,
-.hv1 .dl__flex {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.hv1 .dl__fish {
-  position: absolute;
-  width: var(--w);
-  max-width: none;
-  height: auto;
-  left: calc(var(--w) * -0.5);
-  top: calc(var(--w) * -0.317);
-  color: #fff;
-  filter:
-    drop-shadow(0 0 10px rgba(155, 224, 255, 0.85))
-    drop-shadow(0 0 28px rgba(1, 76, 230, 0.78));
-}
-
-/* Luminous parabolic arc trace that lights up along the leap */
-.hv1 .dl__arc {
-  position: absolute;
-  left: -14px;
-  top: calc(var(--h) * -1.04);
-  width: calc(var(--dx) + 28px);
-  height: calc(var(--h) + 46px);
-  overflow: visible;
-  pointer-events: none;
-}
-.hv1 .dl__arc-path {
-  stroke-dasharray: 28 110;
-  stroke-dashoffset: 32;
-  opacity: 0;
-  filter: drop-shadow(0 0 8px rgba(127, 231, 255, 0.75));
-}
-
-/* Water-light concentric rings at breach & re-entry */
-.hv1 .dl__ring {
-  position: absolute;
-  left: -40px;
-  top: -8px;
-  width: 80px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(185, 228, 255, 0.9);
-  box-shadow:
-    0 0 16px rgba(61, 145, 255, 0.7),
-    inset 0 0 10px rgba(127, 231, 255, 0.45);
-  opacity: 0;
-}
-.hv1 .dl__ring--land,
-.hv1 .dl__ring--land-late {
-  left: calc(var(--dx) - 40px);
-  top: calc(var(--to) - var(--from) - 8px);
-}
-
-/* Fine luminous droplets at the breach crest */
-.hv1 .dl__spray {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-.hv1 .dl__spray i {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(190, 235, 255, 0.95);
-  box-shadow: 0 0 10px rgba(127, 231, 255, 0.85);
-  opacity: 0;
-}
-.hv1 .dl__spray i:nth-child(1) { left: -8px; top: -6px; }
-.hv1 .dl__spray i:nth-child(2) { left: 10px; top: -12px; width: 4px; height: 4px; }
-.hv1 .dl__spray i:nth-child(3) { left: calc(var(--dx) - 10px); top: calc(var(--to) - var(--from) - 6px); width: 4px; height: 4px; }
-.hv1 .dl__spray i:nth-child(4) { left: calc(var(--dx) + 8px); top: calc(var(--to) - var(--from) - 10px); width: 3.5px; height: 3.5px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hv1 .dl__x { animation: dl-x var(--dur) var(--delay) linear infinite both; }
-  .hv1 .dl__y { animation: dl-y var(--dur) var(--delay) infinite both; }
-  .hv1 .dl__flex { animation: dl-flex var(--dur) var(--delay) ease-in-out infinite both; }
-  .hv1 .dl__fish { animation: dl-turn var(--dur) var(--delay) linear infinite both; }
-  .hv1 .dl__arc-path { animation: dl-arc var(--dur) var(--delay) linear infinite both; }
-  .hv1 .dl__ring { animation: dl-ring var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__ring--late { animation: dl-ring-late var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__ring--land { animation: dl-ring-land var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__ring--land-late { animation: dl-ring-land-late var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__spray i:nth-child(1) { animation: dl-drop-a var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__spray i:nth-child(2) { animation: dl-drop-b var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__spray i:nth-child(3) { animation: dl-drop-c var(--dur) var(--delay) ease-out infinite both; }
-  .hv1 .dl__spray i:nth-child(4) { animation: dl-drop-d var(--dur) var(--delay) ease-out infinite both; }
-}
-
-@keyframes dl-x {
-  0% { transform: translate3d(0, 0, 0); }
-  30%, 100% { transform: translate3d(var(--dx), 0, 0); }
-}
-@keyframes dl-y {
-  0% {
-    transform: translate3d(0, var(--from), 0);
-    animation-timing-function: cubic-bezier(0.22, 0.65, 0.45, 1);
-  }
-  14% {
-    transform: translate3d(0, calc(var(--h) * -1), 0);
-    animation-timing-function: cubic-bezier(0.52, 0, 0.78, 0.38);
-  }
-  30%, 100% {
-    transform: translate3d(0, var(--to), 0);
-  }
-}
-/* Subtle hydrodynamic body stretch at breach & dive */
-@keyframes dl-flex {
-  0%, 30%, 100% { transform: scale(0.96, 1.04); }
-  14% { transform: scale(1.05, 0.96); }
-}
-/* Nose up out of the water, graceful apex arc, clean dive nose-down */
-@keyframes dl-turn {
-  0% { transform: rotate(-60deg); opacity: 0; }
-  2.5% { opacity: 1; }
-  14% { transform: rotate(-5deg); }
-  26.5% { opacity: 1; }
-  30%, 100% { transform: rotate(64deg); opacity: 0; }
-}
-@keyframes dl-arc {
-  0% { stroke-dashoffset: 32; opacity: 0; }
-  4% { opacity: 0.75; }
-  22% { opacity: 0.55; }
-  31% { stroke-dashoffset: -102; opacity: 0; }
-  100% { stroke-dashoffset: -102; opacity: 0; }
-}
-@keyframes dl-ring {
-  0% { transform: scale(0.2); opacity: 0; }
-  2% { opacity: 0.95; }
-  14%, 100% { transform: scale(1.9); opacity: 0; }
-}
-@keyframes dl-ring-late {
-  0%, 3.5% { transform: scale(0.2); opacity: 0; }
-  5.5% { opacity: 0.65; }
-  18%, 100% { transform: scale(2.45); opacity: 0; }
-}
-@keyframes dl-ring-land {
-  0%, 26% { transform: scale(0.2); opacity: 0; }
-  28% { opacity: 0.9; }
-  40%, 100% { transform: scale(2); opacity: 0; }
-}
-@keyframes dl-ring-land-late {
-  0%, 29% { transform: scale(0.2); opacity: 0; }
-  31% { opacity: 0.55; }
-  44%, 100% { transform: scale(2.5); opacity: 0; }
-}
-@keyframes dl-drop-a {
-  0%, 1% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
-  3% { opacity: 0.95; }
-  13%, 100% { transform: translate3d(-24px, -42px, 0) scale(0.2); opacity: 0; }
-}
-@keyframes dl-drop-b {
-  0%, 2% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
-  4% { opacity: 0.85; }
-  15%, 100% { transform: translate3d(18px, -54px, 0) scale(0.15); opacity: 0; }
-}
-@keyframes dl-drop-c {
-  0%, 27% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
-  29% { opacity: 0.9; }
-  39%, 100% { transform: translate3d(-18px, -36px, 0) scale(0.15); opacity: 0; }
-}
-@keyframes dl-drop-d {
-  0%, 28% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
-  30% { opacity: 0.8; }
-  41%, 100% { transform: translate3d(22px, -32px, 0) scale(0.15); opacity: 0; }
-}
 
 /* ---------- scroll-driven gliding silhouette (News, Calculator, AppDownload) ---------- */
 .hv1 .dsw {
@@ -256,7 +69,7 @@
   to { transform: translate3d(-46px, -24px, 0) rotate(-8deg) scale(1.04); }
 }
 
-/* ---------- /home02 Hero wave-crest launch staging ---------- */
+/* ---------- hero wave-crest launch staging ---------- */
 .hv1 .dd-surface {
   position: absolute;
   right: min(295px, 22vw);
@@ -309,7 +122,7 @@
   .hv1 .dd-surface { right: 16px; top: 38px; width: 150px; height: 74px; }
 }
 
-/* ---------- /home02 choreographed scroll-diving dolphin ---------- */
+/* ---------- choreographed scroll-diving dolphin («/») ---------- */
 .hv1.dd-layer {
   position: fixed;
   inset: 0;
@@ -509,8 +322,6 @@
 
 /* ---------- Reduced motion safety ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .hv1 .dl,
-  .hv1 .dd-layer,
   .hv1 .dd-surface {
     display: none;
   }
