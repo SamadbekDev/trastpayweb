@@ -1,15 +1,4 @@
-import { Inter, Open_Sans } from "next/font/google";
+/** Offline-safe font bindings (uses local SF Pro Display / system sans without build-time Google Fonts fetch). */
+export const invFont = { className: "font-sans" } as const;
 
-/** The Figma frames of the «Акционерам и инвесторам» pages are set in Open Sans (the rest of the site uses SF Pro). */
-export const invFont = Open_Sans({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-/** One title in the design («Общие собрания акционеров») is set in Inter. */
-export const invTitleFont = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["600"],
-  display: "swap",
-});
+export const invTitleFont = { className: "font-sans" } as const;

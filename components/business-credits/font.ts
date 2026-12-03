@@ -1,8 +1,2 @@
-import { Inter } from "next/font/google";
-
-/** The Figma frames of the business credit pages are set in Inter (the rest of the site uses SF Pro). */
-export const bcFont = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+/** Offline-safe font binding (uses local SF Pro Display / system sans without build-time Google Fonts fetch). */
+export const bcFont = { className: "font-sans" } as const;
