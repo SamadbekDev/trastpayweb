@@ -1,44 +1,19 @@
-"use client";
+import type { Metadata } from "next";
+import { getHomePageConfig, getOfficesPage } from "@/api/pageService";
+import BranchesPage from "@/components/home/pages/BranchesPage";
+import type { OfficesPageConfig } from "@/types/deposits";
+import type { HomePageConfig } from "@/types/pageConfig";
 
-import DepositProductHeader from "@/components/deposits/DepositProductHeader";
-import BranchesMapSection from "@/components/branches/BranchesMapSection";
-import OfficesDirectory from "@/components/content/OfficesDirectory";
-import Footer from "@/components/layout/Footer";
-import { SiteBrandingProvider } from "@/components/SiteBranding";
-import useOfficesPageConfig from "@/hooks/useOfficesPageConfig";
-import { TrastbankLoader, TrastbankError } from "@/components/PageStatus";
-import "@/i18n";
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Офисы и банкоматы",
+  description: "Офисы банковских услуг, филиалы и банкоматы ЧАБ «Трастбанк» на карте — адреса и режим работы.",
+  alternates: { canonical: "/filialy" },
+};
 
-export default function BranchesPage() {
-  const { config, loading, refetch } = useOfficesPageConfig();
-
-  if (loading) {
-    return <TrastbankLoader />;
-  }
-
-  if (!config) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-slate-50/50 p-4">
-        <TrastbankError onRetry={refetch} />
-      </div>
-    );
-  }
-
-  return (
-    <SiteBrandingProvider
-      logo={config.header?.logo}
-      logoText={config.header?.logoText}
-    >
-      <div className="flex min-h-screen flex-col bg-[#FAFAFA]">
-        <DepositProductHeader header={config.header} />
-        <main className="flex-grow">
-          <BranchesMapSection config={config} />
-          <div className="container-page py-10">
-            <OfficesDirectory />
-          </div>
-        </main>
-        <Footer config={config.footer} />
-      </div>
-    </SiteBrandingProvider>
-  );
+export default async function Page() {
+  const [homeRes, officesRes] = await Promise.allSettled([getHomePageConfig(), getOfficesPage()]);
+  const initialConfig: HomePageConfig | null = homeRes.status === "fulfilled" ? homeRes.value : null;
+  const initialOffices: OfficesPageConfig | null = officesRes.status === "fulfilled" ? officesRes.value : null;
+  return <BranchesPage initialConfig={initialConfig} initialOffices={initialOffices} />;
 }

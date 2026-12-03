@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import { OfficesPageConfig } from "@/types/deposits";
 import { getOfficesPage } from "@/api/pageService";
 import { FALLBACK_OFFICES_CONFIG } from "@/data/fallbackOffices";
+import { useInitialData } from "./useInitialData";
 import "@/i18n";
 
 interface UseOfficesPageConfigResult {
@@ -13,32 +13,13 @@ interface UseOfficesPageConfigResult {
   refetch: () => Promise<void>;
 }
 
-export function useOfficesPageConfig(): UseOfficesPageConfigResult {
-  const [config, setConfig] = useState<OfficesPageConfig | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  const fetchConfig = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await getOfficesPage();
-      setConfig(data);
-    } catch (err) {
-      setConfig(FALLBACK_OFFICES_CONFIG);
-      setError(
-        err instanceof Error ? err : new Error("Failed to load offices page")
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchConfig();
-  }, [fetchConfig]);
-
-  return { config, loading, error, refetch: fetchConfig };
+/** Branches / offices (CMS) with the built-in list as the fallback; `initialConfig` = the server's copy. */
+export function useOfficesPageConfig(initialConfig?: OfficesPageConfig | null): UseOfficesPageConfigResult {
+  const { data, ...rest } = useInitialData(initialConfig, getOfficesPage, {
+    fallback: FALLBACK_OFFICES_CONFIG,
+    errorMessage: "Failed to load offices page",
+  });
+  return { config: data, ...rest };
 }
 
 export default useOfficesPageConfig;

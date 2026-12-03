@@ -1,14 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import {
-  COMPLY,
-  CORPORATE_DOCS,
-  FIN_REPORTS,
-  ISSUER_REPORTS,
-  SHARE_ISSUES,
-} from "@/data/investorsContent";
+import { usePageSection } from "@/components/content/PageSectionData";
+import type { InvestorsContent } from "@/types/pages";
+import PageShell from "@/components/home/PageShell";
+import { PageRoot } from "@/components/home/page/kit";
+import type { HomePageConfig } from "@/types/pageConfig";
 import InvestorsLayout from "./InvestorsLayout";
+import InvestorsOverview from "./InvestorsOverview";
 import AffiliatesPage from "./pages/AffiliatesPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import BoardPage from "./pages/BoardPage";
@@ -21,8 +20,8 @@ import HotlinePage from "./pages/HotlinePage";
 import MeetingsPage from "./pages/MeetingsPage";
 import YearDocsPage from "./pages/YearDocsPage";
 
-const CONTENT: Record<string, () => ReactNode> = {
-  "finansovaya-otchetnost": () => (
+const CONTENT: Record<string, (c: InvestorsContent) => ReactNode> = {
+  "finansovaya-otchetnost": (c) => (
     <YearDocsPage
       title="Финансовая отчётность и аудит"
       lead="Документы на русском языке. Отчётный период и тип документа указаны на каждой карточке."
@@ -34,10 +33,10 @@ const CONTENT: Record<string, () => ReactNode> = {
         { label: "RU" },
         { label: "EN", tag: "en" },
       ]}
-      years={FIN_REPORTS}
+      years={c.finReports}
     />
   ),
-  "otchety-emitenta": () => (
+  "otchety-emitenta": (c) => (
     <YearDocsPage
       title="Отчёты эмитента"
       lead="Годовые и квартальные отчёты эмитента ценных бумаг, PDF."
@@ -49,24 +48,24 @@ const CONTENT: Record<string, () => ReactNode> = {
         { label: "Полугодие", tag: "half" },
         { label: "I квартал", tag: "q1" },
       ]}
-      years={ISSUER_REPORTS}
+      years={c.issuerReports}
     />
   ),
   "struktura-kapitala": () => <CapitalPage />,
-  "emissii-cennyh-bumag": () => <SecuritiesPage docs={SHARE_ISSUES} />,
+  "emissii-cennyh-bumag": (c) => <SecuritiesPage docs={c.shareIssues} />,
   dividendy: () => <DividendsPage />,
   "vykup-akcij": () => <BuybackPage />,
   "nabljudatelnyj-sovet": () => <BoardPage />,
   "affilirovannye-lica": () => <AffiliatesPage />,
-  "korporativnye-dokumenty": () => (
-    <CorporateDocsPage docs={CORPORATE_DOCS} codeHref="/aktsioneram/corporate-management/code" />
+  "korporativnye-dokumenty": (c) => (
+    <CorporateDocsPage docs={c.corporateDocs} codeHref="/aktsioneram/corporate-management/code" />
   ),
-  "comply-or-explain": () => (
+  "comply-or-explain": (c) => (
     <YearDocsPage
       title="Результаты оценки по годам"
       lead="Для каждого года — результат Comply or Explain и заключение по оценке системы корпоративного управления."
       tail="Документы за 2019 год и ранее — в архиве страницы, перенос после сверки."
-      years={COMPLY}
+      years={c.comply}
       wide
     />
   ),
@@ -76,7 +75,35 @@ const CONTENT: Record<string, () => ReactNode> = {
   "goryachaya-liniya": () => <HotlinePage />,
 };
 
-export default function InvestorsPage({ slug }: { slug: string }) {
+/** «Акционерам и инвесторам» frame in the main page's design: PageShell (header / footer of «/») + the page root. */
+export function InvestorsFrame({ initialConfig, children }: { initialConfig?: HomePageConfig | null; children: ReactNode }) {
+  return (
+    <PageShell initialConfig={initialConfig} fallback>
+      <PageRoot prefix="inv">{children}</PageRoot>
+    </PageShell>
+  );
+}
+
+export function InvestorsHome({ initialConfig }: { initialConfig?: HomePageConfig | null }) {
+  return (
+    <InvestorsFrame initialConfig={initialConfig}>
+      <InvestorsOverview />
+    </InvestorsFrame>
+  );
+}
+
+function InvestorsContentView({ slug }: { slug: string }) {
+  const content = usePageSection("investors");
   const render = CONTENT[slug];
-  return <InvestorsLayout slug={slug}>{render ? render() : null}</InvestorsLayout>;
+  return <>{render ? render(content) : null}</>;
+}
+
+export default function InvestorsPage({ slug, initialConfig }: { slug: string; initialConfig?: HomePageConfig | null }) {
+  return (
+    <InvestorsFrame initialConfig={initialConfig}>
+      <InvestorsLayout slug={slug}>
+        <InvestorsContentView slug={slug} />
+      </InvestorsLayout>
+    </InvestorsFrame>
+  );
 }

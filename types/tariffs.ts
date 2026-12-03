@@ -4,12 +4,6 @@ export type TariffAudience = "individual" | "corporate";
 
 export type TariffText = I18nText | string;
 
-export interface TariffLink {
-  id: string;
-  label: TariffText;
-  href: string;
-}
-
 export interface TariffCard {
   id: string;
   title: TariffText;
@@ -18,18 +12,13 @@ export interface TariffCard {
 
 export interface TariffsAudienceContent {
   title: TariffText;
-  description: TariffText;
-  quickLinksTitle: TariffText;
-  quickLinks: TariffLink[];
-  sectionTitle: TariffText;
-  sectionHint: TariffText;
+  /** PDF upload or link */
   cards: TariffCard[];
 }
 
 export interface TariffsPageConfig {
   individual: TariffsAudienceContent;
   corporate: TariffsAudienceContent;
-  detailLinkLabel: TariffText;
 }
 
 /** Resolved plain-string view model for rendering. */

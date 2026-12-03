@@ -17,6 +17,7 @@ export interface HeaderChip {
   label: string;
 }
 
+/** The site header is static (data/staticShell); only the call-centre phone comes from the CMS requisites. */
 export interface HeaderConfig {
   logo?: string;
   logoText?: string;
@@ -31,13 +32,7 @@ export interface HeroSideCard {
   id: string;
   title: I18nText;
   subtitle?: I18nText;
-  buttonText?: I18nText;
-  buttonHref?: string;
   badge?: I18nText;
-  linkText?: I18nText;
-  linkHref?: string;
-  image?: string;
-  backgroundColor?: string;
 }
 
 export interface HeroConfig {
@@ -45,11 +40,11 @@ export interface HeroConfig {
   subtitle: I18nText;
   buttonText: I18nText;
   buttonHref?: string;
-  image?: string;
-  /** Looping background video of the main banner (shown instead of `image`) */
-  video?: string;
-  backgroundColor?: string;
+  /** Up to two cards next to the banner (the 2nd one is the bonus-rate card). */
   sideCards?: HeroSideCard[];
+  /** Rating in the trust facts («B+/B»). */
+  ratingValue?: string;
+  ratingLabel?: I18nText;
 }
 
 export interface ProductItem {
@@ -57,7 +52,6 @@ export interface ProductItem {
   label: I18nText;
   icon: string;
   href?: string;
-  featured?: boolean;
 }
 
 export interface ProductsConfig {
@@ -69,20 +63,20 @@ export interface CurrencyRateItem {
   id: string;
   code: string;
   name: I18nText;
-  rate: number;
-  flag: string;
+  flag?: string;
+  /** Bank buys the currency, UZS */
+  buy: number;
+  /** Bank sells the currency, UZS */
+  sell: number;
+  /** Central bank rate, UZS */
+  cbu: number;
 }
 
+/** Currency rates of «/» (converter) and /valyuta (table). */
 export interface CurrencyConfig {
   title: I18nText;
-  haveLabel: I18nText;
-  wantLabel: I18nText;
-  amountLabel: I18nText;
-  currencyLabel: I18nText;
-  seeAllText: I18nText;
-  seeAllHref?: string;
-  defaultFrom: string;
-  defaultTo: string;
+  /** «19.11.2026 · 09:00» */
+  updatedAt: string;
   rates: CurrencyRateItem[];
 }
 
@@ -93,7 +87,6 @@ export interface OfferSlide {
   image: string;
   ctaText: I18nText;
   href?: string;
-  backgroundColor?: string;
 }
 
 export interface OffersConfig {
@@ -101,14 +94,27 @@ export interface OffersConfig {
   slides: OfferSlide[];
 }
 
+/** Press-centre filter of a news item. */
+export type NewsType = "news" | "announcement" | "property";
+
 export interface NewsItem {
   id: string;
   title: I18nText;
+  /** Label on the card («Новости», «Пресс-релизы», …) */
   category: I18nText;
+  /** «dd.mm.yyyy» or free text */
   date: string;
+  /** External / custom link; empty → the item's own page /press-tsentr/novosti/<id> */
   href?: string;
   /** Card picture (CMS media) */
   image?: string;
+  type?: NewsType;
+  /** Short lead on the cards */
+  summary?: I18nText;
+  /** Full text of the article page; blank lines split paragraphs */
+  body?: I18nText;
+  /** Also shown in the home page slider (default: yes) */
+  showOnHome?: boolean;
 }
 
 export interface NewsPromo {
@@ -125,63 +131,71 @@ export interface NewsConfig {
   promo: NewsPromo;
 }
 
-export interface CalculatorTab {
-  id: string;
-  label: I18nText;
-}
+export type CalcModeId = "deposit" | "credit" | "auto" | "mortgage";
 
-export interface CalculatorToggle {
-  id: string;
-  label: I18nText;
-  defaultOn?: boolean;
-  rate?: number;
-}
-
-export interface CalculatorSuggestedCard {
-  id: string;
-  title: I18nText;
-  rate: I18nText;
-  amount: I18nText;
-  term: I18nText;
-  badge?: I18nText;
-  badgeColor?: string;
-  href: string;
-  image?: string;
-}
-
-export interface CalculatorConfig {
-  tabs: CalculatorTab[];
-  resultLabel: I18nText;
-  resultNote: I18nText;
-  amountLabel: I18nText;
-  termLabel: I18nText;
+/** One tab of the home calculator; all numbers come from the CMS. */
+export interface CalculatorMode {
+  enabled: boolean;
+  /** Annual rate, % */
+  baseRate: number;
   amountMin: number;
   amountMax: number;
   amountDefault: number;
   termMinMonths: number;
   termMaxMonths: number;
   termDefaultMonths: number;
-  toggles: CalculatorToggle[];
-  /** Label above toggles; default «Снизить ставку» */
-  togglesLabel?: I18nText;
-  /** Render toggles as a single-select «Вид обеспечения» */
-  togglesAsSelect?: boolean;
-  primaryCta: I18nText;
-  secondaryCta: I18nText;
-  disclaimer: I18nText;
-  backgroundImage?: string;
-  baseRate?: number;
-  /** «Вам также подойдёт» cards for deposits tab (from CMS). */
-  suggested?: CalculatorSuggestedCard[];
+  /** Deposit: +% for the top-up option */
+  topUpBonus?: number;
+  /** Deposit: −% for the partial-withdrawal option */
+  partialPenalty?: number;
+  /** Loans: −% for salary clients */
+  salaryDiscount?: number;
+  /** Loans: −% for non-working pensioners */
+  pensionerDiscount?: number;
 }
 
-export interface TrastpayConfig {
-  title: I18nText;
-  paragraphs: I18nText[];
-  ctaText: I18nText;
-  ctaHref?: string;
-  image?: string;
+export type CalculatorConfig = { disclaimer: I18nText } & Partial<Record<CalcModeId, CalculatorMode>>;
+
+/** «Контакты и реквизиты» → /kontakty and the header phone. */
+export interface Requisites {
+  /** «1287, +998 78 140-00-88»: the first number is the header phone */
+  callCenter: string;
+  helpline?: string;
+  fax?: string;
+  email?: string;
+  address?: I18nText;
+  workHours?: I18nText;
+  mfo?: string;
+  inn?: string;
+  oked?: string;
+  swift?: string;
 }
+
+/** CMS footer (contacts); link columns and captions are static (data/staticShell). */
+export interface CmsFooterConfig {
+  phones: { id: string; number: string; note?: I18nText }[];
+  social: { id: string; label: string; href: string; icon?: string }[];
+  copyright?: I18nText;
+  license?: I18nText;
+  requisites?: Requisites;
+}
+
+export interface AppBannerConfig {
+  title: I18nText;
+  text: I18nText;
+  primary: I18nText;
+  primaryHref: string;
+  /** Caption above the title («— TRASTPAY»); also the 2nd hero button. */
+  eyebrow?: I18nText;
+  /** Store buttons (Android / iOS); also the footer app block. */
+  stores?: { id: string; platform?: "android" | "ios" | string; label: I18nText; url: string }[];
+  /** Caption next to the QR code. */
+  qrText?: I18nText;
+  /** The two Trastpay phones on the right. */
+  phonesImage?: string;
+}
+
+/* ---------- footer as rendered (static shell + CMS contacts, localized) ---------- */
 
 export interface FooterLink {
   id: string;
@@ -225,46 +239,55 @@ export interface FooterConfig {
   license: string;
 }
 
+export interface Vacancy {
+  id: string;
+  title: I18nText;
+  department?: I18nText;
+  location?: I18nText;
+  employment?: I18nText;
+  description?: I18nText;
+  /** One requirement per line */
+  requirements?: I18nText;
+  active?: boolean;
+}
+
+/** /vakansii and «О банке → Вакансии» (CMS «Вакансии») */
+export interface VacanciesConfig {
+  intro?: I18nText;
+  criteria?: I18nText[];
+  items?: Vacancy[];
+  /** The bank's application form (uploaded file or link) */
+  formFile?: string;
+  formFileLabel?: I18nText;
+}
+
+export interface DocumentLink {
+  id: string;
+  title: I18nText;
+  /** Uploaded file or link; empty → plain text */
+  href?: string;
+}
+
+/** /dokumenty (CMS «Документы») */
+export interface DocumentsConfig {
+  categories?: { id: string; title: I18nText; items?: DocumentLink[] }[];
+  openData?: { id: string; title: I18nText; formats?: string; href?: string }[];
+  /** /blanki — sample forms and standard agreements, grouped. */
+  blanks?: { id: string; title: I18nText; items?: DocumentLink[] }[];
+}
+
+/** GET /content/published */
 export interface HomePageConfig {
-  header?: HeaderConfig;
+  vacancies?: VacanciesConfig;
+  documents?: DocumentsConfig;
   hero?: HeroConfig;
   products?: ProductsConfig;
-  /** @deprecated Prefer GET /content/published/deposits — kept for CMS draft only */
-  deposits?: {
-    title: I18nText;
-    tabs: {
-      id: string;
-      label: I18nText;
-      filter: "all" | "sum" | "fx" | "online";
-    }[];
-    groups: {
-      id: string;
-      category: "sum" | "fx" | "online";
-      title: I18nText;
-      badge: I18nText;
-    }[];
-    products: {
-      id: string;
-      category: "sum" | "fx" | "online";
-      title: I18nText;
-      description: I18nText;
-      rate: I18nText;
-      rateLabel: I18nText;
-      amount: I18nText;
-      amountLabel: I18nText;
-      term: I18nText;
-      termLabel: I18nText;
-      primaryCta: I18nText;
-      primaryHref?: string;
-      secondaryCta: I18nText;
-      secondaryHref?: string;
-      image: string;
-    }[];
-  };
   currency?: CurrencyConfig;
   offers?: OffersConfig;
   news?: NewsConfig;
   calculator?: CalculatorConfig;
-  trastpay?: TrastpayConfig;
-  footer?: FooterConfig;
+  appBanner?: AppBannerConfig;
+  footer?: CmsFooterConfig;
+  /** Number of offices in «Офисы и банкоматы» (hero trust facts). */
+  officeCount?: number;
 }

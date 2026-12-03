@@ -6,9 +6,6 @@ export type TransferInfoTab = "receive" | "fees" | "status" | "docs";
 export type TransferSystemConfig = {
   id: string;
   name: string;
-  initials: string;
-  logoBg: string;
-  logoColor: string;
   tag: I18nText;
   tagTone: "muted" | "blue";
   filter: TransferSystemFilter[];
@@ -67,7 +64,6 @@ export type TransfersPageConfig = {
       href: string;
     }>;
   };
-  systemsBgImage?: string;
   systemsTitle: I18nText;
   systemsSubtitle: I18nText;
   systems: TransferSystemConfig[];
@@ -106,19 +102,10 @@ export type TransfersPageConfig = {
   };
   faq: {
     title: I18nText;
-    more: I18nText;
     items: Array<{
       id: string;
       q: I18nText;
       a: I18nText;
     }>;
-  };
-  appBanner: {
-    title: I18nText;
-    text: I18nText;
-    primary: I18nText;
-    primaryHref: string;
-    secondary: I18nText;
-    secondaryHref: string;
   };
 };

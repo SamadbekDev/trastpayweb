@@ -1,43 +1,29 @@
 "use client";
 
 import { CardDetailPageConfig } from "@/types/cards";
-import CardsHeader from "./CardsHeader";
+import { CARD_VIRTUAL_ONLINE } from "@/data/cardVirtualOnline";
 import CardDetailHero from "./CardDetailHero";
-import CardSuggested from "./CardSuggested";
-import CardVirtualOnline from "./CardVirtualOnline";
-import CardHighlights from "./CardHighlights";
-import DepositSteps from "@/components/deposits/DepositSteps";
-import DepositOffices from "@/components/deposits/DepositOffices";
-import DepositFaq from "@/components/deposits/DepositFaq";
-import Footer from "@/components/layout/Footer";
-import ContentReveal from "@/components/motion/ContentReveal";
-import { SiteBrandingProvider } from "@/components/SiteBranding";
+import {
+  FactsSection,
+  FaqSection,
+  OfficesSection,
+  StepsSection,
+  SuggestedCardsSection,
+  VirtualOnlineSection,
+} from "@/components/home/page/productSections";
 import "@/i18n";
 
-interface CardDetailViewProps {
-  config: CardDetailPageConfig;
-}
-
-export default function CardDetailView({ config }: CardDetailViewProps) {
+/** One card (/karty/[id]) in the main page's design. Rendered inside PageShell + PageRoot. */
+export default function CardDetailView({ config }: { config: CardDetailPageConfig }) {
   return (
-    <SiteBrandingProvider
-      logo={config.header?.logo}
-      logoText={config.header?.logoText}
-    >
-      <ContentReveal className="flex min-h-screen flex-col bg-[#FAFAFA]">
-        <CardsHeader config={config.header} />
-        <main className="flex-grow">
-          <CardDetailHero config={config} />
-          {/* Figma «Карточные продукты»: icon strip (the deposits' blue facts block was a stand-in) */}
-          <CardHighlights items={config.highlights} />
-          <DepositSteps config={config} />
-          <DepositOffices config={config} />
-          <CardSuggested title={config.suggestedTitle} products={config.suggested} />
-          <CardVirtualOnline config={config.virtualOnline} />
-          <DepositFaq config={config} />
-        </main>
-        <Footer config={config.footer} />
-      </ContentReveal>
-    </SiteBrandingProvider>
+    <>
+      <CardDetailHero config={config} />
+      <FactsSection items={config.highlights} />
+      <StepsSection title={config.stepsTitle} steps={config.steps} alt />
+      <OfficesSection config={config} />
+      <SuggestedCardsSection products={config.suggested} alt />
+      <VirtualOnlineSection config={CARD_VIRTUAL_ONLINE} />
+      <FaqSection title={config.faqTitle} items={config.faq} alt />
+    </>
   );
 }

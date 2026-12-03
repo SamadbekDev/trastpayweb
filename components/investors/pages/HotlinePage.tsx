@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { FAQ } from "@/data/investorsContent";
+import { usePageSection } from "@/components/content/PageSectionData";
 import { Card, CardLead, CardTitle, cx } from "../ui";
 
 const FIELD =
   "inv-input h-[45px] w-full rounded-[12px] border border-[#E6E8EC] bg-white px-4 text-sm leading-5 text-[#110C30] outline-none placeholder:text-[#636678] focus:border-[#2D6EE3]";
 
 export default function HotlinePage() {
+  const { faq } = usePageSection("investors");
   const [open, setOpen] = useState<number | null>(null);
   const [sent, setSent] = useState(false);
   return (
@@ -77,10 +78,10 @@ export default function HotlinePage() {
         <CardTitle>Частые вопросы</CardTitle>
         <CardLead>Ответы будут добавлены после юридического согласования.</CardLead>
         <ul className="mt-4 flex flex-col gap-4">
-          {FAQ.map((q, i) => {
+          {faq.map(({ id, text: q }, i) => {
             const isOpen = open === i;
             return (
-              <li key={q} className="rounded-[16px] border border-[#E6E8EC]">
+              <li key={id} className="rounded-[16px] border border-[#E6E8EC]">
                 <button
                   type="button"
                   aria-expanded={isOpen}

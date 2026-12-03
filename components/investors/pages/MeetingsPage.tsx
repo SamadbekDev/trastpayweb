@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MEETINGS } from "@/data/investorsContent";
+import { usePageSection } from "@/components/content/PageSectionData";
 import { Callout, Card, CardLead, CardTitle, Chip, Chips, cx } from "../ui";
 
 const FILTERS = [
@@ -18,7 +18,7 @@ const FILTERS = [
 export default function MeetingsPage() {
   const [active, setActive] = useState(0);
   const f = FILTERS[active];
-  const rows = MEETINGS.filter((m) => {
+  const rows = usePageSection("investors").meetings.filter((m) => {
     if (f.archive) return false;
     if (f.kind) return m.kind === f.kind;
     if (f.year) return m.year === f.year;
@@ -40,7 +40,7 @@ export default function MeetingsPage() {
       <ul className="mt-[18px] flex flex-col gap-4">
         {rows.map((m) => (
           <li
-            key={m.day + m.year + m.title}
+            key={m.id}
             className="flex items-center gap-6 rounded-[16px] border border-[#E6E8EC] p-6"
           >
             <span className="flex h-16 w-[85px] shrink-0 flex-col items-center justify-center rounded-[12px] bg-[#F3F6FD]">

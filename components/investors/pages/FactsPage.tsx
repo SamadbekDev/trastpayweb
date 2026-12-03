@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FACTS } from "@/data/investorsContent";
+import { usePageSection } from "@/components/content/PageSectionData";
 import { Card, CardLead, CardTitle, Chip, Chips } from "../ui";
 
 const FILTERS = ["Все годы", "2026", "2025", "2024", "Акции", "Облигации"];
@@ -10,7 +10,7 @@ export default function FactsPage() {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   const needle = q.trim().toLowerCase();
-  const rows = FACTS.filter((f) => !needle || f.title.toLowerCase().includes(needle) || f.code.includes(needle));
+  const rows = usePageSection("investors").facts.filter((f) => !needle || f.title.toLowerCase().includes(needle) || f.code.includes(needle));
   return (
     <Card wide>
       <CardTitle>Реестр существенных фактов</CardTitle>

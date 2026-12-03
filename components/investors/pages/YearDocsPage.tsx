@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { YearDocs } from "@/data/investorsContent";
+import type { PageYearDocs as YearDocs } from "@/types/pages";
 import { Callout, Card, CardLead, CardTitle, Chip, Chips, DocCard } from "../ui";
 
 /**

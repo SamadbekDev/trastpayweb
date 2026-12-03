@@ -3,16 +3,13 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { QRCodeSVG } from "qrcode.react";
 import type { HomePageConfig } from "@/types/pageConfig";
 import { useLang } from "@/hooks/useLang";
+import { useAppBannerConfig } from "@/hooks/useAppBannerConfig";
 import { useHomeView, type NewsSlide } from "./shared/useHomeView";
-import {
-  useAutoSlider,
-  usePrefersReducedMotion,
-  useReveal,
-} from "./shared/motion";
-import { pad2, splitAccent, splitDate, t } from "./shared/text";
+import { useAutoSlider, useReveal } from "./shared/motion";
+import { pad2, splitDate, t } from "./shared/text";
+import { AppDownload, appDownloadFromBanner } from "./AppDownload";
 import { Icon, Logo } from "./shared/icons";
 import {
   Dolphin,
@@ -33,18 +30,7 @@ import {
 } from "./sections";
 import { fontVars } from "./font";
 
-/** App screens of Trastpay (two phones) — the picture of the 3D download block. */
-const APP_SHOT = "/images/offers/trastpay.webp";
-
-/** Illustrative covers (the site's own artwork) for the press-centre news that come without a picture. */
-const PRESS_COVERS: Record<string, string> = {
-  "n-1": "/images/about-bank/hero-filialy.jpg",
-  "n-2": "/images/figma/home/calculator-coins.webp",
-  "n-3": "/images/investors/analytics.png",
-  "n-4": "/images/about-bank/hero-rekvizity.jpg",
-  "n-5": "/images/about-bank/overview-mission.jpg",
-};
-const coverOf = (n: NewsSlide) => n.image || PRESS_COVERS[n.id];
+const coverOf = (n: NewsSlide) => n.image;
 
 /** Keeps the active item of the news list in view (scrolls only that column, never the page). */
 function useKeepInView(box: React.RefObject<HTMLDivElement | null>, index: number) {
@@ -68,6 +54,16 @@ export default function Home({ config }: { config: HomePageConfig }) {
   const v = useHomeView(config, lang);
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
+  // one source for the block on every page: the shared CMS app banner; the home config only fills gaps
+  const banner = useAppBannerConfig();
+  const app = appDownloadFromBanner(banner, lang, {
+    eyebrow: v.app.eyebrow,
+    title: v.app.title || v.app.eyebrow,
+    text: v.app.text,
+    cta: v.app.primary,
+    href: v.app.href,
+    stores: v.app.stores,
+  });
 
   return (
     <div ref={root} className={`hv1 hv4 hv4-deep ${fontVars}`}>
@@ -82,7 +78,7 @@ export default function Home({ config }: { config: HomePageConfig }) {
         resultDecor={<DolphinSwim className="dsw--calc dsw--reverse" />}
       />
       <Offers v={v} lang={lang} decor={<DolphinEmblem className="de--offers" />} />
-      <AppDownload v={v} lang={lang} />
+      <AppDownload data={app} />
       <DolphinDive />
     </div>
   );
@@ -214,105 +210,6 @@ function News({ v, lang }: P) {
                   </button>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ================= DOWNLOAD THE APP — big 3D phones ================= */
-
-function AppDownload({ v, lang }: P) {
-  const tp = v.trastpay;
-  const app = v.app;
-  const stage = useRef<HTMLDivElement>(null);
-  const reduced = usePrefersReducedMotion();
-  const { head, tail } = splitAccent(app.title || tp.title);
-  const cta = app.primary || t(lang, "download");
-
-  // the phones turn slightly towards the pointer (calm 3D, like the hero cards)
-  const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    const el = stage.current?.querySelector<HTMLElement>(".app4__device");
-    if (!el || reduced || e.pointerType === "touch") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const cx = (e.clientX - r.left) / r.width - 0.5;
-    const cy = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--ry", `${(cx * 12).toFixed(2)}deg`);
-    el.style.setProperty("--rx", `${(-cy * 8).toFixed(2)}deg`);
-  };
-  const onLeave = () => {
-    const el = stage.current?.querySelector<HTMLElement>(".app4__device");
-    el?.style.setProperty("--ry", "0deg");
-    el?.style.setProperty("--rx", "0deg");
-  };
-
-  return (
-    <section className="tb-section" id="hv1-trastpay">
-      <div className="tb-container">
-        <div
-          className="app4"
-          data-rv
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
-        >
-          <Naqsh kind="girih" side="left" size="lg" className="nq--on-deep" />
-          <DolphinSwim className="dsw--app" withCurrent />
-          <div className="app4__text">
-            <span className="tb-eyebrow is-light">{tp.title}</span>
-            <h2 className="app4__title">
-              {head} <span className="app4__accent">{tail}</span>
-            </h2>
-            {app.text && <p className="app4__lead">{app.text}</p>}
-            <div className="app4__cta">
-              <a
-                className="tb-btn tb-btn--sun"
-                href={app.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {cta}
-                <span className="tb-arrow">
-                  <Icon name="arrow" />
-                </span>
-              </a>
-              {tp.stores.map((s, i) => (
-                <a
-                  key={s.id}
-                  className="app4__store"
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name={i === 0 ? "apple" : "phone2"} size={18} />
-                  {s.label}
-                </a>
-              ))}
-            </div>
-            <a
-              className="app4__qr"
-              href={app.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="app4__qrcode">
-                <QRCodeSVG
-                  value={app.href}
-                  size={64}
-                  bgColor="#ffffff"
-                  fgColor="#0039b3"
-                  level="M"
-                />
-              </span>
-              <span>{t(lang, "scanQr")}</span>
-            </a>
-          </div>
-
-          <div className="app4__stage" ref={stage} aria-hidden>
-            <span className="app4__light" />
-            <div className="app4__device">
-              <img src={APP_SHOT} alt="" />
             </div>
           </div>
         </div>

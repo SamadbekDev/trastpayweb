@@ -6,22 +6,20 @@ export function buildCreditStats({
   product,
   page,
   text,
-  statLabels,
 }: {
   product?: CreditProduct;
   page: CreditPageContent;
   text: (value?: I18nText | string | null) => string;
-  statLabels?: { rate: I18nText; amount: I18nText; term: I18nText };
 }) {
   if (!product) return [];
   const downPayment =
     page.calculator?.downMin != null && page.calculator.downMin > 0
-      ? `${text({ ru: "от", uz: "", en: "from" })} ${page.calculator.downMin}%${text({ ru: "", uz: " dan", en: "" })}`
+      ? text({ ru: `от ${page.calculator.downMin}%`, uz: `${page.calculator.downMin}% dan`, en: `from ${page.calculator.downMin}%` })
       : "";
   return [
-    { id: "amount", value: text(product.amount), label: text(statLabels?.amount) || text({ ru: "Сумма кредита", uz: "Kredit summasi", en: "Loan amount" }) },
-    { id: "term", value: text(product.term), label: text(statLabels?.term) || text({ ru: "Срок кредита", uz: "Kredit muddati", en: "Loan term" }) },
-    { id: "rate", value: text(product.rate), label: text(statLabels?.rate) || text({ ru: "Процентная ставка", uz: "Foiz stavkasi", en: "Interest rate" }) },
+    { id: "amount", value: text(product.amount), label: text({ ru: "Сумма кредита", uz: "Kredit summasi", en: "Loan amount" }) },
+    { id: "term", value: text(product.term), label: text({ ru: "Срок кредита", uz: "Kredit muddati", en: "Loan term" }) },
+    { id: "rate", value: text(product.rate), label: text({ ru: "Процентная ставка", uz: "Foiz stavkasi", en: "Interest rate" }) },
     { id: "down", value: downPayment, label: text({ ru: "Первоначальный взнос", uz: "Boshlang‘ich badal", en: "Down payment" }) },
   ].filter((item) => item.value);
 }

@@ -1,33 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Building2,
-  ChartColumn,
-  Clock,
-  ClipboardList,
-  CreditCard,
-  FileCheck,
-  FileText,
-  FolderOpen,
-  ImageIcon,
-  MapPin,
-  Scale,
-  SearchCheck,
-  ShieldCheck,
-  TrendingUp,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import StaticPageShell from "@/components/layout/StaticPageShell";
-import SkeletonImage from "@/components/ui/SkeletonImage";
-import { CAPITAL_SPLIT, DIVIDEND_BARS, FACTS } from "@/data/investorsContent";
+import { usePageSection } from "@/components/content/PageSectionData";
 import { invHref } from "@/data/investorsNav";
-import { invFont } from "./font";
-import { InvBreadcrumbs, InvSidebar } from "./InvestorsLayout";
-import { cx } from "./ui";
+import { CardGrid, HeroFacts, Icon, PageHero, PageSection, Rows, TileCard, vars } from "@/components/home/page/kit";
 
-/** «Акционерам и инвесторам» — overview page (Figma frame «00 · Обзор для инвесторов»). */
+/** «Акционерам и инвесторам» — overview page in the main page's design (rendered inside PageShell + PageRoot). */
 
 const KPI = [
   { value: "1 000,25 млрд", label: "уставный капитал, сум" },
@@ -38,54 +16,42 @@ const KPI = [
   { value: "Пн–Пт 9–18", label: "горячая линия для акционеров" },
 ];
 
-type GroupCard = { slug: string; title: string; text: string; icon: LucideIcon };
+type GroupCard = { slug: string; title: string; text: string; icon: string };
 
-const GROUPS: { title: string; width: string; cards: GroupCard[] }[] = [
+const GROUPS: { title: string; cards: GroupCard[] }[] = [
   {
     title: "Финансовые результаты",
-    width: "lg:w-[333px]",
     cards: [
-      { slug: "finansovaya-otchetnost", title: "Финансовая отчётность и аудит", text: "Годовой аудит и промежуточная отчётность", icon: ClipboardList },
-      { slug: "otchety-emitenta", title: "Отчёты эмитента", text: "Годовые и квартальные отчёты", icon: FolderOpen },
+      { slug: "finansovaya-otchetnost", title: "Финансовая отчётность и аудит", text: "Годовой аудит и промежуточная отчётность", icon: "doc" },
+      { slug: "otchety-emitenta", title: "Отчёты эмитента", text: "Годовые и квартальные отчёты", icon: "doc" },
     ],
   },
   {
     title: "Акции и капитал",
-    width: "lg:w-[308px]",
     cards: [
-      { slug: "struktura-kapitala", title: "Структура капитала", text: "1 000,25 млрд сум, 912+ акционеров", icon: ChartColumn },
-      { slug: "emissii-cennyh-bumag", title: "Эмиссии ценных бумаг", text: "Акции, облигации, сертификаты", icon: FileText },
-      { slug: "dividendy", title: "Дивиденды и распределение прибыли", text: "Дивиденды 2022–2024", icon: TrendingUp },
-      { slug: "vykup-akcij", title: "Выкуп акций", text: "Порядок приобретения акций", icon: CreditCard },
+      { slug: "struktura-kapitala", title: "Структура капитала", text: "1 000,25 млрд сум, 912+ акционеров", icon: "chart" },
+      { slug: "emissii-cennyh-bumag", title: "Эмиссии ценных бумаг", text: "Акции, облигации, сертификаты", icon: "doc" },
+      { slug: "dividendy", title: "Дивиденды и распределение прибыли", text: "Дивиденды 2022–2024", icon: "percent" },
+      { slug: "vykup-akcij", title: "Выкуп акций", text: "Порядок приобретения акций", icon: "wallet" },
     ],
   },
   {
     title: "Корпоративное управление",
-    width: "lg:w-[308px]",
     cards: [
-      { slug: "nabljudatelnyj-sovet", title: "Наблюдательный совет", text: "9 членов совета", icon: Users },
-      { slug: "affilirovannye-lica", title: "Аффилированные лица", text: "Доли банка в обществах", icon: Building2 },
-      { slug: "korporativnye-dokumenty", title: "Корпоративные документы", text: "11 внутренних положений", icon: FileCheck },
-      { slug: "comply-or-explain", title: "Оценка Comply or Explain", text: "Результаты оценки с 2020 года", icon: ShieldCheck },
+      { slug: "nabljudatelnyj-sovet", title: "Наблюдательный совет", text: "9 членов совета", icon: "users" },
+      { slug: "affilirovannye-lica", title: "Аффилированные лица", text: "Доли банка в обществах", icon: "bank" },
+      { slug: "korporativnye-dokumenty", title: "Корпоративные документы", text: "11 внутренних положений", icon: "doc" },
+      { slug: "comply-or-explain", title: "Оценка Comply or Explain", text: "Результаты оценки с 2020 года", icon: "shield" },
     ],
   },
   {
-    title: "Собрания акционеров",
-    width: "lg:w-[345px]",
-    cards: [{ slug: "obshchie-sobraniya", title: "Общие собрания акционеров", text: "Годовые и внеочередные собрания", icon: Scale }],
-  },
-  {
-    title: "Раскрытие информации",
-    width: "lg:w-[333px]",
+    title: "Собрания и раскрытие информации",
     cards: [
-      { slug: "sushchestvennye-fakty", title: "Существенные факты", text: "Реестр из 13 категорий", icon: SearchCheck },
-      { slug: "analiticheskie-obzory", title: "Аналитические обзоры", text: "Материалы о результатах банка", icon: Clock },
+      { slug: "obshchie-sobraniya", title: "Общие собрания акционеров", text: "Годовые и внеочередные собрания", icon: "calendar" },
+      { slug: "sushchestvennye-fakty", title: "Существенные факты", text: "Реестр из 13 категорий", icon: "search" },
+      { slug: "analiticheskie-obzory", title: "Аналитические обзоры", text: "Материалы о результатах банка", icon: "chart" },
+      { slug: "goryachaya-liniya", title: "Горячая линия и контакты", text: "+998 78 140-00-88", icon: "phone" },
     ],
-  },
-  {
-    title: "Поддержка инвесторов",
-    width: "lg:w-[345px]",
-    cards: [{ slug: "goryachaya-liniya", title: "Горячая линия и контакты", text: "+998 78 140-00-88", icon: MapPin }],
   },
 ];
 
@@ -103,141 +69,62 @@ const MEETING_ROWS = [
   { date: "30.01.2025", title: "О внеочередном общем собрании", meta: "Внеочередное · прошедшее" },
 ];
 
-const FACT_ROWS = [FACTS[1], FACTS[6], FACTS[7], FACTS[9]];
 
-function H2({ children, className }: { children: React.ReactNode; className?: string }) {
+function More({ href, children }: { href: string; children: string }) {
   return (
-    <h2 className={cx("text-[26px] font-semibold leading-8 text-[#110C30] lg:text-[32px] lg:leading-10", className)}>
-      {children}
-    </h2>
-  );
-}
-
-function PanelTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-2xl font-semibold leading-8 text-[#110C30]">{children}</h3>;
-}
-
-function ArrowLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return (
-    <Link href={href} className={cx("text-sm font-semibold leading-5 text-[#2D6EE3] hover:underline", className)}>
-      {children}
+    <Link href={href} className="tf-card__more" style={{ display: "inline-block", marginTop: 16 }}>
+      {children} →
     </Link>
   );
 }
 
-function Hero() {
-  return (
-    <div
-      className="relative overflow-hidden rounded-[24px] px-5 py-8 text-white sm:px-8 lg:h-[612px] lg:rounded-[28px] lg:px-12 lg:pb-10 lg:pt-10"
-      style={{ background: "linear-gradient(160deg, #1F4FB7 0%, #2D6EE3 100%)" }}
-    >
-      <div className="relative z-10">
-        <p className="text-xs font-normal uppercase leading-4 tracking-[0.02em] text-white/80">
-          ЧАБ «Трастбанк» · для акционеров
-        </p>
-        <h1 className="mt-4 max-w-[560px] text-[36px] font-semibold leading-[44px] sm:text-[44px] sm:leading-[52px] lg:mt-[19px] lg:text-[56px] lg:leading-[64px]">
-          Акционерам и инвесторам
-        </h1>
-        <p className="mt-3 max-w-[520px] text-base leading-6 text-white/90 lg:text-[18px] lg:leading-7">
-          Отчётность, структура капитала, дивиденды, собрания и раскрытие информации — с указанием периода и даты
-          публикации.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href={invHref("finansovaya-otchetnost")}
-            className="inline-flex h-12 items-center rounded-[12px] bg-white px-[22px] text-sm font-semibold text-[#2D6EE3] transition-opacity hover:opacity-90"
-          >
-            Финансовая отчётность
-          </Link>
-          <Link
-            href="#razdely"
-            className="inline-flex h-12 items-center rounded-[12px] bg-white/[0.18] px-[22px] text-sm font-semibold text-white transition-colors hover:bg-white/25"
-          >
-            Все документы
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-3 lg:mt-6 lg:grid-cols-3 lg:gap-x-[13px]">
-          {KPI.map((k) => (
-            <div key={k.label} className="rounded-[16px] border border-white/25 bg-white/[0.12] px-4 py-4 lg:h-[86px]">
-              <p className="text-xl font-medium leading-8 lg:text-2xl">{k.value}</p>
-              <p className="mt-1 text-xs font-semibold leading-4 text-white/75">{k.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="relative mx-auto mt-6 w-[260px] lg:absolute lg:right-[23px] lg:top-[44px] lg:mt-0 lg:w-[330px]">
-        <SkeletonImage
-          src="/images/investors/overview.png"
-          alt=""
-          width={843}
-          height={600}
-          unoptimized
-          priority
-          className="h-auto w-full"
-        />
-      </div>
-    </div>
-  );
+/** conic-gradient stops for the capital split (any number of parts, from 12 o'clock clockwise). */
+function splitGradient(parts: { color: string; pct: number }[]) {
+  let at = 0;
+  const stops = parts.map((p) => {
+    const from = at;
+    at += p.pct;
+    return `${p.color} ${from}% ${at}%`;
+  });
+  return stops.length ? `conic-gradient(${stops.join(", ")})` : "#E6E8EC";
 }
 
-function GroupSection({ group }: { group: (typeof GROUPS)[number] }) {
-  return (
-    <div className="mt-6">
-      <h3 className="text-2xl font-semibold leading-8 text-[#110C30]">{group.title}</h3>
-      <div className={cx("mt-3 flex flex-wrap gap-4", group.cards.length === 4 && "lg:flex-nowrap")}>
-        {group.cards.map((c) => {
-          const Icon = c.icon;
-          return (
-            <Link
-              key={c.slug}
-              href={invHref(c.slug)}
-              className={cx(
-                "group flex w-full flex-col rounded-[20px] border border-[#E6E8EC] bg-white p-6 transition-colors hover:border-[#2D6EE3]/40 sm:w-[calc(50%-8px)]",
-                group.width
-              )}
-            >
-              <span className="flex size-11 items-center justify-center rounded-[12px] bg-[#F3F6FD] text-[#2D6EE3]">
-                <Icon aria-hidden size={22} strokeWidth={1.6} />
-              </span>
-              <span className="mt-3 flex items-start justify-between gap-3 text-sm font-semibold leading-5 text-[#110C30]">
-                <span>{c.title}</span>
-                <span aria-hidden className="mr-0.5 shrink-0 text-xs font-normal leading-5 text-[#2D6EE3]">→</span>
-              </span>
-              <span className="mt-3 text-sm leading-5 text-[#636678]">{c.text}</span>
-            </Link>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function SmallDonut() {
-  const [a, b] = CAPITAL_SPLIT;
+function Donut() {
+  const split = usePageSection("investors").capitalSplit;
   return (
     <div
-      className="relative size-40 shrink-0 rounded-full"
-      style={{ background: `conic-gradient(${a.color} 0 ${a.pct}%, ${b.color} ${a.pct}% 100%)` }}
+      aria-hidden
+      style={{
+        position: "relative",
+        width: 160,
+        height: 160,
+        flexShrink: 0,
+        borderRadius: "50%",
+        background: splitGradient(split),
+      }}
     >
-      <div className="absolute inset-[30px] rounded-full bg-white" />
+      <div style={{ position: "absolute", inset: 30, borderRadius: "50%", background: "var(--surface-000, #fff)" }} />
     </div>
   );
 }
 
 function MiniBars() {
-  const scale = 120 / 899164;
+  const bars = usePageSection("investors").dividendBars;
+  const scale = 120 / Math.max(1, ...bars.map((b) => b.value));
   return (
-    <div className="mt-10 flex h-[144px] items-end gap-9 px-3">
-      {DIVIDEND_BARS.map((b) => (
-        <div key={b.year} className="relative flex w-[72px] flex-col items-center justify-end">
-          <span className="mb-2 text-xs font-semibold leading-4 text-[#110C30]">
-            {b.value.toLocaleString("ru-RU")}
-          </span>
+    <div style={{ display: "flex", alignItems: "flex-end", gap: 28, height: 168, padding: "0 12px 24px" }}>
+      {bars.map((b) => (
+        <div key={b.id} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", width: 72 }}>
+          <span style={{ marginBottom: 8, fontSize: 12, fontWeight: 600 }}>{b.value.toLocaleString("ru-RU")}</span>
           <div
-            className={cx("w-full rounded-t-[6px]", b.active ? "bg-[#2D6EE3]" : "bg-[#B7CBF4]")}
-            style={{ height: Math.max(Math.round(b.value * scale), 4) }}
+            style={{
+              width: "100%",
+              borderRadius: "6px 6px 0 0",
+              background: b.active ? "var(--brand-500, #2D6EE3)" : "#B7CBF4",
+              height: Math.max(Math.round(b.value * scale), 4),
+            }}
           />
-          <span className="absolute -bottom-[22px] text-xs leading-4 text-[#636678]">{b.year}</span>
+          <span style={{ position: "absolute", bottom: -22, fontSize: 12, color: "var(--ink-600)" }}>{b.year}</span>
         </div>
       ))}
     </div>
@@ -245,202 +132,152 @@ function MiniBars() {
 }
 
 export default function InvestorsOverview() {
+  const { capitalSplit, facts } = usePageSection("investors");
+  /** The newest material facts (the list is kept newest first in the CMS). */
+  const factRows = facts.slice(0, 4);
   return (
-    <StaticPageShell>
-      <div className={cx(invFont.className, "bg-white text-[#110C30]")}>
-        <div className="container-page">
-          <div className="pt-4 lg:pt-6">
-            <InvBreadcrumbs items={[{ label: "Главная", href: "/" }, { label: "Акционерам и инвесторам" }]} />
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-6 lg:mt-5 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-8 lg:items-start">
-            <Hero />
-            <InvSidebar />
-          </div>
+    <>
+      <PageHero
+        crumbs={[{ label: "Главная", href: "/" }, { label: "Акционерам и инвесторам" }]}
+        eyebrow="ЧАБ «Трастбанк» · для акционеров"
+        title="Акционерам и инвесторам"
+        lead="Отчётность, структура капитала, дивиденды, собрания и раскрытие информации — с указанием периода и даты публикации."
+        cta={
+          <>
+            <Link href={invHref("finansovaya-otchetnost")} className="tb-btn tb-btn--sun">
+              Финансовая отчётность
+              <Icon name="arrow" className="tb-arrow" />
+            </Link>
+            <Link href="#razdely" className="tb-btn tb-btn--ghost">
+              Все документы
+            </Link>
+          </>
+        }
+        aside={<HeroFacts items={KPI} />}
+      />
 
-          <section id="razdely" className="scroll-mt-24 pt-12 lg:pt-[91px]">
-            <H2>Разделы для инвесторов</H2>
-            <p className="mt-1 text-base leading-6 text-[#636678]">14 страниц в 6 группах — всё, что публикует банк для акционеров</p>
-            <div className="mt-5">
-              {GROUPS.map((g) => (
-                <GroupSection key={g.title} group={g} />
-              ))}
-            </div>
-          </section>
-        </div>
-
-        {/* Ключевые финансовые показатели */}
-        <section className="mt-12 bg-[#F3F6FD] py-12 lg:mt-12">
-          <div className="container-page">
-            <H2>Ключевые финансовые показатели</H2>
-            <p className="mt-2 text-base leading-6 text-[#636678]">
-              Значения появятся после согласования с финансовым департаментом — с периодом и источником
-            </p>
-            <div className="mt-[21px] grid grid-cols-2 gap-4 lg:grid-cols-5">
-              {FIN_KPI.map((l) => (
-                <div key={l} className="rounded-[20px] border border-[#E6E8EC] bg-white p-6 lg:h-[133px]">
-                  <p className="text-xs font-semibold leading-4 text-[#636678]">{l}</p>
-                  <p className="mt-[5px] text-[32px] font-semibold leading-10 text-[#110C30]">—</p>
-                  <p className="mt-2 text-xs font-semibold leading-4 text-[#636678]">период · источник</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Последняя отчётность */}
-        <section className="container-page pt-12 lg:pt-[48px]">
-          <div className="flex items-end justify-between gap-4">
-            <H2>Последняя отчётность</H2>
-            <ArrowLink href={invHref("finansovaya-otchetnost")} className="shrink-0">
-              Все отчёты →
-            </ArrowLink>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {REPORTS.map((r) => (
-              <article
-                key={r.title}
-                className="flex min-h-[294px] flex-col justify-between rounded-[20px] border border-[#E6E8EC] bg-white p-6"
-              >
-                <div>
-                  <span className="inline-flex h-6 items-center rounded-full bg-[#EEF3FF] px-2.5 text-xs font-semibold text-[#2D6EE3]">
-                    {r.badge}
-                  </span>
-                  <h3 className="mt-[9px] text-2xl font-semibold leading-8 text-[#110C30]">{r.title}</h3>
-                  <p className="mt-3 text-sm leading-5 text-[#636678]">{r.meta}</p>
-                </div>
-                <p className="flex gap-4 text-sm leading-5">
-                  <span className="font-semibold text-[#2D6EE3]">Посмотреть PDF</span>
-                  <span className="font-semibold text-[#636678]">Скачать</span>
-                </p>
-              </article>
+      {GROUPS.map((g, gi) => (
+        <PageSection
+          key={g.title}
+          id={gi === 0 ? "razdely" : undefined}
+          alt={gi % 2 === 1}
+          side={gi % 2 ? "left" : "right"}
+          tight={gi > 0}
+          eyebrow={gi === 0 ? "14 страниц в 6 группах" : "Разделы для инвесторов"}
+          title={g.title}
+          lead={gi === 0 ? "Всё, что публикует банк для акционеров" : undefined}
+        >
+          <CardGrid cols={g.cards.length >= 4 ? 4 : 2}>
+            {g.cards.map((c, i) => (
+              <TileCard key={c.slug} index={i} icon={c.icon} href={invHref(c.slug)} title={c.title} text={c.text} />
             ))}
-          </div>
-        </section>
+          </CardGrid>
+        </PageSection>
+      ))}
 
-        {/* Капитал и дивиденды */}
-        <section className="mt-12 bg-[#F3F6FD] py-12">
-          <div className="container-page">
-            <H2>Капитал и дивиденды</H2>
-            <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <article className="flex min-h-[376px] flex-col rounded-[28px] border border-[#E6E8EC] bg-white p-8">
-                <PanelTitle>Структура капитала</PanelTitle>
-                <div className="mt-4 flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:gap-[28px]">
-                  <SmallDonut />
-                  <div className="w-full min-w-0 sm:mt-[44px] sm:flex-1">
-                    <ul className="flex flex-col gap-[14px]">
-                      {CAPITAL_SPLIT.map((p) => (
-                        <li key={p.label} className="flex items-center justify-between gap-4 text-sm leading-4">
-                          <span className="flex items-center gap-3 text-[#110C30]">
-                            <span className="size-2.5 rounded-full" style={{ background: p.color }} />
-                            {p.label}
-                          </span>
-                          <span className="font-semibold text-[#110C30]">{p.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-5 text-xs font-semibold leading-4 text-[#636678]">
-                      Уставный капитал 1 000,25 млрд сум · 912+ акционеров
-                    </p>
-                  </div>
-                </div>
-                <ArrowLink href={invHref("struktura-kapitala")} className="mt-4">
-                  Структура капитала →
-                </ArrowLink>
-              </article>
-              <article className="flex min-h-[376px] flex-col rounded-[28px] border border-[#E6E8EC] bg-white p-8">
-                <PanelTitle>Дивиденды по обыкновенным акциям</PanelTitle>
-                <p className="mt-3.5 text-sm leading-5 text-[#636678]">Начисленные и выплаченные, млн сум</p>
-                <MiniBars />
-                <ArrowLink href={invHref("dividendy")} className="mt-[39px]">
-                  Дивиденды и распределение прибыли →
-                </ArrowLink>
-              </article>
+      <PageSection alt side="left" eyebrow="Финансы" title="Ключевые финансовые показатели" lead="Значения появятся после согласования с финансовым департаментом — с периодом и источником">
+        <div className="tf-grid tf-grid--4">
+          {FIN_KPI.map((l, i) => (
+            <div key={l} className="tf-card" data-rv style={vars({ "--i": i })}>
+              <span className="tf-card__num">{l}</span>
+              <h3>—</h3>
+              <p className="tf-card__text">период · источник</p>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </PageSection>
 
-        {/* События и раскрытие информации */}
-        <section className="container-page pt-12 lg:pt-[48px]">
-          <H2>События и раскрытие информации</H2>
-          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <article className="flex min-h-[354px] flex-col rounded-[28px] border border-[#E6E8EC] bg-white p-8">
-              <PanelTitle>Собрания акционеров</PanelTitle>
-              <ul className="mt-[13px] border-t border-[#E6E8EC]">
-                {MEETING_ROWS.map((m, i) => (
-                  <li
-                    key={m.date}
-                    className={cx("flex gap-6 py-[13px]", i < MEETING_ROWS.length - 1 && "border-b border-[#E6E8EC]")}
-                  >
-                    <span className="w-[100px] shrink-0 text-sm font-normal leading-5 text-[#2D6EE3]">{m.date}</span>
-                    <span className="min-w-0">
-                      <span className="block text-sm leading-5 text-[#110C30]">{m.title}</span>
-                      <span className="block text-xs font-semibold leading-4 text-[#636678]">{m.meta}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <ArrowLink href={invHref("obshchie-sobraniya")} className="mt-3">
-                Все собрания →
-              </ArrowLink>
-            </article>
-            <article className="flex min-h-[354px] flex-col rounded-[28px] border border-[#E6E8EC] bg-white p-8">
-              <PanelTitle>Раскрытие информации</PanelTitle>
-              <ul className="mt-[13px] border-t border-[#E6E8EC]">
-                {FACT_ROWS.map((f, i) => (
-                  <li
-                    key={f.code}
-                    className={cx("flex items-center gap-4 py-[14px]", i < FACT_ROWS.length - 1 && "border-b border-[#E6E8EC]")}
-                  >
-                    <span className="flex h-6 w-[37px] shrink-0 items-center justify-center rounded-[8px] bg-[#EEF3FF] text-sm font-semibold leading-5 text-[#2D6EE3]">
-                      {f.code}
-                    </span>
-                    <span className="text-sm leading-5 text-[#110C30]">{f.title}</span>
-                  </li>
-                ))}
-              </ul>
-              <ArrowLink href={invHref("sushchestvennye-fakty")} className="mt-3">
-                Реестр существенных фактов →
-              </ArrowLink>
-            </article>
-          </div>
+      <PageSection
+        eyebrow="PDF"
+        title="Последняя отчётность"
+        actions={
+          <Link href={invHref("finansovaya-otchetnost")} className="tb-btn tb-btn--ghost">
+            Все отчёты
+            <Icon name="arrow" className="tb-arrow" />
+          </Link>
+        }
+      >
+        <CardGrid>
+          {REPORTS.map((r, i) => (
+            <TileCard key={r.title} index={i} icon="doc" href={invHref("finansovaya-otchetnost")} title={r.title} text={r.meta} more="Посмотреть PDF">
+              <span className="tf-card__meta">
+                <span className="tb-badge">{r.badge}</span>
+              </span>
+            </TileCard>
+          ))}
+        </CardGrid>
+      </PageSection>
 
-          <div
-            className="relative mt-12 overflow-hidden rounded-[24px] px-6 py-8 text-white sm:px-10 lg:h-[300px] lg:rounded-[28px] lg:px-14 lg:py-0"
-            style={{ background: "linear-gradient(160deg, #120C30 0%, #1B2B7A 60%, #1F4FBE 100%)" }}
-          >
-            <div className="relative lg:absolute lg:left-14 lg:top-[44px] lg:w-[min(800px,calc(100%-440px))]">
-              <p className="text-xs leading-4 tracking-[0.02em] text-white/70 uppercase">Горячая линия для акционеров</p>
-              <p className="mt-4 text-[34px] font-semibold leading-[44px] sm:text-[44px] sm:leading-[56px] lg:text-[56px] lg:leading-[64px]">
-                +998 78 140-00-88
-              </p>
-              <p className="mt-2 max-w-[800px] text-base leading-6 text-white/80">
-                Пн–Пт, 09:00–18:00 · для акционеров и иностранных инвесторов. Управление ценных бумаг: +998 71
-                207-36-44 (внутр. 11473, 11475).
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link
-                  href={invHref("goryachaya-liniya")}
-                  className="inline-flex h-12 items-center rounded-[12px] bg-white px-[22px] text-sm font-semibold text-[#2D6EE3]"
-                >
-                  Задать вопрос
-                </Link>
-                <Link
-                  href={invHref("goryachaya-liniya")}
-                  className="inline-flex h-12 items-center rounded-[12px] bg-white/[0.18] px-[22px] text-sm font-semibold text-white"
-                >
-                  Частые вопросы
-                </Link>
+      <PageSection alt side="left" eyebrow="Акции и капитал" title="Капитал и дивиденды">
+        <div className="tf-grid tf-grid--2" style={{ alignItems: "stretch" }}>
+          <div className="pg-panel" data-rv>
+            <h3 className="pg-panel__title">Структура капитала</h3>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
+              <Donut />
+              <div style={{ flex: "1 1 200px", minWidth: 0 }}>
+                <Rows
+                  rows={capitalSplit.map((p) => ({
+                    key: p.id,
+                    label: (
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+                        <span style={{ width: 10, height: 10, borderRadius: "50%", background: p.color }} />
+                        {p.label}
+                      </span>
+                    ),
+                    value: p.text,
+                  }))}
+                />
+                <p className="pg-note" style={{ marginTop: 12 }}>
+                  Уставный капитал 1 000,25 млрд сум · 912+ акционеров
+                </p>
               </div>
             </div>
-            <div className="mt-6 flex h-[180px] flex-col items-center justify-center rounded-[20px] border border-dashed border-white/50 bg-white/10 text-center lg:absolute lg:right-14 lg:top-10 lg:mt-0 lg:h-[220px] lg:w-[320px]">
-              <ImageIcon aria-hidden size={36} strokeWidth={1.5} className="text-[#3D7BEA]" />
-              <p className="mt-3 text-sm font-semibold leading-5">Заглушка изображения</p>
-              <p className="mt-1 text-xs leading-4">3D: телефон и гарнитура</p>
-            </div>
+            <More href={invHref("struktura-kapitala")}>Структура капитала</More>
           </div>
-        </section>
-        <div className="h-16 lg:h-[105px]" />
-      </div>
-    </StaticPageShell>
+          <div className="pg-panel" data-rv style={vars({ "--i": 1 })}>
+            <h3 className="pg-panel__title">Дивиденды по обыкновенным акциям</h3>
+            <p className="tb-lead">Начисленные и выплаченные, млн сум</p>
+            <MiniBars />
+            <More href={invHref("dividendy")}>Дивиденды и распределение прибыли</More>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection eyebrow="Раскрытие информации" title="События и раскрытие информации">
+        <div className="tf-grid tf-grid--2" style={{ alignItems: "stretch" }}>
+          <div className="pg-panel" data-rv>
+            <h3 className="pg-panel__title">Собрания акционеров</h3>
+            <Rows rows={MEETING_ROWS.map((m) => ({ key: m.date, label: m.date, value: <>{m.title}<br /><small>{m.meta}</small></> }))} />
+            <More href={invHref("obshchie-sobraniya")}>Все собрания</More>
+          </div>
+          <div className="pg-panel" data-rv style={vars({ "--i": 1 })}>
+            <h3 className="pg-panel__title">Раскрытие информации</h3>
+            <Rows rows={factRows.map((f) => ({ key: f.id, label: <span className="tb-badge">{f.code}</span>, value: f.title }))} />
+            <More href={invHref("sushchestvennye-fakty")}>Реестр существенных фактов</More>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection
+        alt
+        side="left"
+        eyebrow="Горячая линия для акционеров"
+        title="+998 78 140-00-88"
+        lead="Пн–Пт, 09:00–18:00 · для акционеров и иностранных инвесторов. Управление ценных бумаг: +998 71 207-36-44 (внутр. 11473, 11475)."
+        actions={
+          <>
+            <a href="tel:+998781400088" className="tb-btn tb-btn--brand">
+              Позвонить
+              <Icon name="phone" className="tb-arrow" />
+            </a>
+            <Link href={invHref("goryachaya-liniya")} className="tb-btn tb-btn--ghost">
+              Задать вопрос
+            </Link>
+          </>
+        }
+      >
+        {null}
+      </PageSection>
+    </>
   );
 }

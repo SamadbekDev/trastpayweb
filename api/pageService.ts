@@ -8,18 +8,11 @@ import { CardDetailPageConfig, CardsPageConfig } from "@/types/cards";
 import { CreditDetailConfig, CreditsPageConfig } from "@/types/credits";
 import { TariffsPageConfig } from "@/types/tariffs";
 import { TransfersPageConfig } from "@/types/transfers";
-import type { I18nText } from "@/types/pageConfig";
+import type { AppBannerConfig } from "@/types/pageConfig";
+import type { PageSectionKey } from "@/types/pages";
 import { apiFetch } from "@/api/client";
 
-export type AppBannerConfig = {
-  title: I18nText;
-  text: I18nText;
-  primary: I18nText;
-  primaryHref: string;
-  secondary: I18nText;
-  secondaryHref: string;
-  image?: string;
-};
+export type { AppBannerConfig };
 
 type PublishedResponse<T> = {
   content?: T;
@@ -71,6 +64,11 @@ export async function getDepositById(
   const res = await apiFetch(
     `/content/published/deposits/${encodeURIComponent(id)}`
   );
+  if (res.status === 404) {
+    const error = new Error("not-found") as Error & { status?: number };
+    error.status = 404;
+    throw error;
+  }
   return parseContentResponse<DepositDetailPageConfig>(
     res,
     `вклад ${id}`
@@ -131,6 +129,15 @@ export async function getTariffsPage(): Promise<TariffsPageConfig> {
 export async function getTransfersPage(): Promise<TransfersPageConfig> {
   const res = await apiFetch("/content/published/transfers");
   return parseContentResponse<TransfersPageConfig>(res, "переводы");
+}
+
+/**
+ * A corporate / informational page section (/biznes, /o-banke, /aktsioneram, /obrashcheniya) as stored in the CMS:
+ * texts are { ru, uz, en } — pass it through localizeDeep() for one language.
+ */
+export async function getPageSection(key: PageSectionKey): Promise<Record<string, unknown>> {
+  const res = await apiFetch(`/content/published/pages/${key}`);
+  return parseContentResponse<Record<string, unknown>>(res, key);
 }
 
 /** Shared mobile app banner across product & transfer pages. */

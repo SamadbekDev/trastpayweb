@@ -222,9 +222,6 @@ export interface CreditsPageConfig {
   title: I18nText;
   tabs: CreditTab[];
   groups: CreditGroup[];
-  statLabels: { rate: I18nText; amount: I18nText; term: I18nText };
-  primaryCta: I18nText;
-  secondaryCta: I18nText;
   products: CreditProduct[];
   footerNote: I18nText;
   footerSource: I18nText;

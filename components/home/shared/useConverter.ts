@@ -2,17 +2,17 @@
 
 import { useMemo, useState } from "react";
 
-type Rate = { code: string; rate: number };
+type Rate = { code: string; buy: number; sell: number };
 
-/** Currency conversion on the CMS rates (everything goes through UZS). */
+/** Currency conversion on the CMS rates through UZS: the bank buys `from` and sells `to`. */
 export function useConverter(rates: Rate[], defaultFrom = "USD", defaultTo = "UZS") {
   const [from, setFromRaw] = useState(defaultFrom);
   const [to, setToRaw] = useState(defaultTo);
   const [amountStr, setAmountStr] = useState("100");
 
   const map = useMemo(() => {
-    const m: Record<string, number> = { UZS: 1 };
-    rates.forEach((r) => (m[r.code] = r.rate));
+    const m: Record<string, { buy: number; sell: number }> = { UZS: { buy: 1, sell: 1 } };
+    rates.forEach((r) => (m[r.code] = { buy: r.buy || r.sell || 1, sell: r.sell || r.buy || 1 }));
     return m;
   }, [rates]);
 
@@ -24,8 +24,8 @@ export function useConverter(rates: Rate[], defaultFrom = "USD", defaultTo = "UZ
   }, [amountStr]);
 
   const result = useMemo(() => {
-    const inUzs = from === "UZS" ? amount : amount * (map[from] || 1);
-    return to === "UZS" ? inUzs : inUzs / (map[to] || 1);
+    const inUzs = from === "UZS" ? amount : amount * (map[from]?.buy || 1);
+    return to === "UZS" ? inUzs : inUzs / (map[to]?.sell || 1);
   }, [amount, from, to, map]);
 
   const swap = () => {
@@ -51,7 +51,7 @@ export function useConverter(rates: Rate[], defaultFrom = "USD", defaultTo = "UZ
   })();
 
   /** price of one `from` unit in `to` */
-  const unit = (from === "UZS" ? 1 : map[from] || 1) / (to === "UZS" ? 1 : map[to] || 1);
+  const unit = (map[from]?.buy || 1) / (map[to]?.sell || 1);
 
   return { from, to, setFrom, setTo, codes, amount, display, onAmount, result, unit, swap };
 }

@@ -1,6 +1,16 @@
-import { FooterConfig, HeaderConfig, Language } from "@/types/pageConfig";
+import type { AppBannerConfig, CmsFooterConfig, FooterConfig, HeaderConfig, Language } from "@/types/pageConfig";
+import { getLocalizedText } from "@/utils/i18nHelper";
 
-export function getDefaultHeaderConfig(lang: Language = "ru"): HeaderConfig {
+/** «1287, +998 78 140-00-88» → «1287»: the first number of the CMS call centre is the header phone. */
+export function headerPhone(callCenter?: string): string {
+  return (callCenter || "").split(/[,;]/)[0]?.trim() || "1287";
+}
+
+/**
+ * The site header is static; only the phone comes from the CMS («Контакты и реквизиты» → call centre).
+ */
+export function getDefaultHeaderConfig(lang: Language = "ru", callCenter?: string): HeaderConfig {
+  const phone = headerPhone(callCenter);
   const isUz = lang === "uz";
   const isEn = lang === "en";
   return {
@@ -13,7 +23,7 @@ export function getDefaultHeaderConfig(lang: Language = "ru"): HeaderConfig {
       { id: "about", label: isUz ? "Bank haqida" : isEn ? "About Bank" : "О банке", href: "/o-banke" },
     ],
     utilityLinks: [
-      { id: "phone", label: "1287", href: "tel:1287" },
+      { id: "phone", label: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
       { id: "branches", label: isUz ? "Filiallar" : isEn ? "Branches" : "Филиалы", href: "/filialy" },
     ],
     loginButtonText: isUz ? "Kirish" : isEn ? "Sign in" : "Войти",
@@ -21,6 +31,8 @@ export function getDefaultHeaderConfig(lang: Language = "ru"): HeaderConfig {
     chips: [
       { id: "products", label: isUz ? "Mahsulotlar" : isEn ? "Products" : "Продукты" },
       { id: "tariffs", label: isUz ? "Tariflar" : isEn ? "Tariffs" : "Тарифы" },
+      { id: "family", label: isUz ? "Oila uchun" : isEn ? "For family" : "Для семьи" },
+      { id: "premium", label: isUz ? "Premium" : isEn ? "Premium" : "Премиум" },
     ],
   };
 }
@@ -119,5 +131,30 @@ export function getDefaultFooterConfig(lang: Language = "ru"): FooterConfig {
   };
 }
 
-export const DEFAULT_HEADER_CONFIG: HeaderConfig = getDefaultHeaderConfig("ru");
-export const DEFAULT_FOOTER_CONFIG: FooterConfig = getDefaultFooterConfig("ru");
+/**
+ * The footer as rendered: phones, social links, copyright and licence from the CMS («Контакты и реквизиты»),
+ * the app block from the CMS app banner (store links); link columns and captions stay static.
+ * Without CMS data the built-in defaults above are used.
+ */
+export function buildFooterConfig(
+  lang: Language,
+  cms?: CmsFooterConfig | null,
+  appBanner?: AppBannerConfig | null
+): FooterConfig {
+  const base = getDefaultFooterConfig(lang);
+  const L = (x: Parameters<typeof getLocalizedText>[0]) => getLocalizedText(x, lang);
+  const stores = (appBanner?.stores || [])
+    .filter((x) => x.url?.trim() && x.url.trim() !== "#")
+    .map((x) => ({ id: x.id, label: L(x.label), url: x.url.trim() }));
+  if (!cms) return stores.length ? { ...base, qr: stores } : base;
+  return {
+    ...base,
+    phones: cms.phones?.length
+      ? cms.phones.map((p) => ({ id: p.id, number: p.number, note: L(p.note) }))
+      : base.phones,
+    social: cms.social?.length ? cms.social : base.social,
+    copyright: L(cms.copyright) || base.copyright,
+    license: L(cms.license) || base.license,
+    qr: stores.length ? stores : base.qr,
+  };
+}

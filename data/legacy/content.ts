@@ -6,22 +6,11 @@
 import PAGES from "./pages.json";
 import PAGES_UZ from "./pages.uz.json";
 import PAGES_EN from "./pages.en.json";
-import OFFICES from "./offices.json";
 import type { LegacyPage } from "@/types/content";
 import type { Language } from "@/types/pageConfig";
 import { inSection, type LegacySection } from "./sections";
 
 export const LEGACY_PAGES = PAGES as unknown as Record<string, LegacyPage>;
-
-export interface LegacyOffice {
-  name: string;
-  slug: string;
-  address: string;
-  phone: string;
-  fax: string;
-}
-
-export const LEGACY_OFFICES = OFFICES as LegacyOffice[];
 
 export const getLegacyPage = (key: string): LegacyPage | undefined => LEGACY_PAGES[key];
 

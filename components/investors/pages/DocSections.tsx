@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { InvDoc } from "@/data/investorsContent";
+import type { PageDoc as InvDoc } from "@/types/pages";
 import { Card, CardLead, CardTitle, DocCard, EmptyNote } from "../ui";
 
 /** Two-column grid of PDF cards; an odd last card is a little wider (as in the Figma frames). */
@@ -11,7 +11,7 @@ export function DocGrid({ docs }: { docs: InvDoc[] }) {
     <div className="grid grid-cols-1 gap-x-3 gap-y-4 md:grid-cols-2">
       {docs.map((d, i) => (
         <DocCard
-          key={d.title}
+          key={d.id}
           title={d.title}
           meta={d.meta}
           href={d.href}
