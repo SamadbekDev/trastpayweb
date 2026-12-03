@@ -5,6 +5,7 @@ import type { CalcModeId, CalculatorConfig, CalculatorMode, Language } from "@/t
 import type { CreditProduct } from "@/types/credits";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getCreditsPage, getDepositsPage } from "@/api/pageService";
+import { useDepositCalc } from "@/hooks/useDepositCalc";
 
 /**
  * State and maths of the home-page calculator. Rates, ranges and discounts of the four tabs
@@ -170,14 +171,19 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
     return Math.max(0, v) / 100;
   }, [cfg, deposit, partial, pensioner, salary, topUp]);
 
-  /** deposit: amount at maturity (simple interest); loans: monthly annuity payment */
+  // deposit income from dashboard-api; the local simple-interest estimate is shown until it answers
+  const api = useDepositCalc(
+    deposit && amount > 0 ? { amount, termMonths: months, rate: Math.round(rate * 1e6) / 1e4, capitalization: false } : null
+  );
+
+  /** deposit: amount at maturity; loans: monthly annuity payment */
   const result = useMemo(() => {
-    if (deposit) return amount * (1 + rate * (months / 12));
+    if (deposit) return api ? api.totalAmount : amount * (1 + rate * (months / 12));
     if (months <= 0) return 0;
     const r = rate / 12;
     if (r === 0) return amount / months;
     return (amount * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-  }, [amount, deposit, months, rate]);
+  }, [amount, api, deposit, months, rate]);
 
   const L = (x: Parameters<typeof getLocalizedText>[0]) => getLocalizedText(x, lang);
 

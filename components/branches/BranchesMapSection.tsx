@@ -112,13 +112,13 @@ export default function BranchesMapSection({ config, bare }: BranchesMapSectionP
               />
             </div>
 
-            <label className="mt-3.5 flex h-10 items-center gap-2 rounded-[13px] border border-[#E7EAF0] px-3.5">
+            <label className="mt-3.5 flex h-12 items-center gap-2 rounded-[13px] lg:h-10 border border-[#E7EAF0] px-3.5">
               <Search size={16} className="text-[#94A3B8]" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={lang === "uz" ? "Qidiruv" : lang === "en" ? "Search" : "Поиск"}
-                className="w-full bg-transparent text-[13px] leading-[17px] text-[#0F172A] outline-none placeholder:text-[#94A3B8]"
+                className="h-full w-full min-w-0 bg-transparent text-[13px] leading-[17px] text-[#0F172A] outline-none placeholder:text-[#94A3B8]"
               />
             </label>
 
@@ -228,7 +228,7 @@ function CitySelect({
       <button
         type="button"
         onClick={() => setCityOpen((v) => !v)}
-        className="inline-flex h-10 min-w-[180px] max-w-[240px] items-center justify-between gap-2 rounded-[11px] border border-[#E7EAF0] bg-white px-3.5 text-[14px] font-medium leading-[18px] text-[#0F172A] shadow-[0px_4px_11px_rgba(26,38,64,0.12)]"
+        className="inline-flex h-11 min-w-0 max-w-[240px] flex-1 items-center sm:min-w-[180px] sm:flex-none lg:h-10 justify-between gap-2 rounded-[11px] border border-[#E7EAF0] bg-white px-3.5 text-[14px] font-medium leading-[18px] text-[#0F172A] shadow-[0px_4px_11px_rgba(26,38,64,0.12)]"
       >
         <span className="truncate">{cityLabel}</span>
         <ChevronDown size={16} className="shrink-0 text-[#64748B]" />
@@ -237,12 +237,12 @@ function CitySelect({
         type="button"
         aria-label="Filter"
         onClick={() => setCityOpen((v) => !v)}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-[#E7EAF0] bg-white shadow-[0px_4px_11px_rgba(26,38,64,0.12)]"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[11px] lg:h-10 lg:w-10 border border-[#E7EAF0] bg-white shadow-[0px_4px_11px_rgba(26,38,64,0.12)]"
       >
         <Filter size={18} />
       </button>
       {cityOpen ? (
-        <div className="absolute right-0 top-12 z-[1200] max-h-64 min-w-[240px] overflow-y-auto rounded-[12px] border border-[#E7EAF0] bg-white p-2 shadow-lg">
+        <div className="absolute left-0 right-0 top-12 z-[1200] max-h-64 overflow-y-auto sm:left-auto sm:min-w-[240px] rounded-[12px] border border-[#E7EAF0] bg-white p-2 shadow-lg">
           <CityOption
             active={cityFilter === "all"}
             label={
@@ -300,7 +300,7 @@ function CityOption({
     <button
       type="button"
       onClick={onClick}
-      className={`block w-full rounded-[8px] px-3 py-2 text-left text-[13px] ${active ? "bg-[#F1F5F9] font-semibold text-[#0F172A]" : "text-[#64748B]"
+      className={`flex min-h-11 w-full items-center rounded-[8px] px-3 py-2 text-left text-[13px] lg:min-h-0 ${active ? "bg-[#F1F5F9] font-semibold text-[#0F172A]" : "text-[#64748B]"
         }`}
     >
       {label}
@@ -321,7 +321,7 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`h-[37px] flex-1 cursor-pointer rounded-[11px] border-2 text-[13px] font-semibold leading-[17px] ${active ? "border-[#3B82F6] bg-[#2D6EE3] text-white" : "border-transparent text-[#64748B]"
+      className={`h-11 flex-1 cursor-pointer rounded-[11px] border-2 lg:h-[37px] text-[13px] font-semibold leading-[17px] ${active ? "border-[#3B82F6] bg-[#2D6EE3] text-white" : "border-transparent text-[#64748B]"
         }`}
     >
       {label}

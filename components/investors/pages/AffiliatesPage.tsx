@@ -4,12 +4,13 @@ import { usePageSection } from "@/components/content/PageSectionData";
 import { Card, CardLead, CardTitle } from "../ui";
 
 export default function AffiliatesPage() {
-  const { affiliates, affiliateKinds } = usePageSection("investors");
+  const { affiliates, affiliateKinds, pageTexts } = usePageSection("investors");
+  const t = pageTexts.affiliates;
   return (
     <>
       <Card wide>
-        <CardTitle>Доли банка в обществах</CardTitle>
-        <CardLead>Срез: 22.05.2026. Указана доля банка в уставном капитале обществ, а не их доля в банке.</CardLead>
+        <CardTitle>{t.title}</CardTitle>
+        <CardLead>{t.lead}</CardLead>
         <ul className="mt-[15px]">
           {affiliates.map((a) => (
             <li
@@ -30,7 +31,7 @@ export default function AffiliatesPage() {
         </ul>
       </Card>
       <Card wide>
-        <CardTitle>Кто публикуется в перечне</CardTitle>
+        <CardTitle>{t.kindsTitle}</CardTitle>
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {affiliateKinds.map((k) => (
             <div key={k.id} className="rounded-[16px] bg-[#F3F6FD] px-6 py-6">

@@ -4,29 +4,29 @@ import { useState } from "react";
 import { usePageSection } from "@/components/content/PageSectionData";
 import { Card, CardLead, CardTitle, Chip, Chips } from "../ui";
 
-const FILTERS = ["Все годы", "2026", "2025", "2024", "Акции", "Облигации"];
-
 export default function FactsPage() {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
+  const { facts, pageTexts } = usePageSection("investors");
+  const t = pageTexts.facts;
   const needle = q.trim().toLowerCase();
-  const rows = usePageSection("investors").facts.filter((f) => !needle || f.title.toLowerCase().includes(needle) || f.code.includes(needle));
+  const rows = facts.filter((f) => !needle || f.title.toLowerCase().includes(needle) || f.code.includes(needle));
   return (
     <Card wide>
-      <CardTitle>Реестр существенных фактов</CardTitle>
-      <CardLead>Единый реестр событий с кодом, датой, типом и файлом.</CardLead>
+      <CardTitle>{t.title}</CardTitle>
+      <CardLead>{t.lead}</CardLead>
       <input
         type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Поиск по названию или коду факта"
-        aria-label="Поиск по названию или коду факта"
+        placeholder={t.search}
+        aria-label={t.search}
         className="inv-input mt-4 h-[45px] w-full rounded-[16px] border border-[#E6E8EC] bg-white px-4 text-sm leading-5 text-[#110C30] outline-none placeholder:text-[#636678] focus:border-[#2D6EE3]"
       />
       <Chips className="mt-4">
-        {FILTERS.map((f, i) => (
-          <Chip key={f} active={i === active} onClick={() => setActive(i)}>
-            {f}
+        {t.filters.map((f, i) => (
+          <Chip key={f.id} active={i === active} onClick={() => setActive(i)}>
+            {f.text}
           </Chip>
         ))}
       </Chips>
@@ -40,7 +40,7 @@ export default function FactsPage() {
               {f.code}
             </span>
             <span className="min-w-0 flex-1 text-sm leading-5 text-[#110C30]">{f.title}</span>
-            <span className="shrink-0 text-sm font-semibold leading-5 text-[#2D6EE3]">Записи →</span>
+            <span className="shrink-0 text-sm font-semibold leading-5 text-[#2D6EE3]">{t.records} →</span>
           </li>
         ))}
       </ul>

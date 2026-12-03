@@ -96,8 +96,8 @@ export default function StructurePage() {
               aria-current={on ? "true" : undefined}
               className={
                 on
-                  ? "inline-flex h-[38px] items-center gap-1.5 rounded-full bg-[#2D6EE3] px-3.5 text-sm font-semibold leading-5 text-white"
-                  : "inline-flex h-[38px] items-center gap-1.5 rounded-full border border-[#E6E8EC] bg-white px-3.5 text-sm font-semibold leading-5 text-[#110C30] transition-colors hover:border-[#2D6EE3]/40"
+                  ? "inline-flex h-11 items-center gap-1.5 rounded-full bg-[#2D6EE3] lg:h-[38px] px-3.5 text-sm font-semibold leading-5 text-white"
+                  : "inline-flex h-11 items-center gap-1.5 rounded-full border lg:h-[38px] border-[#E6E8EC] bg-white px-3.5 text-sm font-semibold leading-5 text-[#110C30] transition-colors hover:border-[#2D6EE3]/40"
               }
             >
               {g.title}
@@ -116,15 +116,15 @@ export default function StructurePage() {
                   {d.slug ? (
                     <Link
                       href={`/o-banke/struktura/${d.slug}`}
-                      className="font-semibold text-[#110C30] transition-colors hover:text-[#2D6EE3]"
+                      className="-my-3 block min-w-0 break-words py-3 font-semibold text-[#110C30] transition-colors hover:text-[#2D6EE3] lg:my-0 lg:py-0"
                     >
                       {d.name}
                     </Link>
                   ) : (
-                    <span className="font-semibold text-[#110C30]">{d.name}</span>
+                    <span className="min-w-0 break-words font-semibold text-[#110C30]">{d.name}</span>
                   )}
                   {d.phone ? (
-                    <a href={tel(d.phone)} className="shrink-0 font-semibold text-[#2D6EE3] hover:underline">
+                    <a href={tel(d.phone)} className="-my-3 block shrink-0 whitespace-nowrap py-3 font-semibold text-[#2D6EE3] hover:underline lg:my-0 lg:py-0">
                       {d.phone}
                     </a>
                   ) : (

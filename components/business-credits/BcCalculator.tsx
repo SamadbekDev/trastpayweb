@@ -114,7 +114,7 @@ export default function BcCalculator({
         <div className="rounded-[32px] p-5 min-[1440px]:bg-transparent max-[1439px]:border max-[1439px]:border-white/20 max-[1439px]:bg-white/10 max-[1439px]:backdrop-blur-md lg:rounded-[48px] lg:px-10 lg:pb-[27px] lg:pt-[52px]">
           <div
             role="tablist"
-            className="inline-flex h-[45px] w-full max-w-[460px] gap-0.5 rounded-xl bg-[#F1F3F7] p-[3px]"
+            className="inline-flex h-[50px] w-full max-w-[460px] gap-0.5 rounded-xl bg-[#F1F3F7] p-[3px] lg:h-[45px]"
           >
             {tabs.map((x, i) => (
               <button
@@ -124,7 +124,7 @@ export default function BcCalculator({
                 aria-selected={tab === i}
                 onClick={() => pick(i)}
                 className={cx(
-                  "h-full flex-1 cursor-pointer rounded-[10px] text-[14px] leading-5 transition-colors",
+                  "h-full min-w-0 flex-1 cursor-pointer rounded-[10px] px-1 text-[14px] leading-5 transition-colors",
                   tab === i ? "bg-[#D8B27A] text-white" : "text-[#4B5563]"
                 )}
               >

@@ -32,16 +32,114 @@ import { fontVars } from "./font";
 
 const coverOf = (n: NewsSlide) => n.image;
 
-/** Keeps the active item of the news list in view (scrolls only that column, never the page). */
-function useKeepInView(box: React.RefObject<HTMLDivElement | null>, index: number) {
+/** How many news rows the list shows at once; the rest scroll inside it. */
+const NEWS_VISIBLE = 5;
+/** After the visitor scrolls / touches the list, the auto-slider leaves its scroll position alone this long. */
+const NEWS_USER_HOLD = 8000;
+
+/**
+ * Keeps the active item of the news list in view. Only the list's own scrollTop moves (never the page), and never
+ * while the visitor is hovering, touching or has just scrolled the list by hand — the slider must not yank it back.
+ */
+function useKeepInView(box: React.RefObject<HTMLDivElement | null>, index: number, count: number) {
+  const userAt = useRef(0);
+  const hovering = useRef(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const mark = () => {
+      userAt.current = performance.now();
+    };
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovering.current = true;
+    };
+    const onLeave = () => {
+      hovering.current = false;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) mark();
+    };
+    el.addEventListener("wheel", mark, { passive: true });
+    el.addEventListener("touchstart", mark, { passive: true });
+    el.addEventListener("touchmove", mark, { passive: true });
+    el.addEventListener("pointerdown", mark);
+    el.addEventListener("keydown", onKey);
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("wheel", mark);
+      el.removeEventListener("touchstart", mark);
+      el.removeEventListener("touchmove", mark);
+      el.removeEventListener("pointerdown", mark);
+      el.removeEventListener("keydown", onKey);
+      el.removeEventListener("pointerenter", onEnter);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, [box, count]);
+
   useEffect(() => {
     const el = box.current;
     const item = el?.children[index] as HTMLElement | undefined;
     if (!el || !item) return;
+    if (hovering.current || performance.now() - userAt.current < NEWS_USER_HOLD) return;
+    // tablets / phones: the list is a horizontal rail — bring the active card in from the side
+    if (getComputedStyle(el).flexDirection === "row") {
+      const left = item.offsetLeft;
+      if (left >= el.scrollLeft && left + item.offsetWidth <= el.scrollLeft + el.clientWidth) return;
+      el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      return;
+    }
+    // .ns-list is position: relative, so offsetTop is measured inside the list (padding included)
     const start = item.offsetTop;
+    const pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
     if (start >= el.scrollTop && start + item.offsetHeight <= el.scrollTop + el.clientHeight) return;
-    el.scrollTo({ top: Math.max(0, start - 12), behavior: "smooth" });
+    // align to whole rows so the window keeps showing exactly NEWS_VISIBLE complete items
+    const top = start + item.offsetHeight > el.scrollTop + el.clientHeight ? start + item.offsetHeight + pad - el.clientHeight : start - pad;
+    el.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }, [box, index]);
+}
+
+/**
+ * Sizes the news list to exactly NEWS_VISIBLE rows: measures the first five items (+ gaps + vertical padding) and
+ * writes the height to `--ns-list-max-h`; re-measures on resize, font / language changes. With ≤ 5 news there is no
+ * limit (no empty space), and `is-more` (the bottom fade) shows only while there is something left to scroll to.
+ */
+function useNewsListHeight(box: React.RefObject<HTMLDivElement | null>, count: number) {
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let raf = 0;
+    const syncMore = () => {
+      const more = el.scrollHeight - el.clientHeight - el.scrollTop > 2;
+      el.classList.toggle("is-more", more);
+    };
+    const measure = () => {
+      raf = 0;
+      const items = el.children;
+      if (items.length > NEWS_VISIBLE) {
+        const last = items[NEWS_VISIBLE - 1] as HTMLElement;
+        const padBottom = parseFloat(getComputedStyle(el).paddingBottom) || 0;
+        el.style.setProperty("--ns-list-max-h", `${Math.ceil(last.offsetTop + last.offsetHeight + padBottom)}px`);
+      } else {
+        el.style.setProperty("--ns-list-max-h", "none");
+      }
+      syncMore();
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    const ro = new ResizeObserver(schedule);
+    ro.observe(el);
+    for (const child of Array.from(el.children).slice(0, NEWS_VISIBLE)) ro.observe(child);
+    el.addEventListener("scroll", syncMore, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      el.removeEventListener("scroll", syncMore);
+    };
+  }, [box, count]);
 }
 
 /**
@@ -90,7 +188,8 @@ function News({ v, lang }: P) {
   const slides = v.news.slides;
   const s = useAutoSlider(slides.length, 6500);
   const list = useRef<HTMLDivElement>(null);
-  useKeepInView(list, s.index);
+  useKeepInView(list, s.index, slides.length);
+  useNewsListHeight(list, slides.length);
   if (!slides.length) return null;
   const x = slides[s.index];
   const d = splitDate(x.date, lang);
@@ -176,7 +275,13 @@ function News({ v, lang }: P) {
               </div>
             </article>
 
-            <div className="ns-list" ref={list}>
+            <div
+              className="ns-list"
+              ref={list}
+              // swiping the rail scrolls the rail — it must not also flip the spotlight (the grid's swipe handler)
+              onTouchStart={(e) => e.stopPropagation()}
+              onTouchEnd={(e) => e.stopPropagation()}
+            >
               {slides.map((n, i) => {
                 const nd = splitDate(n.date, lang);
                 const pic = coverOf(n);

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { PageDoc as InvDoc } from "@/types/pages";
+import type { PageDoc as InvDoc, InvestorsPageTexts } from "@/types/pages";
 import { Card, CardLead, CardTitle, DocCard, EmptyNote } from "../ui";
 
 /** Two-column grid of PDF cards; an odd last card is a little wider (as in the Figma frames). */
@@ -23,55 +23,59 @@ export function DocGrid({ docs }: { docs: InvDoc[] }) {
 }
 
 /** «Эмиссии ценных бумаг»: shares + two empty sections. */
-export function SecuritiesPage({ docs }: { docs: InvDoc[] }) {
+export function SecuritiesPage({ docs, t }: { docs: InvDoc[]; t: InvestorsPageTexts["securities"] }) {
   return (
     <>
       <Card wide>
-        <CardTitle>Акции</CardTitle>
-        <CardLead>Проспекты эмиссий и решения о выпуске акций.</CardLead>
+        <CardTitle>{t.sharesTitle}</CardTitle>
+        <CardLead>{t.sharesLead}</CardLead>
         <div className="mt-4">
           <DocGrid docs={docs} />
         </div>
       </Card>
       <Card wide>
-        <CardTitle>Корпоративные облигации</CardTitle>
-        <EmptyNote title="Документы пока не опубликованы" className="mt-4">
-          На странице облигаций нет карточек документов. Статус выпусков уточняется — нужна проверка архива CMS.
+        <CardTitle>{t.bondsTitle}</CardTitle>
+        <EmptyNote title={t.emptyTitle} className="mt-4">
+          {t.bondsEmpty}
         </EmptyNote>
       </Card>
       <Card wide>
-        <CardTitle>Депозитные сертификаты</CardTitle>
-        <EmptyNote title="Документы пока не опубликованы" className="mt-4">
-          На странице депозитных сертификатов нет карточек документов. Статус уточняется — нужна проверка архива CMS.
+        <CardTitle>{t.certificatesTitle}</CardTitle>
+        <EmptyNote title={t.emptyTitle} className="mt-4">
+          {t.certificatesEmpty}
         </EmptyNote>
       </Card>
     </>
   );
 }
 
-export function CorporateDocsPage({ docs, codeHref }: { docs: InvDoc[]; codeHref: string }): ReactNode {
+export function CorporateDocsPage({
+  docs,
+  codeHref,
+  t,
+}: {
+  docs: InvDoc[];
+  codeHref: string;
+  t: InvestorsPageTexts["corporateDocs"];
+}): ReactNode {
   return (
     <>
       <Card wide>
-        <CardTitle>Внутренние положения</CardTitle>
-        <CardLead>Документы корпоративного управления. Язык указан, если документ опубликован только на узбекском.</CardLead>
+        <CardTitle>{t.title}</CardTitle>
+        <CardLead>{t.lead}</CardLead>
         <div className="mt-4">
           <DocGrid docs={docs} />
         </div>
       </Card>
       <Card wide>
-        <CardTitle>Кодекс корпоративного управления</CardTitle>
+        <CardTitle>{t.codeTitle}</CardTitle>
         <Link
           href={codeHref}
           className="mt-4 flex items-center justify-between gap-4 rounded-[16px] border border-[#E6E8EC] px-6 py-6 transition-colors hover:border-[#2D6EE3]/40"
         >
           <span>
-            <span className="block text-2xl font-semibold leading-8 text-[#110C30]">
-              Следование Кодексу корпоративного управления
-            </span>
-            <span className="mt-1 block text-sm leading-5 text-[#636678]">
-              Как банк соблюдает рекомендации Кодекса — отдельная страница раздела.
-            </span>
+            <span className="block text-2xl font-semibold leading-8 text-[#110C30]">{t.codeLinkTitle}</span>
+            <span className="mt-1 block text-sm leading-5 text-[#636678]">{t.codeLinkText}</span>
           </span>
           <span aria-hidden className="text-2xl leading-8 text-[#2D6EE3]">
             →

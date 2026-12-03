@@ -15,7 +15,7 @@ function splitGradient(parts: { color: string; pct: number }[]) {
 }
 
 /** Donut drawn with a conic gradient: legal entities from 12 o'clock clockwise. */
-function Donut() {
+function Donut({ value, label }: { value: string; label: string }) {
   const split = usePageSection("investors").capitalSplit;
   return (
     <div
@@ -23,8 +23,8 @@ function Donut() {
       style={{ background: splitGradient(split) }}
     >
       <div className="absolute inset-[42px] flex flex-col items-center justify-center rounded-full bg-white">
-        <span className="text-[36px] font-semibold leading-10 text-[#110C30]">912+</span>
-        <span className="text-[11px] font-semibold leading-4 tracking-[0.002em] text-[#636678]">акционеров</span>
+        <span className="text-[36px] font-semibold leading-10 text-[#110C30]">{value}</span>
+        <span className="text-[11px] font-semibold leading-4 tracking-[0.002em] text-[#636678]">{label}</span>
       </div>
     </div>
   );
@@ -35,11 +35,13 @@ function Holders({
   rows,
   withCount,
   tail,
+  cols,
 }: {
   title: string;
   rows: { id: string; name: string; share: string; count?: string }[];
   withCount?: boolean;
   tail?: string;
+  cols: { holder: string; share: string; count: string };
 }) {
   return (
     <Card wide>
@@ -53,11 +55,11 @@ function Holders({
                 : "grid grid-cols-[minmax(0,1fr)_200px] pb-3"
             }
           >
-            <span className="text-xs uppercase leading-4 text-[#636678]">Акционер</span>
+            <span className="text-xs uppercase leading-4 text-[#636678]">{cols.holder}</span>
             <span className={withCount ? "text-right text-xs uppercase leading-4 text-[#636678]" : "text-xs uppercase leading-4 text-[#636678]"}>
-              Доля
+              {cols.share}
             </span>
-            {withCount && <span className="text-xs uppercase leading-4 text-[#636678]">Количество акций, шт.</span>}
+            {withCount && <span className="text-xs uppercase leading-4 text-[#636678]">{cols.count}</span>}
           </div>
           {rows.map((r) => (
             <div
@@ -82,12 +84,14 @@ function Holders({
 }
 
 export default function CapitalPage() {
-  const { capitalStats, capitalSplit, over20, over5 } = usePageSection("investors");
+  const { capitalStats, capitalSplit, over20, over5, pageTexts } = usePageSection("investors");
+  const t = pageTexts.capital;
+  const cols = { holder: t.colHolder, share: t.colShare, count: t.colCount };
   return (
     <>
       <Card wide roomy>
-        <CardTitle>Акционерный капитал</CardTitle>
-        <CardLead>Данные публичных страниц сайта. Дата среза уточняется у владельца контента.</CardLead>
+        <CardTitle>{t.title}</CardTitle>
+        <CardLead>{t.lead}</CardLead>
         <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
           {capitalStats.map((s) => (
             <div key={s.id} className="rounded-[20px] bg-[#F3F6FD] px-6 py-4">
@@ -97,7 +101,7 @@ export default function CapitalPage() {
           ))}
         </div>
         <div className="mt-8 flex flex-col items-center gap-8 md:flex-row md:items-center md:gap-10">
-          <Donut />
+          <Donut value={t.donutValue} label={t.donutLabel} />
           <div className="w-full min-w-0 md:w-auto md:flex-1">
             <ul className="flex flex-col gap-[14px]">
               {capitalSplit.map((p) => (
@@ -110,18 +114,12 @@ export default function CapitalPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm leading-5 text-[#636678]">
-              Распределение долей между юридическими и физическими лицами по данным страницы «Структура капитала».
-            </p>
+            <p className="mt-4 text-sm leading-5 text-[#636678]">{t.splitNote}</p>
           </div>
         </div>
       </Card>
-      <Holders title="Владельцы свыше 20%" rows={over20} withCount />
-      <Holders
-        title="Владельцы свыше 5%"
-        rows={over5}
-        tail="Формулировку «свыше 5%» нужно согласовать с владельцем контента: в списке есть доля ровно 5,00%."
-      />
+      <Holders title={t.over20Title} rows={over20} withCount cols={cols} />
+      <Holders title={t.over5Title} rows={over5} tail={t.over5Note || undefined} cols={cols} />
     </>
   );
 }

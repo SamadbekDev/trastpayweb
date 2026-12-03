@@ -23,7 +23,7 @@
 .hv1.pg .cc2__title { margin-top: 18px !important; font-size: 19px; font-weight: 600; line-height: 1.25; }
 .hv1.pg .cc2__text { margin: 8px 0 0; font-size: 14px; line-height: 21px; color: var(--ink-600); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hv1.pg .cc2__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.hv1.pg .cc2__chips > span { display: inline-flex; flex-direction: column; min-width: 0; max-width: 100%; padding: 8px 12px; border-radius: 12px; background: var(--surface-050); font: 600 14px/1.2 var(--font-display); color: var(--ink-900); overflow-wrap: anywhere; }
+.hv1.pg .cc2__chips > span { display: inline-flex; flex-direction: column; min-width: 0; max-width: 100%; padding: 8px 12px; border-radius: 12px; background: var(--surface-050); font: 600 14px/1.2 var(--font-sans); color: var(--ink-900); overflow-wrap: anywhere; }
 .hv1.pg .cc2__chips small { font: 500 11px/14px var(--font-sans); color: var(--ink-600); }
 .hv1.pg .cc2__more { display: inline-flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; font-size: 14px; font-weight: 600; color: var(--brand-600); }
 .hv1.pg .cc2__go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-050); transition: transform var(--dur-base) var(--ease-spring), background var(--dur-base), color var(--dur-base); }

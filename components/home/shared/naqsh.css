@@ -112,7 +112,7 @@ footer[data-ftr]::before {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--ftr-line, rgba(155, 224, 255, 0.6)) 30%, rgba(255, 255, 255, 0.8) 55%, transparent);
 }
-footer[data-ftr] > div { padding-top: 56px; padding-bottom: 40px; }
+footer[data-ftr] > div { padding-top: 56px; padding-bottom: calc(40px + var(--tb-dock-h, 0px)); }
 footer[data-ftr] > div > div:last-child { padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.6); }
 footer[data-ftr] p.font-medium { color: #fff; }
 footer[data-ftr] li a { color: rgba(255, 255, 255, 0.74); transition: color 0.2s; }
@@ -120,7 +120,7 @@ footer[data-ftr] li a:hover { color: #fff; }
 footer[data-ftr] .text-\[\#004B7C\] { color: #012b84; }
 footer[data-ftr] .bg-white\/87 { background: #fff; box-shadow: 0 10px 30px rgba(0, 12, 48, 0.35); }
 @media (max-width: 1023px) {
-  footer[data-ftr] > div { padding-top: 40px; padding-bottom: 32px; }
+  footer[data-ftr] > div { padding-top: 40px; padding-bottom: calc(32px + var(--tb-dock-h, 0px)); }
 }
 
 /* big ornament on deep surfaces: white, kept calm */

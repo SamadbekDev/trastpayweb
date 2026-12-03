@@ -167,7 +167,7 @@
 .hv1.tf .tf-card h3 {
   margin: 26px 0 0;
   max-width: 100%;
-  font: 500 21px/1.22 var(--font-display);
+  font: 600 21px/1.22 var(--font-sans);
   letter-spacing: -0.01em;
   hyphens: auto;
   overflow-wrap: break-word;
@@ -185,7 +185,10 @@
   .hv1.tf .tf-hero__title { margin-top: 24px; }
   .hv1.tf .tf-hero__lead { font-size: 17px; line-height: 26px; }
   .hv1.tf .tf-seg { width: 100%; }
-  .hv1.tf .tf-seg__btn { min-width: 0; padding: 0 10px; font-size: 14px; }
+  /* long UZ / RU labels («Jismoniy shaxslarga») wrap onto two lines instead of being cut with «…» */
+  .hv1.tf .tf-seg__btn { min-width: 0; height: auto; min-height: 46px; padding: 6px 10px; font-size: 14px; line-height: 1.2; white-space: normal; overflow-wrap: break-word; text-overflow: clip; }
+  .hv1.tf .tf-hero__title { font-size: clamp(30px, 9.4vw, 44px); overflow-wrap: break-word; hyphens: auto; }
+  .hv1.tf .tf-links__item { min-height: 48px; }
   .hv1.tf .tf-links { padding: 24px 20px 8px; border-radius: 24px; }
   .hv1.tf .tf-grid { grid-template-columns: 1fr; gap: 12px; }
   .hv1.tf .tf-card { min-height: 0; padding: 20px; border-radius: 24px; }

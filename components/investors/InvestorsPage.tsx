@@ -20,51 +20,43 @@ import HotlinePage from "./pages/HotlinePage";
 import MeetingsPage from "./pages/MeetingsPage";
 import YearDocsPage from "./pages/YearDocsPage";
 
+/** CMS filter chips → YearDocsPage filters (an empty `filter` shows every document). */
+const chips = (list: { id: string; filter: string; label: string }[] = []) =>
+  list.map((f) => ({ label: f.label, tag: f.filter.trim() || undefined }));
+
 const CONTENT: Record<string, (c: InvestorsContent) => ReactNode> = {
   "finansovaya-otchetnost": (c) => (
     <YearDocsPage
-      title="Финансовая отчётность и аудит"
-      lead="Документы на русском языке. Отчётный период и тип документа указаны на каждой карточке."
-      note="Годовой отчёт независимых аудиторов и промежуточная отчётность за 6 месяцев — разные типы документов: полугодовая отчётность не является годовым аудитом."
-      filters={[
-        { label: "Все" },
-        { label: "Годовой аудит", tag: "annual" },
-        { label: "Промежуточная · 6 месяцев", tag: "interim" },
-        { label: "RU" },
-        { label: "EN", tag: "en" },
-      ]}
+      title={c.pageTexts.finReports.title}
+      lead={c.pageTexts.finReports.lead}
+      note={c.pageTexts.finReports.note}
+      filters={chips(c.pageTexts.finReports.filters)}
       years={c.finReports}
     />
   ),
   "otchety-emitenta": (c) => (
     <YearDocsPage
-      title="Отчёты эмитента"
-      lead="Годовые и квартальные отчёты эмитента ценных бумаг, PDF."
-      tail="Архив за 2020 год и ранее — перенести после сверки CMS. Двойные записи за I квартал 2023–2024 нужно проверить на дубли."
-      filters={[
-        { label: "Все периоды" },
-        { label: "Годовой", tag: "annual" },
-        { label: "9 месяцев", tag: "9m" },
-        { label: "Полугодие", tag: "half" },
-        { label: "I квартал", tag: "q1" },
-      ]}
+      title={c.pageTexts.issuerReports.title}
+      lead={c.pageTexts.issuerReports.lead}
+      tail={c.pageTexts.issuerReports.tail}
+      filters={chips(c.pageTexts.issuerReports.filters)}
       years={c.issuerReports}
     />
   ),
   "struktura-kapitala": () => <CapitalPage />,
-  "emissii-cennyh-bumag": (c) => <SecuritiesPage docs={c.shareIssues} />,
+  "emissii-cennyh-bumag": (c) => <SecuritiesPage docs={c.shareIssues} t={c.pageTexts.securities} />,
   dividendy: () => <DividendsPage />,
   "vykup-akcij": () => <BuybackPage />,
   "nabljudatelnyj-sovet": () => <BoardPage />,
   "affilirovannye-lica": () => <AffiliatesPage />,
   "korporativnye-dokumenty": (c) => (
-    <CorporateDocsPage docs={c.corporateDocs} codeHref="/aktsioneram/corporate-management/code" />
+    <CorporateDocsPage docs={c.corporateDocs} codeHref="/aktsioneram/corporate-management/code" t={c.pageTexts.corporateDocs} />
   ),
   "comply-or-explain": (c) => (
     <YearDocsPage
-      title="Результаты оценки по годам"
-      lead="Для каждого года — результат Comply or Explain и заключение по оценке системы корпоративного управления."
-      tail="Документы за 2019 год и ранее — в архиве страницы, перенос после сверки."
+      title={c.pageTexts.comply.title}
+      lead={c.pageTexts.comply.lead}
+      tail={c.pageTexts.comply.tail}
       years={c.comply}
       wide
     />
@@ -95,6 +87,8 @@ export function InvestorsHome({ initialConfig }: { initialConfig?: HomePageConfi
 function InvestorsContentView({ slug }: { slug: string }) {
   const content = usePageSection("investors");
   const render = CONTENT[slug];
+  // texts are added to the stored content by dashboard-api on start; until then there is nothing to show
+  if (!content.pageTexts) return null;
   return <>{render ? render(content) : null}</>;
 }
 

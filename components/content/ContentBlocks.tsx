@@ -194,7 +194,7 @@ export function ContentBlockView({ block, lang = "ru" }: { block: ContentBlock; 
     case "heading":
       return block.href && !block.href.startsWith("#") ? (
         <h3 className="text-[17px] font-semibold leading-6 text-ink">
-          <SmartLink href={block.href} className="text-ink transition-colors hover:text-primary">
+          <SmartLink href={block.href} className="-my-[10px] block py-[10px] text-ink transition-colors hover:text-primary lg:my-0 lg:inline lg:py-0">
             {block.text}
           </SmartLink>
         </h3>

@@ -36,8 +36,12 @@
 .hv1 *::before,
 .hv1 *::after { box-sizing: border-box; }
 .hv1 img, .hv1 svg { display: block; max-width: 100%; }
-.hv1 a { color: inherit; text-decoration: none; }
-.hv1 button { font: inherit; color: inherit; }
+/* resets in Tailwind's base layer: unlayered they beat every Tailwind utility (layered), so `text-white` etc.
+   on links / buttons inside the home design (e.g. the active filter chip) were ignored */
+@layer base {
+  .hv1 a { color: inherit; text-decoration: none; }
+  .hv1 button { font: inherit; color: inherit; }
+}
 .hv1 .tb-num { font-variant-numeric: tabular-nums; }
 .hv1 .tb-container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 640px) { .hv1 .tb-container { padding: 0 32px; } }
@@ -116,7 +120,7 @@
 .hv1 .tb-hero__stage > * { transition: translate 400ms var(--ease-out); }
 .hv1 .tb-float-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--on-deep); font-size: 13px; line-height: 1.3; animation: hv1-bob 6s ease-in-out infinite; transition: background var(--dur-base), border-color var(--dur-base); }
 .hv1 a.tb-float-chip:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 216, 77, 0.6); }
-.hv1 .tb-float-chip b { display: block; font: 600 17px/1.15 var(--font-display); }
+.hv1 .tb-float-chip b { display: block; font: 600 17px/1.15 var(--font-sans); }
 .hv1 .tb-float-chip small { display: block; font-size: 12.5px; }
 .hv1 .tb-float-chip i { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-weight: 700; }
 .hv1 .tb-float-chip img { width: 44px; height: 44px; flex: none; border-radius: 12px; object-fit: cover; background: rgba(255, 255, 255, 0.85); }
@@ -245,14 +249,15 @@
 .hv1 .tb-select { width: 100%; height: 52px; padding: 0 16px; border-radius: var(--radius-md); border: 1px solid var(--line-200); background: var(--surface-050); font: 500 15px/1 var(--font-sans); color: var(--ink-900); }
 .hv1 .tb-calc__cta { display: grid; gap: 10px; margin-top: 22px; }
 .hv1 .tb-calc__note { margin-top: 16px; font-size: 12.5px; line-height: 18px; opacity: 0.8; }
-.hv1 .tb-suggest { margin-top: 28px; }
+.hv1 .tb-suggest { margin-top: 64px; }
+@media (max-width: 640px) { .hv1 .tb-suggest { margin-top: 40px; } }
 .hv1 .tb-suggest__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
 .hv1 .tb-suggest__head h3 { font: 500 22px/1.2 var(--font-display); margin: 0; }
 .hv1 .tb-sugg { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 22px; background: var(--deep-950); color: var(--on-deep); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base); }
 .hv1 .tb-sugg:nth-child(3n + 2) { background: var(--brand-600); }
 .hv1 .tb-sugg:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
 .hv1 .tb-sugg__top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-.hv1 .tb-sugg__top b { font: 500 17px/1.25 var(--font-display); }
+.hv1 .tb-sugg__top b { font: 600 17px/1.25 var(--font-sans); }
 .hv1 .tb-sugg__text { margin: -4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--on-deep-muted); }
 .hv1 .tb-sugg__stats { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 12px; color: var(--on-deep-muted); }
 .hv1 .tb-sugg__stats b { display: block; color: #fff; font: 600 14px/1.25 var(--font-sans); margin-bottom: 2px; }
@@ -265,7 +270,7 @@
 .hv1 .tb-offer:hover img { transform: scale(1.06); }
 .hv1 .tb-offer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 11, 38, 0.55) 0%, rgba(4, 11, 38, 0.05) 45%, rgba(4, 11, 38, 0.7) 100%); }
 .hv1 .tb-offer::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(460px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 45%); mix-blend-mode: overlay; }
-.hv1 .tb-offer h3 { font: 500 30px/1.15 var(--font-display); letter-spacing: -0.015em; margin: 16px 0 0; max-width: 420px; }
+.hv1 .tb-offer h3 { font: 500 30px/1.15 var(--font-display); letter-spacing: -0.015em; margin: 16px 0 0; max-width: 420px; overflow-wrap: break-word; hyphens: auto; }
 
 /* ---------- Rail: horizontal card slider (shared/Rail.tsx) ---------- */
 /* the viewport clips, the strip inside moves (transform) */
@@ -278,8 +283,8 @@
   padding: 12px 0 44px;
   margin: -12px 0 -44px;
   /* the cards fade out at the container's edges instead of being cut off */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), #000 20px, #000 calc(100% - 20px), rgba(0, 0, 0, 0.25));
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), #000 20px, #000 calc(100% - 20px), rgba(0, 0, 0, 0.25));
   cursor: grab;
   outline: none;
   touch-action: pan-y; /* horizontal finger moves drag the slider, vertical ones scroll the page */
@@ -317,8 +322,8 @@
 @media (max-width: 640px) {
   .hv1 .tb-rail__strip { grid-auto-columns: 84%; }
   .hv1 .tb-rail {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), #000 10px, #000 calc(100% - 10px), rgba(0, 0, 0, 0.25));
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), #000 10px, #000 calc(100% - 10px), rgba(0, 0, 0, 0.25));
   }
 }
 
@@ -331,18 +336,41 @@
   .hv1 .tb-bankcard { width: 320px; }
   .hv1 .tb-hero__stage { height: 460px; }
 }
-@media (max-width: 960px) {
-  .hv1 .tb-hero__grid, .hv1 .tb-rates, .hv1 .tb-calc { grid-template-columns: 1fr; }
-  .hv1 .tb-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
+/* small laptops / landscape tablets: in the 12-column bento a 3-column tile was ~210px wide and its title ~100px,
+   so words like «o‘tkazmalar» / «Международные» broke in the middle — 2 columns until the full desktop width */
+@media (max-width: 1199px) {
+  .hv1 .tb-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
   .hv1 .tb-bento > * { grid-column: auto / span 1 !important; grid-row: auto !important; min-height: 200px; }
   .hv1 .tb-bento > :first-child { grid-column: auto / span 2 !important; min-height: 280px; }
   .hv1 .tb-tile--brand .tb-tile__icon { width: 190px; height: 190px; }
   .hv1 .tb-tile--deep .tb-tile__icon { right: 6px; width: 120px; height: 120px; }
+  .hv1 .tb-tile h3 { font-size: clamp(18px, 2.6vw, 22px); }
+  .hv1 .tb-offer h3 { font-size: clamp(22px, 2.3vw, 30px); }
+}
+/* phones up to ~700px: one tile per row (two ~280px tiles left the titles ~160px) */
+@media (max-width: 699px) {
+  .hv1 .tb-bento, .hv1 .tb-bento > :first-child { grid-template-columns: minmax(0, 1fr); }
+  .hv1 .tb-bento > *, .hv1 .tb-bento > :first-child { grid-column: auto !important; }
+  .hv1 .tb-tile h3 { font-size: clamp(18px, 5.4vw, 22px); }
+}
+@media (max-width: 960px) {
+  .hv1 .tb-hero__grid, .hv1 .tb-rates, .hv1 .tb-calc { grid-template-columns: 1fr; }
   .hv1 .tb-section { padding: 64px 0; }
   .hv1 .tb-section__head { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
   .hv1 .tb-hero__grid { padding: 56px 0 40px; gap: 24px; }
   .hv1 .tb-hero__trust { gap: 20px; flex-wrap: wrap; margin-top: 36px; }
-  .hv1 .tb-hero__stage { height: 360px; transform: scale(0.8); transform-origin: top left; margin-bottom: -60px; }
+  /* tablets & phones: no scaled-down desktop stage (it clipped the cards and piled the chips on them) — a real
+     layout instead: the two cards overlap with an offset, the chips sit below them in a grid */
+  .hv1 .tb-hero__stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; height: auto; margin: 8px 0 0; perspective: 1000px; }
+  .hv1 .tb-hero__stage > .tb-stage-card { position: relative !important; inset: auto !important; grid-row: 1; grid-column: 1 / -1; justify-self: center; width: min(340px, 64%); }
+  .hv1 .tb-hero__stage > .tb-stage-card:nth-child(1) { margin-right: 24%; }
+  .hv1 .tb-hero__stage > .tb-stage-card:nth-child(2) { margin-left: 24%; margin-top: 78px; }
+  .hv1 .tb-hero__stage .tb-bankcard { width: 100%; }
+  .hv1 .tb-hero__stage > .tb-float-chip { position: relative !important; inset: auto !important; min-width: 0; gap: 10px; padding: 10px 12px 10px 10px; border-radius: 16px; animation: none; }
+  .hv1 .tb-hero__stage .tb-float-chip > div { min-width: 0; overflow-wrap: break-word; }
+  .hv1 .tb-hero__stage .tb-float-chip i { width: 34px; height: 34px; border-radius: 10px; }
+  .hv1 .tb-hero__stage .tb-float-chip b { font-size: 15px; }
+  .hv1 .tb-hero__stage .tb-float-chip small { font-size: 12px; }
   .hv1 .tb-panel, .hv1 .tb-calc__form, .hv1 .tb-calc__result { padding: 24px; }
   .hv1 .tb-calc { border-radius: var(--radius-lg); }
 }
@@ -361,12 +389,73 @@
   .hv1 .tb-tile { padding: 22px; }
   .hv1 .tb-tile h3 { font-size: 20px; }
   .hv1 .tb-tile--brand h3 { font-size: 26px; }
-  .hv1 .tb-hero__stage { transform: scale(0.62); height: 300px; margin-bottom: -110px; }
+  /* phones: the chips in 2 columns (the last one full width), the cards from the edges */
+  .hv1 .tb-hero__stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+  .hv1 .tb-hero__stage > .tb-stage-card { width: min(260px, 72%); }
+  .hv1 .tb-hero__stage > .tb-stage-card:nth-child(1) { justify-self: start; margin-right: 0; }
+  .hv1 .tb-hero__stage > .tb-stage-card:nth-child(2) { justify-self: end; margin-left: 0; margin-top: clamp(40px, 13vw, 60px); }
+  .hv1 .tb-hero__stage .tb-bankcard { padding: 14px; border-radius: 16px; }
+  .hv1 .tb-hero__stage .tb-bankcard__top img { height: 20px; }
+  .hv1 .tb-hero__stage .tb-bankcard__tier { font-size: 9px; letter-spacing: 0.12em; }
+  .hv1 .tb-hero__stage .tb-bankcard__chip { width: 32px; height: 24px; border-radius: 6px; }
+  .hv1 .tb-hero__stage .tb-bankcard__pan { font-size: clamp(11.5px, 3.6vw, 14px); letter-spacing: 0.05em; white-space: nowrap; }
+  .hv1 .tb-hero__stage .tb-bankcard__bottom { font-size: 9px; }
+  .hv1 .tb-hero__stage .tb-bankcard__net { font-size: 13px; }
+  .hv1 .tb-hero__stage > .tb-float-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hv1 .tb-hero__stage > .tb-float-chip { gap: 10px; padding: 8px 12px 8px 8px; border-radius: 14px; }
+  .hv1 .tb-hero__stage .tb-float-chip i { width: 28px; height: 28px; border-radius: 8px; }
+  .hv1 .tb-hero__stage .tb-float-chip i svg { width: 15px; height: 15px; }
+  .hv1 .tb-hero__stage .tb-float-chip b { font-size: 13px; }
+  .hv1 .tb-hero__stage .tb-float-chip small { font-size: 11px; }
   .hv1 .tb-hero__lead { font-size: 17px; line-height: 26px; }
+  .hv1 .tb-hero__grid { padding: 40px 0 32px; }
+  .hv1 .tb-hero__title { margin: 18px 0 20px; overflow-wrap: break-word; }
+  .hv1 .tb-hero__lead { margin-bottom: 28px; }
+  .hv1 .tb-hero__cta .tb-btn { flex: 1 1 100%; }
+  /* the three trust facts side by side instead of three tall rows */
+  .hv1 .tb-hero__trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; padding-top: 22px; }
+  .hv1 .tb-hero__trust b { font-size: clamp(17px, 5.2vw, 21px); }
+  .hv1 .tb-hero__trust span { margin-top: 6px; font-size: 11px; line-height: 15px; overflow-wrap: break-word; hyphens: auto; }
+  .hv1 .tb-ticker__item { gap: 10px; padding: 12px 20px; font-size: 12.5px; }
+  .hv1 .tb-ticker__item b { font-size: 13px; }
+  .hv1 .tb-ticker__item img { width: 18px; height: 18px; }
   .hv1 .tb-btn--lg { height: 54px; padding: 0 22px; font-size: 16px; }
   .hv1 .tb-field input, .hv1 .tb-field output { font-size: 21px; }
   .hv1 .tb-offer { min-height: 380px; padding: 24px; }
-  .hv1 .tb-offer h3 { font-size: 24px; }
+  .hv1 .tb-offer h3 { font-size: clamp(19px, 6vw, 24px); }
+}
+@media (max-width: 399px) {
+  /* too narrow for two chips side by side: one per row (a rate like «1 USD = 11 980,36» must not break) */
+  .hv1 .tb-hero__stage { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hv1 .tb-hero__stage .tb-float-chip b { white-space: nowrap; }
+}
+
+/* touch screens / narrow windows: every control at least 44px, inputs ≥ 16px (no iOS Safari zoom-in on focus) */
+.hv1 .tb-field input { align-self: stretch; } /* the whole 72px field is the input's hit area */
+.hv1 .tb-sugg__stats > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+  .hv1 .tb-tabs button { height: 44px; }
+  .hv1 .tb-field select, .hv1 .tb-select { font-size: 16px; }
+  .hv1 .tb-field select { height: 48px; }
+}
+@media (max-width: 560px) {
+  .hv1 .tb-calc__label output { font-size: clamp(20px, 6.4vw, 26px); }
+  /* the total must not split inside a number group («104 750 00 / 0»): smaller digits, breaks only at spaces */
+  .hv1 .tb-calc__big { font-size: clamp(28px, 9.4vw, 44px); word-break: normal; overflow-wrap: normal; }
+  .hv1 .tb-calc__form, .hv1 .tb-calc__result, .hv1 .tb-panel { padding: 20px 16px; }
+  .hv1 .tb-rates__table td { font-size: clamp(15px, 4.6vw, 20px); padding: 14px 0; }
+  .hv1 .tb-rates__table th { font-size: 12px; }
+  .hv1 .tb-rates__table td:not(:first-child), .hv1 .tb-rates__table th:not(:first-child) { padding-left: 8px; }
+  .hv1 .tb-cur { gap: 8px; font-size: 15px; }
+  .hv1 .tb-cur img { width: 30px; height: 30px; }
+  .hv1 .tb-field { height: 64px; padding: 0 8px 0 14px; gap: 8px; }
+  .hv1 .tb-field select { padding: 0 8px; max-width: 46%; }
+  .hv1 .tb-sugg { padding: 18px; }
+  .hv1 .tb-sugg__stats { gap: 8px; }
+}
+@media (max-width: 374px) {
+  .hv1 .tb-cur small { display: none; }
+  .hv1 .tb-tabs button { padding: 0 12px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -380,7 +469,9 @@
    ===================================================================== */
 .hv1.tb-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: transparent; pointer-events: none; transform: translateY(110%); transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
 .hv1.tb-dock.is-on { transform: none; pointer-events: auto; }
-.hv1.tb-dock .tb-ticker { border-top: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); -webkit-mask-image: none; mask-image: none; }
+/* a full-screen menu is open (Header / MegaMenu set this on <html>): slide the strip away so it doesn't cover the menu */
+html[data-menu-open] .hv1.tb-dock.is-on { transform: translateY(110%); pointer-events: none; }
+.hv1.tb-dock .tb-ticker { border-top: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); -webkit-mask-image: none; mask-image: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .hv1.tb-dock .tb-ticker__item { padding: 14px 32px; }
 @media (max-width: 640px) {
   .hv1.tb-dock .tb-ticker__item { padding: 11px 20px; gap: 10px; font-size: 13px; }
@@ -481,7 +572,7 @@
 .hv1.hv4 .app4__cta .tb-btn { height: 48px; padding: 0 22px; font-size: 15px; }
 .hv1.hv4 .app4__store { display: inline-flex; align-items: center; gap: 7px; height: 48px; padding: 0 15px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36); font-weight: 600; white-space: nowrap; transition: background 200ms; }
 .hv1.hv4 .app4__store:hover { background: rgba(255, 255, 255, 0.12); }
-.hv1.hv4 .app4__store { font-size: 13.5px; }
+.hv1.hv4 .app4__store { font-size: 15px; gap: 9px; padding: 0 18px; }
 .hv1.hv4 .app4__qr { display: flex; align-items: center; gap: 14px; max-width: 420px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 13px; line-height: 1.4; color: #c7d8ff; transition: color 200ms; }
 .hv1.hv4 .app4__qr:hover { color: #fff; }
 .hv1.hv4 .app4__qrcode { flex: none; padding: 6px; border-radius: 12px; background: #fff; }
@@ -565,8 +656,10 @@
    ===================================================================== */
 /* ---------- spotlight + playlist ---------- */
 .hv1.hv4 .ns-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+/* the spotlight stretches to the row, whose height is the 5-item list — both columns end on the same line */
 .hv1.hv4 .ns-spot {
-  position: relative; height: 540px; border-radius: 28px; overflow: hidden; isolation: isolate; background: #eaf1ff;
+  /* dark base: a light one bled through the anti-aliased rounded corners on phones (white corner arcs) */
+  position: relative; min-height: 480px; border-radius: 28px; overflow: hidden; isolation: isolate; background: #00185a;
   box-shadow: 0 30px 70px rgba(0, 12, 48, 0.45), 0 0 0 1px rgba(190, 215, 255, 0.16);
 }
 .hv1.hv4 .ns-spot__media { position: absolute; inset: 0; z-index: -2; animation: hv4-wipe 1.1s var(--ease-out) both; }
@@ -592,13 +685,37 @@
 .hv1.hv4 .ns-spot__info h3 { margin: 0; max-width: 680px; font: 600 clamp(24px, 2.5vw, 36px)/1.14 var(--font-display); letter-spacing: -0.02em; }
 .hv1.hv4 .ns-spot__info p { margin: 0; max-width: 600px; font-size: 16px; line-height: 1.5; color: #d6e4ff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
+/* Exactly 5 news rows are visible on every screen; the rest scroll inside the list.
+   Every row has the same height (thumb 16:11 + vertical padding; the text is 1 meta line + max 2 title lines and
+   always shorter than the thumb), so the CSS fallback below is exact before JS runs. Home.tsx (useNewsListHeight)
+   then measures the first five rows and writes --ns-list-max-h («none» when there are ≤ 5 news: no empty space). */
 .hv1.hv4 .ns-list {
-  position: relative; height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 2px 6px 2px 0;
-  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  --ns-thumb: 116px; --ns-pad-y: 12px; --ns-gap: 4px; --ns-list-pad: 2px; --ns-sb: 12px;
+  --ns-item-h: calc(var(--ns-thumb) * 11 / 16 + 2 * var(--ns-pad-y));
+  position: relative; align-self: start; min-width: 0;
+  max-height: var(--ns-list-max-h, calc(5 * var(--ns-item-h) + 4 * var(--ns-gap) + 2 * var(--ns-list-pad)));
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: var(--ns-gap); padding: var(--ns-list-pad) 8px var(--ns-list-pad) 0;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.5) rgba(255, 255, 255, 0.08);
+}
+.hv1.hv4 .ns-list::-webkit-scrollbar { width: 6px; }
+.hv1.hv4 .ns-list::-webkit-scrollbar-track { margin: 6px 0; border-radius: 6px; background: rgba(255, 255, 255, 0.08); }
+.hv1.hv4 .ns-list::-webkit-scrollbar-thumb { border-radius: 6px; background: rgba(255, 255, 255, 0.5); }
+.hv1.hv4 .ns-list::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.75); }
+/* «there is more below»: the rows fade out at the bottom edge until the end is reached (the scrollbar stays crisp) */
+.hv1.hv4 .ns-list.is-more {
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(180deg, #000 calc(100% - 64px), rgba(0, 0, 0, 0.12) 100%);
+  mask-image: linear-gradient(#000, #000), linear-gradient(180deg, #000 calc(100% - 64px), rgba(0, 0, 0, 0.12) 100%);
+  -webkit-mask-size: var(--ns-sb) 100%, calc(100% - var(--ns-sb)) 100%;
+  mask-size: var(--ns-sb) 100%, calc(100% - var(--ns-sb)) 100%;
+  -webkit-mask-position: right top, left top;
+  mask-position: right top, left top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 .hv1.hv4 .ns-item {
-  position: relative; flex: none; display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%;
-  padding: 12px 14px 12px 20px; border: 0; border-radius: 18px; background: transparent; text-align: left; cursor: pointer;
+  position: relative; flex: none; display: grid; grid-template-columns: var(--ns-thumb) minmax(0, 1fr); gap: 16px; align-items: center; width: 100%;
+  min-height: var(--ns-item-h); padding: var(--ns-pad-y) 14px var(--ns-pad-y) 20px; border: 0; border-radius: 18px; background: transparent; text-align: left; cursor: pointer;
   color: rgba(255, 255, 255, 0.78); transition: background 300ms, color 300ms, box-shadow 300ms;
 }
 .hv1.hv4 .ns-item + .ns-item::before { content: ""; position: absolute; left: 20px; right: 14px; top: -2px; height: 1px; background: rgba(255, 255, 255, 0.1); transition: opacity 300ms; }
@@ -612,29 +729,49 @@
 .hv1.hv4 .ns-item.is-active .ns-item__bar { opacity: 1; }
 .hv1.hv4 .ns-item__bar i { display: block; width: 100%; height: 100%; transform-origin: top; transform: scaleY(0); background: linear-gradient(180deg, #fff, #7fe7ff); animation: hv4-progress-y linear forwards; }
 @keyframes hv4-progress-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-.hv1.hv4 .ns-item__thumb { position: relative; display: block; width: 116px; aspect-ratio: 16 / 11; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #eaf1ff, #cfe0ff); box-shadow: 0 8px 20px rgba(0, 12, 48, 0.3); }
+.hv1.hv4 .ns-item__thumb { position: relative; display: block; width: var(--ns-thumb); aspect-ratio: 16 / 11; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #eaf1ff, #cfe0ff); box-shadow: 0 8px 20px rgba(0, 12, 48, 0.3); }
 .hv1.hv4 .ns-item__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 .hv1.hv4 .ns-item:hover .ns-item__thumb img, .hv1.hv4 .ns-item.is-active .ns-item__thumb img { transform: scale(1.08); }
 .hv1.hv4 .ns-item__mark { position: absolute; left: 18%; top: 22%; width: 64%; color: #014ce6; }
 .hv1.hv4 .ns-item__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .hv1.hv4 .ns-item__meta { font-size: 12px; line-height: 1.3; color: #9fc0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hv1.hv4 .ns-item__title { font: 600 15px/1.35 var(--font-display); letter-spacing: -0.005em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hv1.hv4 .ns-item__title { font: 600 15px/1.35 var(--font-sans); letter-spacing: -0.005em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- responsive ---------- */
+/* tablets and phones: the list becomes a horizontal swipe rail under the spotlight. A vertical scroll box here trapped
+   the page scroll on touch screens (the finger landed in the list and only the list moved); a horizontal rail lets
+   every vertical swipe go to the page. */
 @media (max-width: 960px) {
   .hv1.hv4 .ns-grid { grid-template-columns: 1fr; gap: 18px; }
-  .hv1.hv4 .ns-spot { height: 440px; }
-  .hv1.hv4 .ns-list { height: auto; overflow: visible; padding-right: 0; }
+  .hv1.hv4 .ns-spot { min-height: 440px; }
+  .hv1.hv4 .ns-list,
+  .hv1.hv4 .ns-list.is-more {
+    align-self: stretch; flex-direction: row; gap: 10px; max-height: none; padding: 2px 0 6px;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 2px; scrollbar-width: none;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .hv1.hv4 .ns-list::-webkit-scrollbar { display: none; }
+  .hv1.hv4 .ns-item {
+    width: min(340px, 84%); scroll-snap-align: start;
+    background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .hv1.hv4 .ns-item + .ns-item::before { display: none; }
 }
 @media (max-width: 560px) {
-  .hv1.hv4 .ns-spot { height: 420px; border-radius: 22px; }
+  .hv1.hv4 .ns-spot { min-height: 400px; border-radius: 22px; }
   .hv1.hv4 .ns-spot__info { padding: 22px 20px 24px; gap: 12px; }
-  .hv1.hv4 .ns-spot__info h3 { font-size: 22px; }
+  .hv1.hv4 .ns-spot__info h3 { font-size: clamp(19px, 5.6vw, 22px); overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .hv1.hv4 .ns-spot__info p { font-size: 15px; }
+  .hv1.hv4 .ns-spot__info .tb-btn { max-width: 100%; }
   .hv1.hv4 .ns-spot__num { top: 14px; right: 14px; }
-  .hv1.hv4 .ns-item { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 10px 10px 18px; }
-  .hv1.hv4 .ns-item__thumb { width: 92px; }
+  .hv1.hv4 .ns-list { --ns-thumb: 92px; --ns-pad-y: 10px; }
+  .hv1.hv4 .ns-item { gap: 12px; padding-left: 18px; padding-right: 10px; }
   .hv1.hv4 .ns-item__title { font-size: 14px; }
+}
+@media (max-width: 374px) {
+  .hv1.hv4 .ns-list { --ns-thumb: 80px; }
+  .hv1.hv4 .ns-item { gap: 10px; padding-left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hv1.hv4 .ns-item__bar i { animation: none; transform: none; }
@@ -657,6 +794,16 @@
 .hv1.hv4.hv4-deep .tb-bankcard:not(.tb-bankcard--elite) { background: linear-gradient(135deg, #012b84 0%, #014ce6 60%, #2b6bff 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 70px rgba(0, 12, 48, 0.6); }
 .hv1.hv4.hv4-deep .tb-bankcard--elite { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 30px 70px rgba(0, 12, 48, 0.5); }
 .hv1.hv4.hv4-deep .tb-float-chip { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.24); }
+/* performance: the waves canvas behind the hero redraws every frame, so every backdrop-filter above it
+   (glass card + 3 bobbing chips, stacked on top of each other on narrower screens) re-blurred on every frame
+   and the animation froze. Frosted look kept with an opaque-ish tint instead of a live blur. */
+.hv1 .tb-hero__stage .tb-float-chip,
+.hv1 .tb-hero__stage .tb-bankcard--elite { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hv1.hv4.hv4-deep .tb-hero__stage .tb-float-chip { background: linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), rgba(8, 48, 150, 0.82); }
+.hv1.hv4.hv4-deep .tb-hero__stage a.tb-float-chip:hover { background: linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)), rgba(8, 48, 150, 0.82); }
+.hv1.hv4.hv4-deep .tb-hero__stage .tb-bankcard--elite { background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08)), linear-gradient(135deg, rgba(40, 92, 214, 0.92), rgba(10, 52, 160, 0.92)); }
+/* the pointer light on the cards: a blend mode over a live canvas is recomposited every frame too */
+.hv1 .tb-hero__stage .tb-bankcard::after { mix-blend-mode: normal; opacity: 0.5; }
 .hv1.hv4.hv4-deep .tb-ticker { background: rgba(0, 12, 48, 0.35); border-top-color: rgba(255, 255, 255, 0.14); }
 
 /* docked copy of the ticker */
@@ -777,4 +924,71 @@
   .hv1.hv4.hv4-deep #hv1-calc { padding: 80px 0 72px; }
   .hv1.hv4.hv4-deep #hv1-rates .tb-section__head,
   .hv1.hv4.hv4-deep #hv1-calc .tb-section__head { margin-bottom: 36px; }
+}
+
+/* =====================================================================
+   Phones: one step smaller type across the page (kept last so it wins over the rules above).
+   Form fields stay ≥ 16px — iOS Safari zooms into anything smaller on focus.
+   ===================================================================== */
+@media (max-width: 560px) {
+  /* headings & copy */
+  .hv1 .tb-hero__title { font-size: clamp(26px, 7.8vw, 38px); }
+  .hv1 .tb-hero__lead { font-size: 15px; line-height: 23px; }
+  .hv1 .tb-h2 { font-size: clamp(23px, 6.8vw, 30px); }
+  .hv1 .tb-lead { font-size: 15px; line-height: 23px; }
+  .hv1 .tb-eyebrow { font-size: 11px; letter-spacing: 0.12em; }
+  .hv1 .tb-badge { height: 24px; padding: 0 10px; font-size: 11.5px; }
+
+  /* buttons */
+  .hv1 .tb-btn { font-size: 14px; }
+  .hv1 .tb-btn--lg { height: 50px; padding: 0 20px; font-size: 15px; }
+  .hv1 .tb-round { width: 42px; height: 42px; }
+  .hv1 .tb-head-actions .tb-btn { height: 44px; padding: 0 18px; }
+
+  /* news */
+  .hv1.hv4 .ns-spot__info h3 { font-size: clamp(17px, 5vw, 20px); }
+  .hv1.hv4 .ns-spot__info p { font-size: 14px; }
+  .hv1.hv4 .ns-spot__meta { font-size: 12.5px; gap: 10px; }
+  .hv1.hv4 .ns-spot__num { padding: 7px 11px; font-size: 12px; }
+  .hv1.hv4 .ns-spot__num b { font-size: 14px; }
+  .hv1.hv4 .ns-item__title { font-size: 13px; }
+  .hv1.hv4 .ns-item__meta { font-size: 11px; }
+
+  /* products */
+  .hv1 .tb-tile h3 { font-size: 18px; }
+  .hv1 .tb-tile--brand h3 { font-size: 22px; }
+  .hv1 .tb-tile__more { font-size: 13px; }
+
+  /* rates & converter */
+  .hv1 .tb-rates__big { font-size: clamp(30px, 9vw, 40px); }
+  .hv1 .tb-rates__cap { font-size: 13px; }
+  .hv1 .tb-rates__table td { font-size: clamp(14px, 4.2vw, 17px); }
+  .hv1 .tb-rates__table th { font-size: 11px; }
+  .hv1 .tb-cur { font-size: 14px; }
+  .hv1 .tb-cur small { font-size: 11px; }
+  .hv1 .tb-field-label { font-size: 12px; }
+  .hv1 .tb-field input, .hv1 .tb-field output { font-size: 19px; }
+  .hv1 .tb-conv__note { font-size: 12px; }
+
+  /* calculator */
+  .hv1 .tb-calc__big { font-size: clamp(26px, 8.4vw, 38px); }
+  .hv1 .tb-calc__label output { font-size: clamp(18px, 5.6vw, 22px); }
+  .hv1 .tb-calc__row { font-size: 14px; }
+  .hv1 .tb-calc__scale { font-size: 11px; }
+  .hv1 .tb-calc__note { font-size: 11.5px; line-height: 16px; }
+  .hv1 .tb-switch { font-size: 14px; }
+  .hv1 .tb-suggest__head h3 { font-size: 19px; }
+  .hv1 .tb-sugg__top b { font-size: 15px; }
+  .hv1 .tb-sugg__text { font-size: 12.5px; }
+  .hv1 .tb-sugg__stats { font-size: 11px; }
+  .hv1 .tb-sugg__stats b { font-size: 13px; }
+
+  /* offers */
+  .hv1 .tb-offer h3 { font-size: clamp(18px, 5.4vw, 21px); }
+
+  /* app download */
+  .hv1.hv4 .app4__title { font-size: clamp(22px, 6.4vw, 26px); }
+  .hv1.hv4 .app4__lead { font-size: 14px; }
+  .hv1.hv4 .app4__cta .tb-btn { height: 46px; font-size: 14px; }
+  .hv1.hv4 .app4__qr { font-size: 12px; }
 }

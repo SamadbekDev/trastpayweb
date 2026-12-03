@@ -66,7 +66,7 @@ export function CatalogLeadForm() {
     >
       <div
         role="tablist"
-        className="grid h-[45px] grid-cols-2 gap-1 rounded-xl bg-[#F3F4F7] p-1"
+        className="grid h-[52px] grid-cols-2 gap-1 rounded-xl bg-[#F3F4F7] p-1 lg:h-[45px]"
       >
         {lead.tabs.map(({ id, text: label }, i) => (
           <button
@@ -76,7 +76,7 @@ export function CatalogLeadForm() {
             aria-selected={tab === i}
             onClick={() => setTab(i)}
             className={cx(
-              "h-full cursor-pointer rounded-lg text-[14px] font-medium leading-5 transition-colors",
+              "h-full min-w-0 cursor-pointer rounded-lg px-1 text-[14px] font-medium leading-5 transition-colors",
               tab === i ? "bg-white text-[#0F0F17] shadow-sm" : "text-[#374151]"
             )}
           >
@@ -194,7 +194,7 @@ export function BcDownPayment({
             aria-selected={active === i}
             onClick={() => setActive(i)}
             className={cx(
-              "h-[42px] cursor-pointer rounded-xl px-5 text-[15px] font-medium leading-5 transition-colors",
+              "h-11 cursor-pointer rounded-xl px-5 text-[15px] font-medium leading-5 transition-colors lg:h-[42px]",
               active === i ? "bg-[#123B78] text-white" : "text-[#2F3441] hover:bg-[#F3F4F7]"
             )}
           >

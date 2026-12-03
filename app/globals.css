@@ -5,6 +5,22 @@
 @source not "../.next";
 @source not "../node_modules";
 
+/* Tailwind v4 gives buttons `cursor: default`; every clickable control shows the hand instead
+   (in the base layer, so a `cursor-*` class on an element still wins) */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
 @font-face {
   font-family: 'SF Pro Display';
   font-weight: 400;
@@ -166,6 +182,18 @@ input[type="search"]::-webkit-search-results-decoration {
   -webkit-appearance: none;
   appearance: none;
   display: none;
+}
+
+/* Phones / tablets: iOS Safari zooms the page into any form field under 16px. Fields sized with a small
+   Tailwind text utility get 16px below lg (bigger custom fields, e.g. the 26px converter, keep their size). */
+@media (max-width: 1023px) {
+  :is(input, select, textarea):not([type="range"], [type="checkbox"], [type="radio"]):is(
+      [class*="text-[11px]"], [class*="text-[12px]"], [class*="text-[13px]"], [class*="text-[13.5px]"],
+      [class*="text-[14px]"], [class*="text-[14.5px]"], [class*="text-[15px]"], [class*="text-[15.5px]"],
+      [class*="text-xs"], [class*="text-sm"]
+    ) {
+    font-size: 16px !important;
+  }
 }
 
 input[type="range"] {

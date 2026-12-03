@@ -13,6 +13,7 @@ import type { HomePageConfig } from "@/types/pageConfig";
 import { Naqsh } from "./shared/Naqsh";
 import { DolphinEmblem } from "./shared/Dolphin";
 import { fontVars } from "./font";
+import SectionNav from "@/components/ui/SectionNav";
 import "@/i18n";
 
 /**
@@ -65,6 +66,7 @@ export default function PageShell({
         <main className="relative flex-grow">
           {typeof children === "function" ? (config ? children(config) : null) : children}
         </main>
+        <SectionNav />
         <Footer
           config={footer}
           gutter="home"

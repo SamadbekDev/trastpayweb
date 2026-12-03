@@ -12,3 +12,17 @@
   color: #64748b;
   text-decoration: none;
 }
+
+/* touch screens: 44px zoom buttons, popups never wider than the screen */
+@media (max-width: 1023px) {
+  .branches-leaflet-map .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+  }
+  .branches-leaflet-map .leaflet-popup-content {
+    max-width: calc(100vw - 96px);
+    overflow-wrap: break-word;
+  }
+}

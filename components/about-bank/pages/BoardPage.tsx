@@ -56,7 +56,7 @@ function MemberCard({ m, bookingUrl }: { m: ManagementMember; bookingUrl: string
             href={bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex shrink-0 items-center rounded-[10px] bg-[#2D6EE3] px-4 h-10 text-[13px] font-semibold leading-5 text-white transition-colors hover:bg-[#2459C0]`}
+            className={`inline-flex shrink-0 items-center rounded-[10px] bg-[#2D6EE3] px-4 h-11 lg:h-10 text-[13px] font-semibold leading-5 text-white transition-colors hover:bg-[#2459C0]`}
           >
             Записаться на приём
           </a>

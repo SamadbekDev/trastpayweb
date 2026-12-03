@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from "react";
 import BranchesMapSection from "@/components/branches/BranchesMapSection";
+import { useDepositCalc } from "@/hooks/useDepositCalc";
 import { useLang, pickText } from "@/hooks/useLang";
 import type { CardProduct, CardVirtualOnlineConfig } from "@/types/cards";
 import type { DepositDetailPageConfig, DepositFaqItem, DepositHighlight, DepositStep, OfficesMapConfig } from "@/types/deposits";
@@ -169,12 +170,18 @@ export function DepositCalcSection({ config, alt }: { config: DepositDetailPageC
     return near?.rate || config.calculatorRate;
   }, [terms, months, config.calculatorRate]);
 
+  // income from dashboard-api (day-accurate schedule); the local estimate is shown until it answers
+  const api = useDepositCalc(
+    config.calculatorMax && amount > 0
+      ? { amount, termMonths: months, rate: Math.round(rate * 1e4) / 1e4, currency: config.calculatorCurrency, capitalization: false }
+      : null
+  );
   const result = useMemo(() => {
-    let r = amount * (1 + (rate / 100) * (months / 12));
+    let r = api ? api.totalAmount : amount * (1 + (rate / 100) * (months / 12));
     if (topUp) r *= 1.002;
     if (partial) r *= 0.997;
     return r;
-  }, [amount, months, rate, topUp, partial]);
+  }, [api, amount, months, rate, topUp, partial]);
   const shown = useTween(result);
 
   if (!config.calculatorMax) return null;

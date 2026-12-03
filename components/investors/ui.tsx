@@ -125,7 +125,7 @@ export function Chip({
       onClick={onClick}
       aria-pressed={active}
       className={cx(
-        "inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-semibold leading-5 transition-colors",
+        "inline-flex h-11 items-center rounded-full border px-3.5 text-sm font-semibold leading-5 transition-colors lg:h-9",
         active
           ? "border-[#2D6EE3] bg-[#2D6EE3] text-white"
           : "border-[#E6E8EC] bg-white text-[#110C30] hover:border-[#2D6EE3]/40",

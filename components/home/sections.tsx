@@ -143,6 +143,7 @@ function TickerTrack({ rates, lang }: { rates: Rate[]; lang: Language }) {
  */
 function RatesTicker({ rates, lang, title }: { rates: Rate[]; lang: Language; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const dock = useRef<HTMLDivElement>(null);
   const [docked, setDocked] = useState(false);
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -153,6 +154,19 @@ function RatesTicker({ rates, lang, title }: { rates: Rate[]; lang: Language; ti
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  // the docked strip covers the bottom of the screen: publish its height (--tb-dock-h on <html>) so the footer
+  // keeps its last lines and buttons above it
+  useEffect(() => {
+    const el = dock.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => root.style.setProperty("--tb-dock-h", `${Math.ceil(el.offsetHeight)}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--tb-dock-h");
+    };
+  }, [mounted, rates.length]);
   if (!rates.length) return null;
   return (
     <>
@@ -161,7 +175,7 @@ function RatesTicker({ rates, lang, title }: { rates: Rate[]; lang: Language; ti
       </div>
       {mounted &&
         createPortal(
-          <div className={`hv1 tb-dock ${fontVars} hv4 hv4-deep${docked ? " is-on" : ""}`} aria-hidden={!docked}>
+          <div ref={dock} className={`hv1 tb-dock ${fontVars} hv4 hv4-deep${docked ? " is-on" : ""}`} aria-hidden={!docked}>
             <div className="tb-ticker">
               <TickerTrack rates={rates} lang={lang} />
             </div>
@@ -183,19 +197,33 @@ export function Hero({ v, lang, decor }: P & { decor?: ReactNode }) {
   const account = v.hero.sideCards.find((c) => !c.bonus);
   const usd = v.currency.rates.find((r) => r.code === "USD") || v.currency.rates[0];
 
+  // parallax: at most one DOM write per frame (pointermove fires far more often than the screen repaints,
+  // and every write used to force a layout read + restart the cards' transitions — the hero stuttered)
+  const move = useRef({ raf: 0, x: 0, y: 0 });
+  useEffect(() => () => cancelAnimationFrame(move.current.raf), []);
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
     const el = stage.current;
     if (!el || reduced || e.pointerType === "touch") return;
-    const r = el.getBoundingClientRect();
-    const cx = (e.clientX - r.left) / r.width - 0.5;
-    const cy = (e.clientY - r.top) / r.height - 0.5;
-    el.querySelectorAll<HTMLElement>("[data-depth]").forEach((n) => {
-      const d = Number(n.dataset.depth);
-      n.style.translate = `${(cx * 18 * d).toFixed(1)}px ${(cy * 18 * d).toFixed(1)}px`;
-    });
-    el.querySelectorAll<HTMLElement>("[data-tilt]").forEach((n) => {
-      n.style.setProperty("--ry", `${(cx * 24 - 10).toFixed(2)}deg`);
-      n.style.setProperty("--rx", `${(-cy * 18 + 6).toFixed(2)}deg`);
+    // the desktop stage only — on tablets/phones the cards are laid out in a grid without parallax
+    if (window.matchMedia("(max-width: 960px)").matches) return;
+    const m = move.current;
+    m.x = e.clientX;
+    m.y = e.clientY;
+    if (m.raf) return;
+    m.raf = requestAnimationFrame(() => {
+      m.raf = 0;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const cx = Math.max(-0.5, Math.min(0.5, (m.x - r.left) / r.width - 0.5));
+      const cy = Math.max(-0.5, Math.min(0.5, (m.y - r.top) / r.height - 0.5));
+      el.querySelectorAll<HTMLElement>("[data-depth]").forEach((n) => {
+        const d = Number(n.dataset.depth);
+        n.style.translate = `${(cx * 18 * d).toFixed(1)}px ${(cy * 18 * d).toFixed(1)}px`;
+      });
+      el.querySelectorAll<HTMLElement>("[data-tilt]").forEach((n) => {
+        n.style.setProperty("--ry", `${(cx * 24 - 10).toFixed(2)}deg`);
+        n.style.setProperty("--rx", `${(-cy * 18 + 6).toFixed(2)}deg`);
+      });
     });
   };
 

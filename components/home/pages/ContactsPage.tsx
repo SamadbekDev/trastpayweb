@@ -52,7 +52,7 @@ function Contacts({ initialConfig }: { initialConfig: HomePageConfig | null }) {
       label: t("Колл-центр / Телефон доверия"),
       value: (
         <>
-          <a href={tel(req.callCenter.split(/[,;]/)[0])}>{req.callCenter}</a>
+          <a href={tel(req.callCenter.split(/[,;]/)[0])} className="inline-flex min-h-11 items-center lg:min-h-0">{req.callCenter}</a>
           <br />
           <small style={{ fontWeight: 400, color: "var(--ink-600)" }}>
             {t("Телефон доверия")}: {req.helpline}
@@ -65,7 +65,7 @@ function Contacts({ initialConfig }: { initialConfig: HomePageConfig | null }) {
       label: t("Электронная почта и режим работы"),
       value: (
         <>
-          {req.email ? <a href={`mailto:${req.email}`}>{req.email}</a> : "—"}
+          {req.email ? <a href={`mailto:${req.email}`} className="-my-3 inline-block break-all py-3 lg:my-0 lg:py-0">{req.email}</a> : "—"}
           <br />
           <small style={{ fontWeight: 400, color: "var(--ink-600)" }}>{req.workHours}</small>
         </>

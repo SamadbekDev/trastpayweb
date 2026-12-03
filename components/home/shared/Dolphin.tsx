@@ -87,6 +87,22 @@ export function DolphinHeroSurface({ className = "" }: { className?: string }) {
   );
 }
 
+/** The scroll dolphin only lives on tablets and larger screens (phones skip it for speed and battery). */
+export const DOLPHIN_DIVE_QUERY = "(min-width: 768px)";
+
+/** `true` while `query` matches; `false` on the server and the first client render (no hydration mismatch). */
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const sync = () => setMatches(m.matches);
+    sync();
+    m.addEventListener("change", sync);
+    return () => m.removeEventListener("change", sync);
+  }, [query]);
+  return matches;
+}
+
 /** Backgrounds the diving dolphin turns luminous white on (light surfaces get Trastbank sapphire #014CE6). */
 const DARK =
   ".tb-on-deep, .tb-section--deep, .n4__panel, .hv4-deep .n4, .app4, .tb-conv, .tb-calc__result, .tb-tile--brand, .tb-tile--deep, .tb-sugg, .tb-offer, [data-site-header], footer";
@@ -127,14 +143,15 @@ export function DolphinDive() {
   const laneFlowRef = useRef<SVGPathElement>(null);
   const laneGradRef = useRef<SVGLinearGradientElement>(null);
   const reduced = usePrefersReducedMotion();
-  const [mounted, setMounted] = useState(false);
+  // phones (< 768px) never get the dolphin: no portal, no scroll / resize / rAF / elementFromPoint work at all.
+  // Shrinking the window below 768px unmounts the layer and the effect's cleanup cancels every listener and timer;
+  // growing it back past 768px starts the dolphin again from the current scroll position.
+  const wide = useMediaQuery(DOLPHIN_DIVE_QUERY);
   const gradId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const node = fishRef.current;
-    if (!node || reduced) return;
+    if (!node || reduced || !wide) return;
 
     const BASE_W = 128; // CSS width of .dd; the sprite is 101 × 64
     const BASE_H = (BASE_W * 64) / 101;
@@ -145,6 +162,7 @@ export function DolphinDive() {
     let scrollMax = 1;
     let headerH = 120;
     let mobile = false;
+    let tablet = false; // 768–1023px: a smaller dolphin, kept inside the hero's right gutter
     let floor = 0; // top of the docked rates strip — the «water surface» of the lane
     let rightLimit = 0; // right end of the lane (the viewport edge)
     let metricsAt = 0;
@@ -155,6 +173,7 @@ export function DolphinDive() {
       scrollMax = Math.max(1, document.documentElement.scrollHeight - vh);
       headerH = header?.offsetHeight ?? 120;
       mobile = vw < 640;
+      tablet = !mobile && vw < 1024;
       const dock = document.querySelector<HTMLElement>(".tb-dock.is-on");
       floor = dock ? Math.min(vh, dock.getBoundingClientRect().top) : vh;
       rightLimit = vw;
@@ -163,16 +182,21 @@ export function DolphinDive() {
 
     // sizes & places (all positions are the centre of the dolphin)
     const T = () => (mobile ? 56 : 90); // scroll distance that sends the dolphin out of the hero
-    const sHero = () => (mobile ? 0.56 : 1.04);
-    const sLane = () => (mobile ? 0.38 : 0.52);
+    const sHero = () => (mobile ? 0.56 : tablet ? 0.8 : 1.04);
+    const sLane = () => (mobile ? 0.38 : tablet ? 0.46 : 0.52);
     // the wave line runs just above the bottom edge (or the docked rates strip): it almost touches it
     const WATER_GAP = 4;
     const hero = (sy: number) => {
       const s = sHero();
       const w = BASE_W * s;
       const gutter = vw > 1440 ? (vw - 1440) / 2 + 60 : 56;
-      const x = mobile ? vw - 92 + w / 2 : vw - Math.min(310, Math.max(210, gutter + 150)) + w / 2;
-      const y = headerH + (mobile ? 14 : 28) + (BASE_H * s) / 2 - sy * 0.9;
+      // tablets: over the wave crest of .dd-surface (right: 16px, 150px wide), never past the right edge
+      const x = mobile
+        ? vw - 92 + w / 2
+        : tablet
+          ? vw - 24 - w / 2
+          : vw - Math.min(310, Math.max(210, gutter + 150)) + w / 2;
+      const y = headerH + (mobile ? 14 : tablet ? 18 : 28) + (BASE_H * s) / 2 - sy * 0.9;
       return { x, y };
     };
     const laneY = () => floor - WATER_GAP - BASE_H * sLane() * 0.3;
@@ -551,9 +575,9 @@ export function DolphinDive() {
       window.removeEventListener("resize", onResize);
       ro.disconnect();
     };
-  }, [reduced, mounted]);
+  }, [reduced, wide]);
 
-  if (reduced || !mounted) return null;
+  if (reduced || !wide) return null;
   return createPortal(
     <div className="hv1 hv4 hv4-deep dd-layer" aria-hidden>
       <svg ref={svgRef} className="dd-trail is-dark" width="100%" height="100%" aria-hidden>
