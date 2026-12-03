@@ -1,0 +1,96 @@
+/* Section navigator (SectionNav.tsx): lines on the right edge, a name bubble on hover, click scrolls. */
+.sn {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+}
+.sn__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 6px;
+  list-style: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 18px rgba(8, 36, 63, 0.1);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.sn__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 30px;
+  height: 14px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sn__line {
+  display: block;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(8, 36, 63, 0.28);
+  transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms;
+}
+.sn__item:hover .sn__line,
+.sn__item:focus-visible .sn__line {
+  width: 18px;
+  background: rgba(8, 36, 63, 0.6);
+}
+.sn__item.is-active .sn__line {
+  width: 22px;
+  background: #004b7c;
+}
+.sn__item:focus-visible {
+  outline: 2px solid #004b7c;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* the name bubble, to the left of the line */
+.sn__tip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  max-width: 280px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #1f2329;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 160ms, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sn__item:hover .sn__tip,
+.sn__item:focus-visible .sn__tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (max-width: 767px) {
+  .sn {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn__line,
+  .sn__tip {
+    transition: none;
+  }
+}

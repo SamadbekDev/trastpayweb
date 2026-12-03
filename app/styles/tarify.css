@@ -165,7 +165,7 @@
 .tf .tf-card h3 {
   margin: 26px 0 0;
   max-width: 100%;
-  font: 500 21px/1.22 var(--font-display);
+  font: 600 21px/1.22 var(--font-sans);
   letter-spacing: -0.01em;
   hyphens: auto;
   overflow-wrap: break-word;

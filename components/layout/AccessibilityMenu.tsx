@@ -229,7 +229,7 @@ export default function AccessibilityMenu() {
   };
 
   const itemCls = (active: boolean) =>
-    `flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-[15px] font-medium transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#110C30] ${
+    `flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-[15px] font-medium transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#110C30] ${
       active ? "bg-black/10 font-bold" : ""
     }`;
 
@@ -243,7 +243,7 @@ export default function AccessibilityMenu() {
         aria-haspopup="true"
         aria-label={pickText(lang, "Специальные возможности", "Maxsus imkoniyatlar", "Accessibility options")}
         data-hdr="icon"
-        className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors ${
+        className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors lg:h-8 lg:w-8 ${
           open || isAnyActive ? "bg-[#FFD95A] text-[#110C30]" : "text-[#110C30] hover:bg-[#F2F4F7]"
         }`}
       >
@@ -255,7 +255,7 @@ export default function AccessibilityMenu() {
         <div
           role="group"
           aria-label={pickText(lang, "Специальные возможности", "Maxsus imkoniyatlar", "Accessibility options")}
-          className="absolute right-0 top-full z-[60] mt-2 w-[310px] max-w-[calc(100vw-32px)] rounded-[14px] bg-[#FFD95A] p-4 text-[#110C30] shadow-[0_14px_36px_rgba(17,12,48,0.18)]"
+          className="absolute right-0 top-full z-[60] mt-2 max-h-[calc(100dvh-140px)] w-[310px] max-w-[calc(100vw-32px)] overflow-y-auto overscroll-contain rounded-[14px] bg-[#FFD95A] p-4 text-[#110C30] shadow-[0_14px_36px_rgba(17,12,48,0.18)]"
         >
           <div className="flex flex-col gap-2">
             <button type="button" onClick={toggleSpecialMode} aria-pressed={state.specialMode} className={itemCls(state.specialMode)}>
@@ -309,7 +309,7 @@ export default function AccessibilityMenu() {
         <div
           role="toolbar"
           aria-label={pickText(lang, "Панель специальных возможностей", "Maxsus imkoniyatlar paneli", "Accessibility toolbar")}
-          className="fixed bottom-4 left-1/2 z-[70] flex max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#110C30]/15 bg-[#FFD95A] px-4 py-2.5 text-[13px] font-semibold text-[#110C30] shadow-2xl"
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px)+var(--tb-dock-h,0px))] left-1/2 z-[70] flex max-h-[45dvh] max-w-[calc(100vw-24px)] overflow-y-auto -translate-x-1/2 flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#110C30]/15 bg-[#FFD95A] px-4 py-2.5 text-[13px] font-semibold text-[#110C30] shadow-2xl"
         >
           {state.specialMode && (
             <>
@@ -322,7 +322,7 @@ export default function AccessibilityMenu() {
                     onClick={() => setState((p) => ({ ...p, fontScale: s }))}
                     aria-pressed={state.fontScale === s}
                     aria-label={`${pickText(lang, "Размер шрифта", "Shrift o‘lchami", "Font size")} ${s}%`}
-                    className={`cursor-pointer rounded-md px-2 py-1 ${state.fontScale === s ? "bg-[#110C30] text-white" : "bg-white/60 hover:bg-white"}`}
+                    className={`min-h-11 min-w-11 cursor-pointer rounded-md px-2 py-1 lg:min-h-0 lg:min-w-0 ${state.fontScale === s ? "bg-[#110C30] text-white" : "bg-white/60 hover:bg-white"}`}
                   >
                     {s === 100 ? "A" : s === 115 ? "A+" : "A++"}
                   </button>
@@ -345,7 +345,7 @@ export default function AccessibilityMenu() {
                     onClick={() => setState((p) => ({ ...p, theme: t.id }))}
                     aria-pressed={state.theme === t.id}
                     aria-label={pickText(lang, t.label[0], t.label[1], t.label[2])}
-                    className={`h-7 w-7 cursor-pointer rounded-md border border-black/20 font-bold ${t.cls} ${state.theme === t.id ? "ring-2 ring-[#2D68FF]" : ""}`}
+                    className={`h-11 w-11 cursor-pointer rounded-md border lg:h-7 lg:w-7 border-black/20 font-bold ${t.cls} ${state.theme === t.id ? "ring-2 ring-[#2D68FF]" : ""}`}
                   >
                     A
                   </button>
@@ -371,7 +371,7 @@ export default function AccessibilityMenu() {
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#110C30] px-3 py-1 text-[12px] text-white hover:bg-black"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg bg-[#110C30] px-3 py-1 text-[12px] lg:min-h-0 text-white hover:bg-black"
           >
             <X size={14} aria-hidden />
             <span>{pickText(lang, "Обычная версия", "Oddiy talqin", "Standard version")}</span>

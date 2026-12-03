@@ -47,7 +47,7 @@
 .vk-glass__link { display: grid; grid-template-columns: 32px 1fr 18px; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); font-weight: 500; transition: color var(--dur-fast), padding var(--dur-base) var(--e-out); }
 .vk-glass li:first-child .vk-glass__link { border-top: 0; }
 .vk-glass__link:hover { color: var(--sun-400); padding-left: 6px; }
-.vk-glass__link span:first-child { font: 600 13px/1 var(--font-display); color: var(--on-deep-muted); }
+.vk-glass__link span:first-child { font: 600 13px/1 var(--font-sans); color: var(--on-deep-muted); }
 .vk-glass__label { display: block; font-size: 13px; color: var(--on-deep-muted); }
 .vk-glass__value { display: block; margin: 10px 0 4px; font: 500 clamp(36px, 4vw, 54px)/1 var(--font-display); letter-spacing: -0.03em; color: var(--sun-400); }
 .vk-glass dl { margin: 20px 0 0; }

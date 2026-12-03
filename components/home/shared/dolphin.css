@@ -320,6 +320,16 @@
   100% { transform: translate3d(-44px, -16px, 0) scale(1.05); opacity: 0; }
 }
 
+/* ---------- Phones (< 768px): no scroll dolphin at all ----------
+   DolphinDive renders nothing below 768px (Dolphin.tsx, DOLPHIN_DIVE_QUERY); this guard keeps the layer and the
+   hero's launch ripples hidden during hydration or a resize, so nothing flashes before React catches up. */
+@media (max-width: 767px) {
+  .hv1.dd-layer,
+  .hv1 .dd-surface {
+    display: none !important;
+  }
+}
+
 /* ---------- Reduced motion safety ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hv1 .dd-surface {

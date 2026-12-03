@@ -4,12 +4,12 @@ import { usePageSection } from "@/components/content/PageSectionData";
 import { Callout, Card, CardLead, CardTitle } from "../ui";
 import { DocGrid } from "./DocSections";
 
-function Bars() {
+function Bars({ title }: { title: string }) {
   const bars = usePageSection("investors").dividendBars;
   const scale = 180 / Math.max(1, ...bars.map((b) => b.value));
   return (
     <div className="mt-4">
-      <h3 className="text-2xl font-semibold leading-8 text-[#110C30]">Дивиденды по обыкновенным акциям, млн сум</h3>
+      <h3 className="text-2xl font-semibold leading-8 text-[#110C30]">{title}</h3>
       <div className="mt-6 overflow-x-auto">
         <div className="relative flex h-[252px] min-w-[400px] items-end gap-12 border-b border-[#E6E8EC] px-6 pb-[25px]">
           {bars.map((b) => (
@@ -31,16 +31,17 @@ function Bars() {
 }
 
 export default function DividendsPage() {
-  const { dividendRows, profitDocs } = usePageSection("investors");
+  const { dividendRows, profitDocs, pageTexts } = usePageSection("investors");
+  const t = pageTexts.dividends;
   return (
     <>
       <Card wide>
-        <CardTitle>Дивиденды 2022–2024</CardTitle>
-        <CardLead>Данные за 2025 год в таблице на сайте пока не опубликованы.</CardLead>
+        <CardTitle>{t.title}</CardTitle>
+        <CardLead>{t.lead}</CardLead>
         <div className="mt-[30px] overflow-x-auto">
           <div className="min-w-[560px]">
             <div className="grid grid-cols-[minmax(0,1fr)_146px_146px_146px] pb-3 text-xs uppercase leading-4 text-[#636678]">
-              <span>Показатель</span>
+              <span>{t.colIndicator}</span>
               {["2022", "2023", "2024"].map((y) => (
                 <span key={y} className="text-right">
                   {y}
@@ -63,26 +64,21 @@ export default function DividendsPage() {
             <div className="border-t border-[#E6E8EC]" />
           </div>
         </div>
-        <Bars />
+        <Bars title={t.chartTitle} />
       </Card>
       <Card wide>
-        <CardTitle>Распределение прибыли и дивидендная политика</CardTitle>
+        <CardTitle>{t.profitTitle}</CardTitle>
         <div className="mt-4">
           <DocGrid docs={profitDocs} />
         </div>
-        <Callout className="mt-4">
-          Более новые решения о распределении прибыли публикуются в материалах общих собраний и существенных фактах.
-        </Callout>
+        {t.profitNote && <Callout className="mt-4">{t.profitNote}</Callout>}
       </Card>
       <Card wide>
-        <CardTitle>Управление ценных бумаг</CardTitle>
+        <CardTitle>{t.contactsTitle}</CardTitle>
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-          {[
-            { phone: "+998 78 140-00-88", label: "основной телефон" },
-            { phone: "+998 71 207-36-44", label: "внутр. 11473, 11475" },
-          ].map((p) => (
-            <div key={p.phone} className="rounded-[16px] bg-[#F3F6FD] px-6 py-4">
-              <p className="text-2xl font-semibold leading-8 text-[#2D6EE3]">{p.phone}</p>
+          {t.phones.map((p) => (
+            <div key={p.id} className="rounded-[16px] bg-[#F3F6FD] px-6 py-4">
+              <p className="text-2xl font-semibold leading-8 text-[#2D6EE3]">{p.value}</p>
               <p className="mt-1 text-xs font-semibold leading-4 tracking-[0.002em] text-[#636678]">{p.label}</p>
             </div>
           ))}

@@ -27,7 +27,7 @@ export default function ScrollArrows({
 }) {
   const [prev, next] = LABELS[lang] ?? LABELS.ru;
   const btn =
-    "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[rgba(15,25,55,0.08)] text-[#030306] transition-colors hover:bg-[rgba(15,25,55,0.14)] disabled:cursor-default disabled:bg-[rgba(38,55,88,0.04)] disabled:text-[rgba(5,11,44,0.25)]";
+    "flex h-11 w-11 lg:h-10 lg:w-10 cursor-pointer items-center justify-center rounded-full bg-[rgba(15,25,55,0.08)] text-[#030306] transition-colors hover:bg-[rgba(15,25,55,0.14)] disabled:cursor-default disabled:bg-[rgba(38,55,88,0.04)] disabled:text-[rgba(5,11,44,0.25)]";
   return (
     <div className={`flex shrink-0 gap-2 ${className}`}>
       <button type="button" onClick={onPrev} disabled={!canPrev} aria-label={prev} className={btn}>

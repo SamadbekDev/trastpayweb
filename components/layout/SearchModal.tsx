@@ -136,7 +136,7 @@ export default function SearchModal({ open, lang, onClose }: SearchModalProps) {
     <AnimatePresence>
       {open ? (
         <div
-          className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-6 sm:pt-12"
+          className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] sm:pt-12"
           role="dialog"
           aria-modal="true"
           aria-label={placeholder}
@@ -157,10 +157,10 @@ export default function SearchModal({ open, lang, onClose }: SearchModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-[780px] overflow-hidden rounded-[24px] border border-black/5 bg-[#FAFAFA] p-3 shadow-[0_24px_80px_rgba(17,12,48,0.18)] sm:p-4"
+            className="relative z-10 flex max-h-[calc(100dvh-32px)] w-full max-w-[780px] flex-col overflow-hidden rounded-[24px] border border-black/5 bg-[#FAFAFA] p-3 shadow-[0_24px_80px_rgba(17,12,48,0.18)] sm:p-4"
           >
             {/* Search input */}
-            <label className="flex h-14 w-full items-center gap-3 rounded-[16px] border border-[#E7EAF0] bg-white px-5 shadow-[0_2px_10px_rgba(17,12,48,0.04)] focus-within:border-[#2D6EE3]/40 focus-within:ring-2 focus-within:ring-[#2D6EE3]/15">
+            <label className="flex h-14 w-full shrink-0 items-center gap-3 rounded-[16px] border border-[#E7EAF0] bg-white px-5 shadow-[0_2px_10px_rgba(17,12,48,0.04)] focus-within:border-[#2D6EE3]/40 focus-within:ring-2 focus-within:ring-[#2D6EE3]/15">
               <input
                 ref={inputRef}
                 type="search"
@@ -177,7 +177,7 @@ export default function SearchModal({ open, lang, onClose }: SearchModalProps) {
                     setQuery("");
                     inputRef.current?.focus();
                   }}
-                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8B95A5] transition-colors hover:bg-[#F2F4F7] hover:text-[#110C30]"
+                  className="-mr-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8B95A5] transition-colors hover:bg-[#F2F4F7] hover:text-[#110C30]"
                 >
                   <X size={18} strokeWidth={2} />
                 </button>
@@ -191,7 +191,7 @@ export default function SearchModal({ open, lang, onClose }: SearchModalProps) {
             </label>
 
             {/* Body: Featured products or live search results */}
-            <div className="max-h-[65vh] overflow-y-auto px-2 pb-2 pt-5 sm:px-3">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2 pt-5 sm:max-h-[65vh] sm:px-3">
               {query.trim().length === 0 ? (
                 <>
                   <p className="mb-3 px-2 text-[14px] font-medium leading-5 text-[#8B95A5]">

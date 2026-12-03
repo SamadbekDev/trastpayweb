@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- CMS media and local artwork, same as the rest of the home design (unoptimized) */
 
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { TrastbankError } from "@/components/PageStatus";
 import { Heading, Waves } from "../sections";
@@ -484,12 +484,34 @@ export function SideLayout({ side, children }: { side?: ReactNode; children: Rea
 
 export type SideItem = { label: string; href: string; children?: SideItem[] };
 
-/** Section menu: groups with children fold open; the active page is highlighted. */
+/**
+ * Section menu: groups with children fold open; the active page is highlighted.
+ * ≤ 1100px (where it moves above the content) the whole menu folds into one «section: current page» button, so a
+ * long list never pushes the page itself far down; desktop always shows it open (page.css, .pg-side__toggle).
+ */
 export function SideMenu({ title, titleHref, items, activeHref }: { title: string; titleHref?: string; items: SideItem[]; activeHref: string }) {
   const hasActive = (it: SideItem): boolean => it.href === activeHref || Boolean(it.children?.some(hasActive));
   const [open, setOpen] = useState<string | null>(() => items.find((it) => it.children?.length && hasActive(it))?.href ?? null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navId = useId();
+  const findActive = (list: SideItem[]): SideItem | undefined => {
+    for (const it of list) {
+      if (it.href === activeHref) return it;
+      const child = it.children && findActive(it.children);
+      if (child) return child;
+    }
+    return undefined;
+  };
+  const current = findActive(items);
   return (
-    <aside className="pg-side" data-rv>
+    <aside className={`pg-side${menuOpen ? " is-open" : ""}`} data-rv>
+      <button type="button" className="pg-side__toggle" aria-expanded={menuOpen} aria-controls={navId} onClick={() => setMenuOpen((v) => !v)}>
+        <span>
+          <small>{title}</small>
+          {current?.label ?? title}
+        </span>
+        <Icon name="chevronD" size={20} />
+      </button>
       {titleHref ? (
         <Link href={titleHref} className="pg-side__title">
           {title}
@@ -497,7 +519,7 @@ export function SideMenu({ title, titleHref, items, activeHref }: { title: strin
       ) : (
         <span className="pg-side__title">{title}</span>
       )}
-      <nav aria-label={title}>
+      <nav id={navId} aria-label={title}>
         <ul>
           {items.map((it) =>
             it.children?.length ? (

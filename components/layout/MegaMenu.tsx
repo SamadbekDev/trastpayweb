@@ -15,6 +15,7 @@ import { useSiteBranding } from "@/components/SiteBranding";
 import { useLang } from "@/hooks/useLang";
 import { tr } from "@/i18n/tr";
 import { NAV_DICT } from "@/i18n/dict/nav";
+import { ABOUT_MENU, MORE_MENU, SALE_LINK, t as l10n } from "@/components/layout/HeaderSiteMenu";
 
 type MegaMenuProps = {
   open: boolean;
@@ -29,6 +30,16 @@ const AUDIENCE_TABS = [
   { id: "investors", label: "Акционерам и инвесторам", labelUz: "Aksiyador va investorlarga", labelEn: "Shareholders & Investors" },
 ] as const;
 
+/** The site top-row «О банке ▾» / «Еще ▾» menus as extra tabs of the menu (mobile selector and desktop tab row) */
+const EXTRA_TABS = [
+  { id: "about", label: ABOUT_MENU.label.ru, labelUz: ABOUT_MENU.label.uz, labelEn: ABOUT_MENU.label.en },
+  { id: "more", label: "Еще", labelUz: "Yana", labelEn: "More" },
+] as const;
+const MENU_TABS = [...AUDIENCE_TABS, ...EXTRA_TABS];
+
+type MenuTabId = (typeof MENU_TABS)[number]["id"];
+type MenuColumn = { id: string; title: string; links: { label: string; href: string; external?: boolean }[] };
+
 export default function MegaMenu({
   open,
   onClose,
@@ -39,9 +50,7 @@ export default function MegaMenu({
   const lang = useLang();
   const t = (s: string) => tr(lang, s, NAV_DICT);
   const pathname = usePathname();
-  const [audience, setAudience] = useState<(typeof AUDIENCE_TABS)[number]["id"]>(
-    "individuals"
-  );
+  const [audience, setAudience] = useState<MenuTabId>("individuals");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileAudienceOpen, setMobileAudienceOpen] = useState(false);
@@ -71,9 +80,12 @@ export default function MegaMenu({
     const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    // lets fixed overlays (e.g. the docked rates ticker) step aside while the menu is open
+    document.documentElement.setAttribute("data-menu-open", "");
     return () => {
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
+      document.documentElement.removeAttribute("data-menu-open");
     };
   }, [open]);
 
@@ -86,12 +98,42 @@ export default function MegaMenu({
   }, [searchOpen]);
 
   const mark = logoSrc?.trim() || branding.logo || "/logo.svg";
-  const columns =
-    audience === "corporate"
+  const columns: readonly MenuColumn[] = useMemo(() => {
+    if (audience === "about") {
+      return [
+        {
+          id: "about",
+          title: l10n(ABOUT_MENU.label, lang),
+          links: [
+            { label: l10n(ABOUT_MENU.label, lang), href: ABOUT_MENU.href },
+            ...ABOUT_MENU.items.map((i) => ({ label: l10n(i.label, lang), href: i.href, external: i.external })),
+          ],
+        },
+      ];
+    }
+    if (audience === "more") {
+      return [
+        {
+          id: "sale",
+          title: l10n(SALE_LINK.label, lang),
+          links: [{ label: l10n(SALE_LINK.label, lang), href: SALE_LINK.href }],
+        },
+        ...MORE_MENU.map((s) => ({
+          id: s.key,
+          title: l10n(s.label, lang),
+          links: [
+            { label: l10n(s.label, lang), href: s.href },
+            ...s.items.map((i) => ({ label: l10n(i.label, lang), href: i.href, external: i.external })),
+          ],
+        })),
+      ];
+    }
+    return audience === "corporate"
       ? CORPORATE_MEGA_MENU_COLUMNS
       : audience === "investors"
         ? INVESTORS_MEGA_MENU_COLUMNS
         : MEGA_MENU_COLUMNS;
+  }, [audience, lang]);
 
   const filteredColumns = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -127,14 +169,14 @@ export default function MegaMenu({
             onClick={onClose}
           />
 
-          <div className="pointer-events-none fixed inset-0 z-50 flex flex-col lg:absolute lg:inset-x-0 lg:bottom-auto lg:top-2.5 lg:flex-row lg:justify-center lg:px-[60px]">
+          <div className="pointer-events-none fixed inset-0 z-50 flex flex-col lg:absolute lg:inset-x-0 lg:bottom-auto lg:top-2.5 lg:flex-row lg:justify-center lg:px-4 xl:px-8">
             <motion.nav
               key="mega-panel"
               aria-label={
-                AUDIENCE_TABS.find((t) => t.id === audience)?.label ||
+                MENU_TABS.find((t) => t.id === audience)?.label ||
                 t("Навигация")
               }
-              className="pointer-events-auto flex h-full w-full flex-col overflow-hidden bg-white lg:h-auto lg:max-w-[1320px] lg:gap-6 lg:rounded-[40px] lg:px-8 lg:pb-8 lg:pt-6 lg:shadow-[0_24px_80px_rgba(17,12,48,0.18)]"
+              className="pointer-events-auto flex h-full w-full flex-col overflow-hidden bg-white lg:h-auto lg:max-w-[1440px] lg:gap-6 lg:rounded-[40px] lg:px-8 lg:pb-8 lg:pt-6 lg:shadow-[0_24px_80px_rgba(17,12,48,0.18)]"
               initial={{ opacity: 0, y: -18, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.99 }}
@@ -146,7 +188,7 @@ export default function MegaMenu({
                 <div className="flex items-center gap-2">
                   <Link
                     href="tel:1287"
-                    className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[14px] px-3 shadow-[0_2px_10px_rgba(18,56,140,0.18)]"
+                    className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[14px] px-2.5 shadow-[0_2px_10px_rgba(18,56,140,0.18)] min-[375px]:px-3"
                     style={{
                       background:
                         "linear-gradient(100.51deg, #2D6EE3 -14.62%, #12388C 112.09%)",
@@ -161,8 +203,9 @@ export default function MegaMenu({
                         className="object-contain object-left brightness-0 invert"
                       />
                     </span>
-                    <span className="h-4 w-px rounded-sm bg-white/50" />
-                    <span className="text-[14px] font-semibold leading-5 text-white">
+                    {/* < 360px only the logo fits next to the split button (the pill still dials the phone) */}
+                    <span className="hidden h-4 w-px rounded-sm bg-white/50 min-[360px]:block" />
+                    <span className="hidden text-[14px] font-semibold leading-5 text-white min-[360px]:inline">
                       {phone}
                     </span>
                   </Link>
@@ -196,7 +239,7 @@ export default function MegaMenu({
                           setMobileAudienceOpen(false);
                           setMobileAppsOpen((v) => !v);
                         }}
-                        className="flex h-full w-9 shrink-0 cursor-pointer items-center justify-center border-l border-white/25 text-white"
+                        className="flex h-full w-11 shrink-0 cursor-pointer items-center justify-center border-l border-white/25 text-white"
                       >
                         <ChevronDown
                           size={16}
@@ -208,7 +251,7 @@ export default function MegaMenu({
                     </div>
 
                     {mobileAppsOpen && (
-                      <div className="absolute right-0 top-full z-30 mt-2 w-[230px] rounded-2xl border border-black/5 bg-white p-2 shadow-[0_14px_36px_rgba(17,12,48,0.16)]">
+                      <div className="absolute right-0 top-full z-30 mt-2 w-[230px] max-w-[calc(100vw-32px)] rounded-2xl border border-black/5 bg-white p-2 shadow-[0_14px_36px_rgba(17,12,48,0.16)]">
                         <p className="px-3 py-1.5 text-[12px] font-medium text-[#8B95A5]">
                           {lang === "uz"
                             ? "Onlayn xizmatlar"
@@ -219,7 +262,7 @@ export default function MegaMenu({
                         <Link
                           href="/servisy"
                           onClick={onClose}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
+                          className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
                         >
                           <Globe size={17} className="text-[#2D6EE3]" />
                           <span>{t("Интернет-банк")}</span>
@@ -227,7 +270,7 @@ export default function MegaMenu({
                         <Link
                           href="/servisy#trastpay"
                           onClick={onClose}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
+                          className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
                         >
                           <Smartphone size={17} className="text-[#2D6EE3]" />
                           <span>Trastpay</span>
@@ -235,7 +278,7 @@ export default function MegaMenu({
                         <Link
                           href="/karty"
                           onClick={onClose}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
+                          className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium text-[#110C30] hover:bg-[#F0F7FF]"
                         >
                           <CreditCard size={17} className="text-[#2D6EE3]" />
                           <span>{t("Заказать карту")}</span>
@@ -268,7 +311,7 @@ export default function MegaMenu({
                       type="button"
                       aria-label={t("Очистить поиск")}
                       onClick={() => setSearchQuery("")}
-                      className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#8B95A5]"
+                      className="-mr-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#8B95A5]"
                     >
                       <X size={16} strokeWidth={2} />
                     </button>
@@ -286,11 +329,11 @@ export default function MegaMenu({
                       setMobileAppsOpen(false);
                       setMobileAudienceOpen((v) => !v);
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1.5 py-1 text-[15px] font-semibold leading-5 text-[#110C30]"
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 py-1 text-[15px] font-semibold leading-5 text-[#110C30]"
                   >
                     <span>
                       {(() => {
-                        const activeTab = AUDIENCE_TABS.find((tab) => tab.id === audience) ?? AUDIENCE_TABS[0];
+                        const activeTab = MENU_TABS.find((tab) => tab.id === audience) ?? MENU_TABS[0];
                         return lang === "uz"
                           ? activeTab.labelUz
                           : lang === "en"
@@ -308,7 +351,7 @@ export default function MegaMenu({
 
                   {mobileAudienceOpen && (
                     <div className="absolute left-0 top-full z-30 mt-2 w-[280px] max-w-[calc(100vw-32px)] rounded-2xl border border-black/5 bg-white p-2 shadow-[0_14px_36px_rgba(17,12,48,0.16)]">
-                      {AUDIENCE_TABS.map((tab) => {
+                      {MENU_TABS.map((tab) => {
                         const active = audience === tab.id;
                         const label =
                           lang === "uz" ? tab.labelUz : lang === "en" ? tab.labelEn : tab.label;
@@ -320,7 +363,7 @@ export default function MegaMenu({
                               setAudience(tab.id);
                               setMobileAudienceOpen(false);
                             }}
-                            className={`flex w-full cursor-pointer items-center rounded-xl px-3.5 py-2.5 text-left text-[15px] font-medium transition-colors ${
+                            className={`flex min-h-11 w-full cursor-pointer items-center rounded-xl px-3.5 py-2.5 text-left text-[15px] font-medium transition-colors ${
                               active
                                 ? "border border-[#110C30] bg-[#F8FAFC] font-semibold text-[#110C30]"
                                 : "text-[#110C30] hover:bg-[#F4F6FA]"
@@ -340,7 +383,7 @@ export default function MegaMenu({
                 <div className="flex w-full flex-nowrap items-center gap-3 rounded-[20px] bg-white px-2 py-1.5 shadow-[0_0_24px_rgba(6,52,123,0.12)]">
                   <Link
                     href="tel:1287"
-                    className="inline-flex h-[52px] shrink-0 items-center gap-3 rounded-[14px] px-[30px]"
+                    className="inline-flex h-[52px] shrink-0 items-center gap-3 rounded-[14px] px-5 2xl:px-[30px]"
                     style={{
                       background:
                         "linear-gradient(100.51deg, #2D6EE3 -14.62%, #12388C 112.09%)",
@@ -361,15 +404,16 @@ export default function MegaMenu({
                     </span>
                   </Link>
 
-                  <div className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto">
-                    {AUDIENCE_TABS.map((tab) => {
+                  {/* all tabs fit on one row (no scrollbar); if a very narrow desktop still overflows, it scrolls without a visible bar */}
+                  <div className="flex min-w-0 flex-1 items-center justify-start gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {MENU_TABS.map((tab) => {
                       const active = audience === tab.id;
                       return (
                         <button
                           key={tab.id}
                           type="button"
                           onClick={() => setAudience(tab.id)}
-                          className={`inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl px-3.5 text-[14px] font-semibold leading-[18px] tracking-[-0.2px] transition-colors ${
+                          className={`inline-flex h-11 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl px-2.5 text-[13px] xl:px-3.5 xl:text-[14px] font-semibold leading-[18px] tracking-[-0.2px] transition-colors ${
                             active
                               ? "bg-[#F0F7FF] text-[#2D6EE3]"
                               : "text-[rgba(38,38,38,0.6)] hover:bg-[#F8FAFC] hover:text-[#262626]"
@@ -398,13 +442,15 @@ export default function MegaMenu({
                   <Link
                     href="/servisy"
                     onClick={onClose}
-                    className="inline-flex h-[52px] min-w-[220px] shrink-0 items-center justify-center gap-2 rounded-[14px] px-6 text-[20px] font-medium leading-6 text-white shadow-[0_1px_12px_rgba(6,52,123,0.08)]"
+                    aria-label={lang === "uz" ? "Onlayn banking" : lang === "en" ? "Online Banking" : "Онлайн банкинг"}
+                    className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-[14px] px-4 text-[18px] xl:px-5 2xl:min-w-[220px] 2xl:px-6 2xl:text-[20px] font-medium leading-6 text-white shadow-[0_1px_12px_rgba(6,52,123,0.08)]"
                     style={{
                       background:
                         "linear-gradient(100.51deg, #2D6EE3 -14.62%, #12388C 112.09%)",
                     }}
                   >
-                    <span className="truncate">
+                    {/* < 1280px: icon only, so the tabs get the room */}
+                    <span className="hidden truncate xl:inline">
                       {lang === "uz"
                         ? "Onlayn banking"
                         : lang === "en"
@@ -496,10 +542,14 @@ export default function MegaMenu({
                   transition={{ delay: 0.06, duration: 0.24, ease: "easeOut" }}
                 >
                   {filteredColumns.length > 0 ? (
-                    filteredColumns.map((column, columnIndex) => (
+                    filteredColumns.map((column, columnIndex) => {
+                      // a long list («О банке»: ~25 pages) flows into side-by-side columns across the panel
+                      // instead of one tall narrow column
+                      const wide = column.links.length > 14;
+                      return (
                       <motion.div
                         key={column.id}
-                        className="flex w-full flex-col gap-2.5 lg:max-w-[184px] lg:gap-3"
+                        className={`flex w-full flex-col gap-2.5 lg:gap-3 ${wide ? "col-span-full" : "lg:max-w-[184px]"}`}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
@@ -511,13 +561,22 @@ export default function MegaMenu({
                         <h3 className="text-[14px] font-medium leading-5 text-[#8B95A5] lg:text-base lg:font-bold lg:text-[#1A1A1A]">
                           {t(column.title)}
                         </h3>
-                        <ul className="flex flex-col gap-2.5 lg:gap-3">
+                        <ul
+                          className={
+                            wide
+                              ? "sm:columns-2 sm:gap-x-6 md:columns-3 lg:columns-4 lg:gap-x-8 xl:columns-5"
+                              : "flex flex-col lg:gap-3"
+                          }
+                        >
                           {column.links.map((link) => (
-                            <li key={`${column.id}-${link.label}`}>
+                            <li key={`${column.id}-${link.href}-${link.label}`} className={wide ? "break-inside-avoid lg:pb-3" : undefined}>
                               <Link
                                 href={link.href}
                                 onClick={onClose}
-                                className="block py-0.5 text-[17px] font-medium leading-[22px] text-[#110C30] transition-colors hover:text-[#2D6EE3] lg:py-0 lg:text-[14px] lg:leading-[18px] lg:text-[#7B8088]"
+                                {...("external" in link && link.external
+                                  ? { target: "_blank", rel: "noopener noreferrer" }
+                                  : {})}
+                                className="block py-[11px] text-[17px] font-medium leading-[22px] text-[#110C30] transition-colors hover:text-[#2D6EE3] lg:py-0 lg:text-[14px] lg:leading-[18px] lg:text-[#7B8088]"
                               >
                                 {t(link.label)}
                               </Link>
@@ -525,7 +584,8 @@ export default function MegaMenu({
                           ))}
                         </ul>
                       </motion.div>
-                    ))
+                      );
+                    })
                   ) : (
                     <p className="col-span-full py-6 text-center text-[15px] font-normal text-[#7B8088]">
                       {lang === "uz"

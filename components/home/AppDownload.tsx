@@ -14,6 +14,7 @@ import { splitAccent, t } from "./shared/text";
 import { Icon } from "./shared/icons";
 import { DolphinSwim } from "./shared/Dolphin";
 import { Naqsh } from "./shared/Naqsh";
+import { StoreMark } from "@/components/ui/StoreLogos";
 
 /** App screens of Trastpay (two phones) — the default picture of the download block. */
 export const APP_SHOT = "/images/offers/trastpay.webp";
@@ -40,7 +41,7 @@ const real = (href?: string | null) => {
 /** Store icon: explicit platform first, then the label / link («iOS», apps.apple.com → apple). */
 function storeIcon(s: AppStore) {
   const hint = `${s.platform ?? ""} ${s.label} ${s.url}`.toLowerCase();
-  return /ios|apple|iphone/.test(hint) ? "apple" : "android";
+  return /ios|apple|iphone/.test(hint) ? ("apple" as const) : ("android" as const);
 }
 
 /** The CMS app banner (`/content/published/app-banner`) → the download block's data. */
@@ -114,9 +115,8 @@ export function AppDownload({ data, id = "hv1-trastpay", alt = false }: { data: 
                 </span>
               </a>
               {data.stores.map((s) => (
-                <a key={s.id} className="app4__store" href={s.url} target="_blank" rel="noopener noreferrer">
-                  <Icon name={storeIcon(s)} size={18} />
-                  {s.label.trim()}
+                <a key={s.id} className="app4__store" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label.trim()} title={s.label.trim()}>
+                  <StoreMark platform={storeIcon(s)} />
                 </a>
               ))}
             </div>

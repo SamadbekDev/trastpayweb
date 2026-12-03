@@ -157,7 +157,7 @@ export function BcMoreLink({ href, className }: { href: string; className?: stri
     <Link
       href={href}
       className={cx(
-        "inline-flex items-center gap-1.5 text-[14px] font-semibold leading-5 text-[#2966F2] hover:underline",
+        "inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold leading-5 text-[#2966F2] hover:underline lg:min-h-0",
         className
       )}
     >

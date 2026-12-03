@@ -29,6 +29,158 @@ export interface InvestorsContent {
   meetings: { id: string; day: string; year: string; kind: string; title: string; published: string; href: string }[];
   facts: { id: string; code: string; title: string; href: string }[];
   faq: TextItem[];
+  /* the page texts (were hard-coded): overview, menu / heroes, captions, texts of each section page */
+  overview: InvestorsOverviewTexts;
+  nav: InvestorsNavTexts;
+  ui: { home: string; sectionTitle: string; prev: string; next: string };
+  pageTexts: InvestorsPageTexts;
+}
+
+type ValueLabel = { id: string; value: string; label: string };
+type DocFilter = { id: string; filter: string; label: string };
+
+export interface InvestorsNavTexts {
+  overviewTitle: string;
+  groups: { id: string; title: string }[];
+  /** id = page slug */
+  pages: { id: string; title: string; subtitle: string }[];
+}
+
+export interface InvestorsOverviewTexts {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  primaryCta: string;
+  secondaryCta: string;
+  kpi: ValueLabel[];
+  sectionsEyebrow: string;
+  sectionsLead: string;
+  groupsEyebrow: string;
+  groups: { id: string; title: string; cards: { id: string; slug: string; icon: string; title: string; text: string }[] }[];
+  finEyebrow: string;
+  finTitle: string;
+  finLead: string;
+  finKpi: ValueLabel[];
+  finSource: string;
+  reportsEyebrow: string;
+  reportsTitle: string;
+  reportsAll: string;
+  reportsMore: string;
+  reports: { id: string; badge: string; title: string; meta: string; href: string }[];
+  capitalEyebrow: string;
+  capitalTitle: string;
+  capitalPanel: string;
+  capitalNote: string;
+  capitalMore: string;
+  dividendsPanel: string;
+  dividendsLead: string;
+  dividendsMore: string;
+  eventsEyebrow: string;
+  eventsTitle: string;
+  meetingsPanel: string;
+  meetingsMore: string;
+  disclosurePanel: string;
+  disclosureMore: string;
+  hotlineEyebrow: string;
+  hotlineTitle: string;
+  hotlineLead: string;
+  hotlineHref: string;
+  callCta: string;
+  askCta: string;
+}
+
+export interface InvestorsPageTexts {
+  finReports: { title: string; lead: string; note: string; filters: DocFilter[] };
+  issuerReports: { title: string; lead: string; tail: string; filters: DocFilter[] };
+  comply: { title: string; lead: string; tail: string };
+  capital: {
+    title: string;
+    lead: string;
+    donutValue: string;
+    donutLabel: string;
+    splitNote: string;
+    over20Title: string;
+    over5Title: string;
+    over5Note: string;
+    colHolder: string;
+    colShare: string;
+    colCount: string;
+  };
+  securities: {
+    sharesTitle: string;
+    sharesLead: string;
+    bondsTitle: string;
+    bondsEmpty: string;
+    certificatesTitle: string;
+    certificatesEmpty: string;
+    emptyTitle: string;
+  };
+  dividends: {
+    title: string;
+    lead: string;
+    colIndicator: string;
+    chartTitle: string;
+    profitTitle: string;
+    profitNote: string;
+    contactsTitle: string;
+    phones: ValueLabel[];
+  };
+  buyback: { title: string; text: string; steps: { id: string; title: string; text: string }[]; emptyTitle: string; emptyText: string };
+  board: { title: string; lead: string; chair: string; member: string };
+  affiliates: { title: string; lead: string; kindsTitle: string };
+  corporateDocs: { title: string; lead: string; codeTitle: string; codeLinkTitle: string; codeLinkText: string };
+  meetings: {
+    title: string;
+    lead: string;
+    filterAll: string;
+    filterAnnual: string;
+    filterExtra: string;
+    filterArchive: string;
+    annual: string;
+    extra: string;
+    past: string;
+    publishedLabel: string;
+    cardNote: string;
+    archiveNote: string;
+  };
+  facts: { title: string; lead: string; search: string; filters: TextItem[]; records: string };
+  analytics: {
+    title: string;
+    imageStub: string;
+    coverCaption: string;
+    badge: string;
+    year: string;
+    reviewTitle: string;
+    reviewText: string;
+    reviewHref: string;
+    read: string;
+    emptyTitle: string;
+    emptyText: string;
+  };
+  hotline: {
+    contactsTitle: string;
+    hotlineLabel: string;
+    hotlinePhone: string;
+    hotlineHours: string;
+    securitiesLabel: string;
+    securitiesPhone: string;
+    securitiesExt: string;
+    askTitle: string;
+    askLead: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    phoneLabel: string;
+    emailLabel: string;
+    subjectLabel: string;
+    subjectPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submit: string;
+    sent: string;
+    faqTitle: string;
+    faqLead: string;
+    faqAnswer: string;
+  };
 }
 
 /* ---------- /o-banke ---------- */

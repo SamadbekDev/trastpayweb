@@ -184,7 +184,7 @@ export function BcHowTo({
                   <p className="mt-2 text-[13px] leading-[15px] text-[#6B7280]">{s.text}</p>
                   <Link
                     href={s.link.href}
-                    className="mt-3 inline-flex items-center gap-1.5 text-[13px] leading-4 text-[#2966F2] hover:underline"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 self-start text-[13px] leading-4 text-[#2966F2] hover:underline lg:min-h-0"
                   >
                     {s.link.label}
                     <span className="inline-flex h-4 w-4 items-center justify-center rounded-[4px] border border-[#2966F2]">
