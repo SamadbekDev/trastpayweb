@@ -7,13 +7,14 @@ import type { TariffAudience, TariffsAudienceContent, TariffsAudienceView, Tarif
 import { pickText, useLang } from "@/hooks/useLang";
 import { useTariffsPageConfig } from "@/hooks/useTariffsPageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
+import { getMediaUrl } from "@/utils/mediaHelper";
 import { TrastbankError } from "@/components/PageStatus";
 import PageShell from "../PageShell";
 import { Heading, Waves } from "../sections";
 import { Naqsh } from "../shared/Naqsh";
 import { Icon } from "../shared/icons";
 import { useReveal } from "../shared/motion";
-import { pad2, splitAccent, vars } from "../shared/text";
+import { splitAccent, vars } from "../shared/text";
 import { fontVars } from "../font";
 import "./tarify.css";
 
@@ -35,16 +36,87 @@ export default function TarifyPage({
   );
 }
 
-/** CMS tariffs content of one audience in the current language. */
-function resolveAudience(data: TariffsAudienceContent, lang: Language): TariffsAudienceView {
+const STATIC_AUDIENCE_COPY: Record<
+  TariffAudience,
+  {
+    description: Record<Language, string>;
+    quickLinksTitle: Record<Language, string>;
+    quickLinks: { id: string; label: Record<Language, string>; href: string }[];
+    sectionTitle: Record<Language, string>;
+    sectionHint: Record<Language, string>;
+  }
+> = {
+  individual: {
+    description: {
+      ru: "Актуальные тарифы на банковские карты, переводы, сейфовые ячейки и обслуживание частных клиентов.",
+      uz: "Bank kartalari, o‘tkazmalar, seyf katakchalari va jismoniy shaxslarga xizmat ko‘rsatish bo‘yicha amaldagi tariflar.",
+      en: "Current tariffs for bank cards, transfers, safe-deposit boxes, and individual banking services.",
+    },
+    quickLinksTitle: {
+      ru: "Быстрые переходы",
+      uz: "Tezkor havolalar",
+      en: "Quick links",
+    },
+    quickLinks: [
+      { id: "ql-cards", label: { ru: "Банковские карты", uz: "Bank kartalari", en: "Bank cards" }, href: "/karty" },
+      { id: "ql-deposits", label: { ru: "Вклады и счета", uz: "Omonatlar va hisoblar", en: "Deposits & accounts" }, href: "/vklady" },
+      { id: "ql-transfers", label: { ru: "Денежные переводы", uz: "Pul o‘tkazmalari", en: "Money transfers" }, href: "/perevody" },
+      { id: "ql-offices", label: { ru: "Офисы и банкоматы", uz: "Ofislar va bankomatlar", en: "Offices & ATMs" }, href: "/filialy" },
+    ],
+    sectionTitle: {
+      ru: "Тарифы и документы",
+      uz: "Tariflar va hujjatlar",
+      en: "Tariffs & documents",
+    },
+    sectionHint: {
+      ru: "Действующие тарифные сборники в формате PDF.",
+      uz: "Amaldagi tarif to‘plamlari PDF formatida.",
+      en: "Current tariff schedules in PDF format.",
+    },
+  },
+  corporate: {
+    description: {
+      ru: "Тарифы на расчётно-кассовое обслуживание, корпоративные карты, ВЭД и дистанционное банковское обслуживание.",
+      uz: "Hisob-kitob va kassa xizmatlari, korporativ kartalar, tashqi iqtisodiy faoliyat va masofaviy bank xizmatlari tariflari.",
+      en: "Tariffs for cash and settlement services, corporate cards, FX operations, and digital banking.",
+    },
+    quickLinksTitle: {
+      ru: "Быстрые переходы",
+      uz: "Tezkor havolalar",
+      en: "Quick links",
+    },
+    quickLinks: [
+      { id: "ql-biz", label: { ru: "Корпоративным клиентам", uz: "Korporativ mijozlarga", en: "Corporate clients" }, href: "/biznes" },
+      { id: "ql-credits", label: { ru: "Кредиты для бизнеса", uz: "Biznes uchun kreditlar", en: "Business loans" }, href: "/biznes/kredity" },
+      { id: "ql-blanks", label: { ru: "Бланки и договоры", uz: "Blankalar va shartnomalar", en: "Forms & agreements" }, href: "/blanki" },
+      { id: "ql-contacts", label: { ru: "Контакты и реквизиты", uz: "Aloqa va rekvizitlar", en: "Contacts & requisites" }, href: "/kontakty" },
+    ],
+    sectionTitle: {
+      ru: "Тарифы и документы",
+      uz: "Tariflar va hujjatlar",
+      en: "Tariffs & documents",
+    },
+    sectionHint: {
+      ru: "Действующие тарифные сборники для юридических лиц и ИП.",
+      uz: "Yuridik shaxslar va YaTT uchun amaldagi tarif to‘plamlari.",
+      en: "Current tariff schedules for corporate clients and sole proprietors.",
+    },
+  },
+};
+
+/** One audience in the current language: title and documents from the CMS, the other texts are static. */
+function resolveAudience(data: TariffsAudienceContent, audience: TariffAudience, lang: Language): TariffsAudienceView {
+  const copy = STATIC_AUDIENCE_COPY[audience];
   return {
     title: getLocalizedText(data.title, lang),
-    description: getLocalizedText(data.description, lang),
-    quickLinksTitle: getLocalizedText(data.quickLinksTitle, lang),
-    sectionTitle: getLocalizedText(data.sectionTitle, lang),
-    sectionHint: getLocalizedText(data.sectionHint, lang),
-    quickLinks: data.quickLinks.map((link) => ({ id: link.id, label: getLocalizedText(link.label, lang), href: link.href })),
-    cards: data.cards.map((card) => ({ id: card.id, title: getLocalizedText(card.title, lang), href: card.href })),
+    description: copy.description[lang],
+    quickLinksTitle: copy.quickLinksTitle[lang],
+    sectionTitle: copy.sectionTitle[lang],
+    sectionHint: copy.sectionHint[lang],
+    quickLinks: copy.quickLinks.map((link) => ({ id: link.id, label: link.label[lang], href: link.href })),
+    cards: (data.cards ?? [])
+      .filter((card) => card.href?.trim())
+      .map((card) => ({ id: card.id, title: getLocalizedText(card.title, lang), href: getMediaUrl(card.href, card.href) })),
   };
 }
 
@@ -60,8 +132,8 @@ function Tariffs({ initialConfig }: { initialConfig: TariffsPageConfig | null })
   const [audience, setAudience] = useState<TariffAudience>("individual");
   useReveal(root);
 
-  const content = useMemo(() => (config ? resolveAudience(config[audience], lang) : null), [config, audience, lang]);
-  const more = config ? getLocalizedText(config.detailLinkLabel, lang) : "";
+  const content = useMemo(() => (config ? resolveAudience(config[audience], audience, lang) : null), [config, audience, lang]);
+  const more = pickText(lang, "Открыть PDF", "PDF ni ochish", "Open PDF");
   const { head, tail } = splitAccent(content?.title ?? "");
   const at = AUDIENCES.findIndex((a) => a.id === audience);
   // texts of the other audience / language replay their entrance
@@ -124,10 +196,9 @@ function Tariffs({ initialConfig }: { initialConfig: TariffsPageConfig | null })
                 <aside key={`l-${k}`} className="tf-links">
                   <h2>{content.quickLinksTitle}</h2>
                   <ul>
-                    {content.quickLinks.map((l, i) => (
+                    {content.quickLinks.map((l) => (
                       <li key={l.id}>
                         <Link href={l.href} className="tf-links__item">
-                          <span className="tf-links__num">{pad2(i + 1)}</span>
                           {/* the CMS labels end with their own «↗» — the row has its arrow icon */}
                           <span>{l.label.replace(/\s*[↗→]\s*$/u, "")}</span>
                           <Icon name="arrowUR" size={18} />
@@ -170,7 +241,6 @@ function Tariffs({ initialConfig }: { initialConfig: TariffsPageConfig | null })
                     <span className="tf-card__doc">
                       <Icon name="doc" size={22} />
                     </span>
-                    <span className="tf-card__num">{pad2(i + 1)}</span>
                     <span className="tb-tile__go">
                       <Icon name="arrowUR" />
                     </span>

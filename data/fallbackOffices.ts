@@ -1,5 +1,5 @@
 import { OfficesPageConfig } from "@/types/deposits";
-import { DEFAULT_FOOTER_CONFIG } from "@/data/staticShell";
+import { getDefaultFooterConfig } from "@/data/staticShell";
 
 export const FALLBACK_OFFICES_CONFIG: OfficesPageConfig = {
   header: {
@@ -15,11 +15,6 @@ export const FALLBACK_OFFICES_CONFIG: OfficesPageConfig = {
     becomeClientHref: "/zayavki",
     loginButtonText: "Войти",
     loginHref: "/servisy",
-  },
-  officesTitle: {
-    ru: "Офисы и банкоматы ЧАБ «Трастбанк»",
-    uz: "«Trastbank» XAB ofislari va bankomatlari",
-    en: "Trastbank Offices & ATMs",
   },
   city: { ru: "Ташкент", uz: "Toshkent", en: "Tashkent" },
   offices: [
@@ -136,6 +131,5 @@ export const FALLBACK_OFFICES_CONFIG: OfficesPageConfig = {
       type: "atm",
     },
   ],
-  mapEmbedUrl: "",
-  footer: DEFAULT_FOOTER_CONFIG,
+  footer: getDefaultFooterConfig("ru"),
 };

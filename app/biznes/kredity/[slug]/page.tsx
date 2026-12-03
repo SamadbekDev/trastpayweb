@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
-import StaticPageShell from "@/components/layout/StaticPageShell";
+import { getHomePageConfig } from "@/api/pageService";
+import PageShell from "@/components/home/PageShell";
+import { PageRoot } from "@/components/home/page/kit";
+import type { HomePageConfig } from "@/types/pageConfig";
 import AutoPage from "@/components/business-credits/pages/AutoPage";
 import FactoringPage from "@/components/business-credits/pages/FactoringPage";
 import InvestmentPage from "@/components/business-credits/pages/InvestmentPage";
@@ -45,26 +48,27 @@ const PAGES: Record<string, { title: string; description: string; Page: Componen
 
 type Params = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return Object.keys(PAGES).map((slug) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const page = PAGES[slug];
-  return page ? { title: page.title, description: page.description } : {};
+  return page ? { title: page.title, description: page.description, alternates: { canonical: `/biznes/kredity/${slug}` } } : {};
 }
 
+/** One program of «Кредиты для бизнеса» in the main page's frame and hero (components/home). */
 export default async function BusinessCreditPage({ params }: Params) {
   const { slug } = await params;
   const entry = PAGES[slug];
   if (!entry) notFound();
+  const [homeRes] = await Promise.allSettled([getHomePageConfig()]);
+  const initialConfig: HomePageConfig | null = homeRes.status === "fulfilled" ? homeRes.value : null;
   const { Page } = entry;
   return (
-    <StaticPageShell>
-      <Page />
-    </StaticPageShell>
+    <PageShell initialConfig={initialConfig} fallback>
+      <PageRoot prefix="bc">
+        <Page />
+      </PageRoot>
+    </PageShell>
   );
 }

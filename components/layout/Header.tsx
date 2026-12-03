@@ -163,6 +163,7 @@ export default function Header({
     href: resolveUtilityHref(link),
   }));
   const chips = config?.chips || [];
+  const phone = utilityLinks.find((l) => l.id === "phone")?.label || "1287";
 
   return (
     <header
@@ -175,7 +176,7 @@ export default function Header({
           <div className="flex items-center justify-between px-1 pb-2">
             <div className="flex items-center gap-3">
               {utilityLinks
-                .filter((l) => !/^1287$/.test(l.label.trim()))
+                .filter((l) => l.id !== "phone")
                 .slice(0, 1)
                 .map((link) => (
                   <Link
@@ -246,7 +247,7 @@ export default function Header({
               </span>
               <span className="h-4 w-px rounded-sm bg-white/50" />
               <span className="text-[14px] font-semibold leading-5 text-white">
-                {utilityLinks.find((l) => /^1287$/.test(l.label.trim()))?.label || "1287"}
+                {phone}
               </span>
             </Link>
 
@@ -726,10 +727,7 @@ export default function Header({
             open={megaOpen}
             onClose={() => setMegaOpen(false)}
             logoSrc={config?.logo}
-            phone={
-              utilityLinks.find((l) => /^1287$/.test(l.label.trim()))?.label ||
-              "1287"
-            }
+            phone={phone}
           />
         )}
       </div>

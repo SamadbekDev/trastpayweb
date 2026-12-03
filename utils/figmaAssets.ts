@@ -56,6 +56,9 @@ const STOCK: Record<string, string> = {
 
 /** Credit products whose image is empty in the CMS. */
 const CREDIT_PRODUCTS: Record<string, string> = {
+  "adm-jizzakh": `${F}/home/product-car-loan.webp`,
+  "auto-new-used": `${F}/home/product-car-loan.webp`,
+  "ipoteka-minek": `${F}/home/product-mortgage.webp`,
   "sharq-bahori": `${F}/credits/mortgage-sharq-bahori.webp`,
   ozshahar: `${F}/credits/mortgage-ozshahar.webp`,
   "golden-house": `${F}/credits/mortgage-golden-house.webp`,
@@ -70,6 +73,7 @@ const CREDIT_PRODUCTS: Record<string, string> = {
   universal: `${F}/credits/universal.webp`,
   overdraft: `${F}/credits/overdraft.webp`,
   qulay: `${F}/credits/micro-qulay.webp`,
+  "green-energy": `${F}/credits/green-energy.svg`,
 };
 
 /** Hero picture of credit detail pages without one in the CMS («Микрозайм» frame in Figma). */
@@ -83,12 +87,6 @@ export const MICRO_FALLBACK = {
 };
 
 
-
-/** Hero side-card artwork from Figma «Design v.1.0» when CMS image is empty. */
-export const HERO_SIDE_CARD_FALLBACKS = {
-  openAccount: `${F}/home/hero-open-account.webp`,
-  bonusRate: `${F}/home/hero-bonus-rate.webp`,
-} as const;
 
 const PRODUCT_BY_ID: Record<string, string> = {
   p1: `${F}/home/product-deposits.webp`,

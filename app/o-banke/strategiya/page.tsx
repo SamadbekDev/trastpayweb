@@ -1,7 +1,10 @@
 import { AboutBankRoute, aboutBankMetadata } from "@/components/about-bank/AboutBankRoute";
+import { loadHomeConfig } from "@/components/content/legacyRoute";
 
+export const dynamic = "force-dynamic";
 export const metadata = aboutBankMetadata("strategiya");
 
-export default function Page() {
-  return <AboutBankRoute slug="strategiya" />;
+export default async function Page() {
+  const initialConfig = await loadHomeConfig();
+  return <AboutBankRoute slug="strategiya" initialConfig={initialConfig} />;
 }

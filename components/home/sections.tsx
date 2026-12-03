@@ -17,6 +17,7 @@ import {
 } from "./shared/motion";
 import { fmtMoney, fmtNum, fmtShort, splitAccent, t, trustFacts, vars } from "./shared/text";
 import { Icon, Logo } from "./shared/icons";
+import { RailArrows, RailTrack, SuggestRail, useRail } from "./shared/Rail";
 import { fontVars } from "./font";
 import "./home.css";
 
@@ -238,11 +239,11 @@ export function Hero({ v, lang, decor }: P & { decor?: ReactNode }) {
                 </Link>
               )}
               <a className="tb-btn tb-btn--glass tb-btn--lg" href="#hv1-trastpay">
-                <Icon name="phone2" /> {v.trastpay.title}
+                <Icon name="phone2" /> {v.app.eyebrow}
               </a>
             </div>
             <div className="tb-hero__trust">
-              {trustFacts(lang).map((f) => (
+              {trustFacts(lang, v.trust).map((f) => (
                 <TrustFact key={f.value} {...f} />
               ))}
             </div>
@@ -367,7 +368,7 @@ export function Products({ v, lang, decor }: P & { decor?: ReactNode }) {
 
 export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
   const c = v.currency;
-  const cv = useConverter(c.rates, c.defaultFrom, c.defaultTo);
+  const cv = useConverter(c.rates, "USD", "UZS");
   if (!c.rates.length) return null;
   return (
     <section className="tb-section" id="hv1-rates">
@@ -376,7 +377,7 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
         <div className="tb-section__head">
           <Heading eyebrow={t(lang, "rates")} title={c.title || t(lang, "rates")} />
           <Link className="tb-btn tb-btn--ghost" href={c.seeAllHref} data-rv style={vars({ "--i": 1 })}>
-            {c.seeAllText}
+            {t(lang, "allRates")}
             <span className="tb-arrow">
               <Icon name="arrow" />
             </span>
@@ -395,6 +396,7 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
                 </div>
                 <span className="tb-rates__cap">
                   1 {c.rates[0].code} · {c.rates[0].name}
+                  {c.updatedAt ? ` · ${t(lang, "updated")} ${c.updatedAt}` : ""}
                 </span>
               </div>
               <img src={c.rates[0].flag} alt="" />
@@ -403,7 +405,8 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
               <thead>
                 <tr>
                   <th>{t(lang, "currency")}</th>
-                  <th>{t(lang, "rateUzs")}</th>
+                  <th>{t(lang, "buy")}</th>
+                  <th>{t(lang, "sell")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -418,7 +421,8 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
                         </span>
                       </span>
                     </td>
-                    <td>{fmtNum(r.rate)}</td>
+                    <td>{fmtNum(r.buy)}</td>
+                    <td>{fmtNum(r.sell)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -428,7 +432,7 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
           <div className="tb-panel tb-conv tb-on-deep" data-rv style={vars({ "--i": 1 })}>
             <span className="tb-eyebrow">{t(lang, "converter")}</span>
             <label className="tb-field-label" htmlFor="hv1-amount">
-              {c.haveLabel}
+              {t(lang, "haveLabel")}
             </label>
             <div className="tb-field">
               <input
@@ -439,7 +443,7 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
                 value={cv.display}
                 onChange={(e) => cv.onAmount(e.target.value)}
               />
-              <select value={cv.from} onChange={(e) => cv.setFrom(e.target.value)} aria-label={c.currencyLabel}>
+              <select value={cv.from} onChange={(e) => cv.setFrom(e.target.value)} aria-label={t(lang, "currency")}>
                 {cv.codes.map((code) => (
                   <option key={code}>{code}</option>
                 ))}
@@ -449,11 +453,11 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
               <Icon name="swap" size={18} />
             </button>
             <span className="tb-field-label" style={{ marginTop: 0 }}>
-              {c.wantLabel}
+              {t(lang, "wantLabel")}
             </span>
             <div className="tb-field">
               <output aria-live="polite">{fmtNum(cv.result)}</output>
-              <select value={cv.to} onChange={(e) => cv.setTo(e.target.value)} aria-label={c.currencyLabel}>
+              <select value={cv.to} onChange={(e) => cv.setTo(e.target.value)} aria-label={t(lang, "currency")}>
                 {cv.codes.map((code) => (
                   <option key={code}>{code}</option>
                 ))}
@@ -463,7 +467,7 @@ export function Rates({ v, lang, decor }: P & { decor?: ReactNode }) {
               1 {cv.from} = {fmtNum(cv.unit, cv.unit < 1 ? 6 : 2)} {cv.to}
             </p>
             <Link className="tb-btn tb-btn--sun" href={c.seeAllHref} style={{ width: "100%" }}>
-              {c.seeAllText}
+              {t(lang, "allRates")}
               <span className="tb-arrow">
                 <Icon name="arrow" />
               </span>
@@ -524,7 +528,7 @@ export function Calculator({
 }) {
   const m = useCalcModel(config.calculator, lang);
   const shown = useTween(m.result);
-  if (!config.calculator) return null;
+  if (!config.calculator || !m.tabs.length) return null;
   const { range, labels } = m;
   const pct = (val: number, min: number, max: number) => `${(((val - min) / (max - min || 1)) * 100).toFixed(2)}%`;
 
@@ -605,20 +609,6 @@ export function Calculator({
                 </div>
               </div>
             )}
-            {m.select && (
-              <label>
-                <div className="tb-calc__label" style={{ marginBottom: 12 }}>
-                  {labels.togglesTitle}
-                </div>
-                <select className="tb-select" value={m.select.value} onChange={(e) => m.select?.set(e.target.value)}>
-                  {m.select.options.map((o) => (
-                    <option key={o.id} value={o.id}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
             <span className="tb-badge tb-badge--brand" style={{ alignSelf: "flex-start", height: "auto", padding: "9px 14px", whiteSpace: "normal", lineHeight: 1.35 }}>
               {labels.ratePill}
             </span>
@@ -655,48 +645,26 @@ export function Calculator({
                     <Icon name="arrow" />
                   </span>
                 </Link>
-                {labels.secondary && (
-                  <Link className="tb-btn tb-btn--glass" href={m.catalogHref}>
-                    {labels.secondary}
-                  </Link>
-                )}
               </div>
               {labels.disclaimer && <p className="tb-calc__note">{labels.disclaimer}</p>}
             </div>
           </div>
         </div>
 
-        {m.suggested.length > 0 && (
-          <div className="tb-suggest" data-rv>
-            <div className="tb-suggest__head">
-              <h3>{t(lang, "alsoFits")}</h3>
-            </div>
-            <div className="tb-rail">
-              {m.suggested.map((x) => (
-                <Link key={x.id} href={x.href} className="tb-sugg">
-                  <div className="tb-sugg__top">
-                    <b>{x.title}</b>
-                    {x.badge && <span className="tb-badge">{x.badge}</span>}
-                  </div>
-                  <div className="tb-sugg__stats">
-                    <span>
-                      <b>{x.rate}</b>
-                      {t(lang, "rate")}
-                    </span>
-                    <span>
-                      <b>{x.amount}</b>
-                      {labels.amountStat}
-                    </span>
-                    <span>
-                      <b>{x.term}</b>
-                      {t(lang, "term")}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        <SuggestRail
+          title={t(lang, "alsoFits")}
+          items={m.suggested.map((x) => ({
+            id: x.id,
+            href: x.href,
+            title: x.title,
+            badge: x.badge,
+            stats: [
+              { value: x.rate, label: t(lang, "rate") },
+              { value: x.amount, label: labels.amountStat },
+              { value: x.term, label: t(lang, "term") },
+            ],
+          }))}
+        />
       </div>
     </section>
   );
@@ -704,8 +672,10 @@ export function Calculator({
 
 /* ================= OFFERS ================= */
 
+/** «Предложения для вас»: a horizontal slider — auto-advances, and moves by hand (swipe, drag, arrows). */
 export function Offers({ v, lang, decor }: P & { decor?: ReactNode }) {
   const slides = v.offers.slides;
+  const rail = useRail();
   if (!slides.length) return null;
   const tilt = tiltHandlers(12, 9);
   return (
@@ -715,10 +685,15 @@ export function Offers({ v, lang, decor }: P & { decor?: ReactNode }) {
       <div className="tb-container" style={{ position: "relative" }}>
         <div className="tb-section__head">
           <Heading eyebrow={t(lang, "offers")} title={v.offers.title} />
+          {slides.length > 1 && (
+            <div className="tb-head-actions" data-rv>
+              <RailArrows onDeep prev={rail.prev} next={rail.next} labels={[t(lang, "prev"), t(lang, "next")]} />
+            </div>
+          )}
         </div>
-        <div className="tb-offers">
-          {slides.map((o, i) => (
-            <Link key={o.id} href={o.href} className="tb-offer" data-rv style={vars({ "--i": i })} {...tilt}>
+        <RailTrack rail={rail} className="tb-offers" label={v.offers.title}>
+          {slides.map((o) => (
+            <Link key={o.id} href={o.href} className="tb-offer" {...tilt}>
               <img src={o.image} alt="" loading="lazy" />
               <div>
                 {o.tag && <span className="tb-badge">{o.tag}</span>}
@@ -734,7 +709,7 @@ export function Offers({ v, lang, decor }: P & { decor?: ReactNode }) {
               )}
             </Link>
           ))}
-        </div>
+        </RailTrack>
       </div>
     </section>
   );

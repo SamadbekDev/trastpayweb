@@ -77,7 +77,9 @@ export default function Footer({ config, gutter = "default", decor }: FooterProp
               ) : null}
               <div className="flex flex-wrap items-center gap-3">
                 {config.social.map((s) => {
-                  const icon = (s.icon ?? "").trim();
+                  // the CMS may store an uploaded image or just a network name («telegram»)
+                  const raw = (s.icon ?? "").trim();
+                  const icon = /[/.]/.test(raw) ? raw : "";
                   return (
                     <Link
                       key={s.id}

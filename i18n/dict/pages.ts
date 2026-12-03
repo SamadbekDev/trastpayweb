@@ -7,6 +7,14 @@ import type { Dict } from "@/i18n/tr";
 export const PAGES_DICT: Dict = {
   // press centre
   "Все": { uz: "Barchasi", en: "All" },
+  "Все новости": { uz: "Barcha yangiliklar", en: "All news" },
+  "Другие новости": { uz: "Boshqa yangiliklar", en: "More news" },
+  "Новость не найдена": { uz: "Yangilik topilmadi", en: "News item not found" },
+  // vacancies / documents (CMS)
+  "Открытые вакансии": { uz: "Bo‘sh ish o‘rinlari", en: "Open vacancies" },
+  "Откликнуться": { uz: "Ariza qoldirish", en: "Apply" },
+  "Скачать анкету банка": { uz: "Bank anketasini yuklab olish", en: "Download the application form" },
+  "Открыть": { uz: "Ochish", en: "Open" },
   "Новости": { uz: "Yangiliklar", en: "News" },
   "Объявления": { uz: "E’lonlar", en: "Announcements" },
   "Тендеры": { uz: "Tenderlar", en: "Tenders" },
@@ -563,6 +571,23 @@ export const PAGES_DICT: Dict = {
   "Телефон *": { uz: "Telefon *", en: "Phone *" },
   "Желаемая позиция и опыт *": { uz: "Istalgan lavozim va tajriba *", en: "Desired position and experience *" },
   "Отправить анкету": { uz: "Anketani yuborish", en: "Send form" },
+  "Отправляем…": { uz: "Yuborilmoqda…", en: "Sending…" },
+  "Вакансия": { uz: "Vakansiya", en: "Vacancy" },
+  "Без конкретной вакансии": { uz: "Aniq vakansiyasiz", en: "No specific vacancy" },
+  "Файл резюме (PDF или DOCX, до 5 МБ)": { uz: "Rezyume fayli (PDF yoki DOCX, 5 MB gacha)", en: "CV file (PDF or DOCX, up to 5 MB)" },
+  "Файл резюме больше 5 МБ": { uz: "Rezyume fayli 5 MB dan katta", en: "The CV file is larger than 5 MB" },
+  "Прикрепите резюме в формате PDF или DOCX": { uz: "Rezyumeni PDF yoki DOCX formatida biriktiring", en: "Attach your CV as PDF or DOCX" },
+  "Резюме можно прикрепить только в PDF или DOCX": { uz: "Rezyumeni faqat PDF yoki DOCX formatida biriktirish mumkin", en: "A CV can only be attached as PDF or DOCX" },
+  "Слишком много отправок. Попробуйте позже.": { uz: "Juda ko‘p yuborildi. Keyinroq urinib ko‘ring.", en: "Too many submissions. Please try again later." },
+  "Не удалось отправить резюме. Попробуйте ещё раз позже.": { uz: "Rezyumeni yuborib bo‘lmadi. Keyinroq qayta urinib ko‘ring.", en: "Could not send the CV. Please try again later." },
+  "Не удалось отправить резюме. Проверьте подключение и попробуйте ещё раз.": {
+    uz: "Rezyumeni yuborib bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.",
+    en: "Could not send the CV. Check your connection and try again.",
+  },
+  "Укажите ФИО": { uz: "F.I.Sh.ni kiriting", en: "Enter your full name" },
+  "Некорректный номер телефона": { uz: "Telefon raqami noto‘g‘ri", en: "Invalid phone number" },
+  "Некорректный e-mail": { uz: "E-mail noto‘g‘ri", en: "Invalid e-mail" },
+  "Расскажите о желаемой позиции и опыте": { uz: "Istalgan lavozim va tajribangiz haqida yozing", en: "Tell us about the desired position and your experience" },
 
   // scoring
   "Возраст": { uz: "Yosh", en: "Age" },

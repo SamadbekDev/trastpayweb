@@ -2,13 +2,14 @@
 
 import { useId, useState } from "react";
 import { ChevronDown, Info } from "lucide-react";
-import { CATALOG_LEAD, CATALOG_TASKS } from "@/data/businessCredits";
+import { usePageSection } from "@/components/content/PageSectionData";
 import { BcIconTile, cx } from "./ui";
 
 /* ───────────── «Какая задача у бизнеса?» tiles ───────────── */
 
 export function CatalogTaskTiles() {
-  const [active, setActive] = useState(CATALOG_TASKS[0].id);
+  const tasks = usePageSection("business").credits.tasks;
+  const [active, setActive] = useState(tasks[0]?.id ?? "");
 
   const pick = (id: string, group: string) => {
     setActive(id);
@@ -19,7 +20,7 @@ export function CatalogTaskTiles() {
 
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-      {CATALOG_TASKS.map((t) => {
+      {tasks.map((t) => {
         const on = t.id === active;
         return (
           <button
@@ -46,6 +47,7 @@ export function CatalogTaskTiles() {
 /* ───────────── Lead form ───────────── */
 
 export function CatalogLeadForm() {
+  const lead = usePageSection("business").credits.lead;
   const [tab, setTab] = useState(0);
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -66,9 +68,9 @@ export function CatalogLeadForm() {
         role="tablist"
         className="grid h-[45px] grid-cols-2 gap-1 rounded-xl bg-[#F3F4F7] p-1"
       >
-        {CATALOG_LEAD.tabs.map((label, i) => (
+        {lead.tabs.map(({ id, text: label }, i) => (
           <button
-            key={label}
+            key={id}
             type="button"
             role="tab"
             aria-selected={tab === i}
@@ -83,17 +85,17 @@ export function CatalogLeadForm() {
         ))}
       </div>
       <label htmlFor={`${id}-company`} className="sr-only">
-        {CATALOG_LEAD.companyPlaceholder}
+        {lead.companyPlaceholder}
       </label>
       <input
         id={`${id}-company`}
         value={company}
         onChange={(e) => setCompany(e.target.value)}
-        placeholder={CATALOG_LEAD.companyPlaceholder}
+        placeholder={lead.companyPlaceholder}
         className="h-[50px] rounded-xl bg-[#F3F4F7] px-4 text-[16px] text-[#0F0F17] outline-none placeholder:text-[#8A92A0] focus:ring-2 focus:ring-[#2966F2]/30"
       />
       <label htmlFor={`${id}-phone`} className="sr-only">
-        {CATALOG_LEAD.phoneLabel}
+        {lead.phoneLabel}
       </label>
       <input
         id={`${id}-phone`}
@@ -101,7 +103,7 @@ export function CatalogLeadForm() {
         inputMode="tel"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
-        placeholder={`${CATALOG_LEAD.phoneLabel}  ${CATALOG_LEAD.phonePlaceholder}`}
+        placeholder={`${lead.phoneLabel}  ${lead.phonePlaceholder}`}
         className="h-[50px] rounded-xl bg-[#F3F4F7] px-4 text-[16px] text-[#0F0F17] outline-none placeholder:text-[#8A92A0] focus:ring-2 focus:ring-[#2966F2]/30"
       />
       <button
@@ -109,9 +111,9 @@ export function CatalogLeadForm() {
         disabled={!ready || sent}
         className="h-[51px] cursor-pointer rounded-xl bg-[#2966F2] text-[16px] font-semibold text-white transition-colors hover:bg-[#1F55D6] disabled:cursor-default disabled:opacity-70"
       >
-        {sent ? "Заявка принята" : CATALOG_LEAD.submit}
+        {sent ? "Заявка принята" : lead.submit}
       </button>
-      <p className="-mt-1 text-[12px] leading-4 text-[#8A92A0]">{CATALOG_LEAD.consent}</p>
+      <p className="-mt-1 text-[12px] leading-4 text-[#8A92A0]">{lead.consent}</p>
     </form>
   );
 }

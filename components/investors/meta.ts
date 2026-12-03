@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { invGroup, invPage } from "@/data/investorsNav";
+import { invGroup, invHref, invPage } from "@/data/investorsNav";
 
 /** `generateMetadata`-free helper for the static routes `app/aktsioneram/<slug>/page.tsx`. */
 export function investorsMetadata(slug: string): Metadata {
@@ -8,5 +8,6 @@ export function investorsMetadata(slug: string): Metadata {
   return {
     title: page.title,
     description: `${page.subtitle} ${invGroup(page.group).title} — Акционерам и инвесторам, ЧАБ «Трастбанк».`,
+    alternates: { canonical: invHref(slug) },
   };
 }

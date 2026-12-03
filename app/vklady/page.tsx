@@ -1,41 +1,19 @@
-"use client";
+import type { Metadata } from "next";
+import { getDepositsPage, getHomePageConfig } from "@/api/pageService";
+import DepositsPage from "@/components/home/pages/DepositsPage";
+import type { DepositsPageConfig } from "@/types/deposits";
+import type { HomePageConfig } from "@/types/pageConfig";
 
-import DepositsHeader from "@/components/deposits/DepositsHeader";
-import DepositsCatalog from "@/components/deposits/DepositsCatalog";
-import Footer from "@/components/layout/Footer";
-import ContentReveal from "@/components/motion/ContentReveal";
-import { SiteBrandingProvider } from "@/components/SiteBranding";
-import useDepositsPageConfig from "@/hooks/useDepositsPageConfig";
-import { TrastbankLoader, TrastbankError } from "@/components/PageStatus";
-import "@/i18n";
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Вклады",
+  description: "Сумовые и валютные вклады ЧАБ «Трастбанк» — ставки, сроки, условия пополнения и онлайн-открытие.",
+  alternates: { canonical: "/vklady" },
+};
 
-export default function DepositsPage() {
-  const { config, loading, refetch } = useDepositsPageConfig();
-
-  if (loading) {
-    return <TrastbankLoader />;
-  }
-
-  if (!config) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-slate-50/50 p-4">
-        <TrastbankError onRetry={refetch} />
-      </div>
-    );
-  }
-
-  return (
-    <SiteBrandingProvider
-      logo={config.header?.logo}
-      logoText={config.header?.logoText}
-    >
-      <ContentReveal className="flex min-h-screen flex-col bg-[#FAFAFA]">
-        <DepositsHeader config={config.header} />
-        <main className="flex-grow">
-          <DepositsCatalog config={config} />
-        </main>
-        <Footer config={config.footer} />
-      </ContentReveal>
-    </SiteBrandingProvider>
-  );
+export default async function Page() {
+  const [homeRes, depositsRes] = await Promise.allSettled([getHomePageConfig(), getDepositsPage()]);
+  const initialConfig: HomePageConfig | null = homeRes.status === "fulfilled" ? homeRes.value : null;
+  const initialDeposits: DepositsPageConfig | null = depositsRes.status === "fulfilled" ? depositsRes.value : null;
+  return <DepositsPage initialConfig={initialConfig} initialDeposits={initialDeposits} />;
 }

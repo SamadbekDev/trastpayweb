@@ -15,15 +15,8 @@ export interface DepositProduct {
   title: I18nText;
   description: I18nText;
   rate: I18nText;
-  rateLabel: I18nText;
   amount: I18nText;
-  amountLabel: I18nText;
   term: I18nText;
-  termLabel: I18nText;
-  primaryCta: I18nText;
-  primaryHref?: string;
-  secondaryCta: I18nText;
-  secondaryHref?: string;
   image: string;
   /** Optional CMS-provided detail payload for /vklady/[id] */
   details?: DepositCmsDetails;
@@ -37,7 +30,7 @@ export interface DepositGroup {
 }
 
 export interface DepositsPageConfig {
-  header: {
+  header?: {
     logo?: string;
     logoText?: string;
     navItems: NavItem[];
@@ -47,10 +40,9 @@ export interface DepositsPageConfig {
     loginHref?: string;
   };
   title: I18nText;
-  tabs: DepositTab[];
   groups: DepositGroup[];
   products: DepositProduct[];
-  footer: FooterConfig;
+  footer?: FooterConfig;
 }
 
 export interface DepositBreadcrumb {
@@ -72,7 +64,6 @@ export interface DepositBenefitCard {
   extra?: I18nText;
   extraHref?: string;
   image?: string;
-  variant: "blue" | "white";
 }
 
 export interface DepositStep {
@@ -80,7 +71,7 @@ export interface DepositStep {
   number: string;
   title: I18nText;
   description: I18nText;
-  linkText: I18nText;
+  linkText?: I18nText;
   href?: string;
 }
 
@@ -122,24 +113,25 @@ export interface DepositOffice {
   address: I18nText;
   hours: I18nText;
   city?: I18nText;
+  /** Without coordinates the location is listed in the directory but not put on the map. */
   lat?: number;
   lng?: number;
   type?: "office" | "atm";
+  phone?: string;
+  helpline?: string;
+  inn?: string;
 }
 
 export interface OfficesMapConfig {
-  officesTitle: I18nText;
-  city: I18nText;
-  defaultCity?: I18nText;
+  city?: I18nText;
   offices: DepositOffice[];
   atms: DepositOffice[];
   locations?: DepositOffice[];
-  mapEmbedUrl: string;
 }
 
 export interface OfficesPageConfig extends OfficesMapConfig {
-  header: DepositsPageConfig["header"];
-  footer: FooterConfig;
+  header?: DepositsPageConfig["header"];
+  footer?: FooterConfig;
 }
 
 export interface DepositFaqItem {
@@ -167,7 +159,6 @@ export interface DepositDetailPageConfig {
   stepsSubtitle?: I18nText;
   stepsCta?: I18nText;
   stepsCtaHref?: string;
-  stepsBannerImage?: string;
   steps: DepositStep[];
   infoTitle?: I18nText;
   infoImage?: string;
@@ -180,28 +171,19 @@ export interface DepositDetailPageConfig {
   calculatorTitle: I18nText;
   calculatorRate: number;
   calculatorRateCaption: I18nText;
-  calculatorImage: string;
-  calculatorChannels: { id: "online" | "office"; label: I18nText }[];
   calculatorTerms: DepositCalculatorTerm[];
   calculatorMin: number;
   calculatorMax: number;
   calculatorDefault: number;
   calculatorCurrency: "UZS" | "USD";
   suggested: DepositSuggestedProduct[];
-  conditionsTitle: I18nText;
-  conditions: DepositConditionRow[];
   documentsTitle: I18nText;
   documents: DepositDocument[];
-  documentLinks: { id: string; label: I18nText; href: string }[];
-  officesTitle: I18nText;
-  city: I18nText;
   offices: DepositOffice[];
   atms: DepositOffice[];
-  mapEmbedUrl: string;
   offers: OffersConfig;
   faqTitle: I18nText;
   faq: DepositFaqItem[];
-  faqMoreText: I18nText;
   footer: FooterConfig;
 }
 
@@ -211,5 +193,4 @@ export type DepositCmsDetails = Omit<
   | "breadcrumbs"
   | "offers"
   | "footer"
-  | "calculatorChannels"
 >;

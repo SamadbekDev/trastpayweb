@@ -1,5 +1,6 @@
-import Image from "@/components/ui/SkeletonImage";
-import { BcButton, BcContainer, cx } from "./ui";
+/* eslint-disable @next/next/no-img-element -- local artwork, same as the rest of the home design (unoptimized) */
+import Link from "next/link";
+import { Icon, PageHero, type Crumb } from "@/components/home/page/kit";
 
 export type BcHeroTone = "blue" | "sand" | "green" | "cream" | "navy";
 
@@ -12,164 +13,57 @@ export interface BcHeroProps {
   stats: readonly { value: string; label: string }[];
   image: string;
   imageAlt?: string;
-  /** Panel colour of the page type (Figma: blue / sand / green / cream / navy). */
+  /** kept for the page data; every page now uses the deep Trastpay-blue hero of the main page */
   tone?: BcHeroTone;
-  /** `catalog` — 606px panel with the 52px title; `page` — 494px panel with the 46px title. */
+  /** `catalog` — «Кредиты для бизнеса»; `page` — one program */
   size?: "catalog" | "page";
   imageClassName?: string;
 }
 
-const TONES: Record<
-  BcHeroTone,
-  { panel: string; tag: string; title: string; text: string; stat: string; label: string }
-> = {
-  blue: {
-    panel: "bg-[#EEF2F8]",
-    tag: "bg-white text-[#123B78]",
-    title: "text-[#0F0F17]",
-    text: "text-[#374151]",
-    stat: "text-[#123B78]",
-    label: "text-[#6B7280]",
-  },
-  sand: {
-    panel: "bg-[#F1EEE8]",
-    tag: "bg-white text-[#123B78]",
-    title: "text-[#0F0F17]",
-    text: "text-[#374151]",
-    stat: "text-[#123B78]",
-    label: "text-[#6B7280]",
-  },
-  green: {
-    panel: "bg-[#E4F3EE]",
-    tag: "bg-white text-[#0F7B5F]",
-    title: "text-[#0F0F17]",
-    text: "text-[#374151]",
-    stat: "text-[#0F7B5F]",
-    label: "text-[#6B7280]",
-  },
-  cream: {
-    panel: "bg-[#F4EEE4]",
-    tag: "bg-white text-[#9A6B1F]",
-    title: "text-[#0F0F17]",
-    text: "text-[#374151]",
-    stat: "text-[#9A6B1F]",
-    label: "text-[#6B7280]",
-  },
-  navy: {
-    panel: "bg-[linear-gradient(100deg,#123B77_0%,#0D2F57_100%)]",
-    tag: "bg-white/15 text-white",
-    title: "text-white",
-    text: "text-white/80",
-    stat: "text-white",
-    label: "text-white/60",
-  },
-};
+const CRUMBS: Crumb[] = [
+  { label: "Главная", href: "/" },
+  { label: "Корпоративным клиентам", href: "/biznes" },
+];
 
 /**
- * Hero panel (Figma: 1280×606 / 1280×494, radius 32, padding 64). The artwork is flush with the
- * right edge of the panel; on small screens it drops below the text.
+ * Hero of «Кредиты для бизнеса» in the main page's design (components/home PageHero): crumbs, tag, the two-tone title,
+ * text and buttons on the left; the artwork with the key figures in a glass card on the right.
+ * Rendered inside a PageRoot (app/biznes/kredity).
  */
-export default function BcHero({
-  tag,
-  title,
-  text,
-  primary,
-  secondary,
-  stats,
-  image,
-  imageAlt = "",
-  tone = "blue",
-  size = "page",
-  imageClassName,
-}: BcHeroProps) {
-  const catalog = size === "catalog";
-  const c = TONES[tone];
+export default function BcHero({ tag, title, text, primary, secondary, stats, image, imageAlt = "", size = "page" }: BcHeroProps) {
+  const plain = title.replace(/\s*\n\s*/g, " ");
   return (
-    <section className="pt-4 lg:pt-8">
-      <BcContainer>
-        <div
-          className={cx(
-            "relative overflow-hidden rounded-[24px] lg:rounded-[32px]",
-            c.panel,
-            catalog ? "lg:min-h-[606px]" : "lg:min-h-[494px]"
-          )}
-        >
-          <div
-            className={cx(
-              "relative z-10 flex flex-col items-start px-5 pb-6 pt-8 lg:px-0 lg:pl-16",
-              "lg:w-[720px]",
-              catalog ? "lg:pb-16 lg:pt-16" : "lg:pb-14 lg:pt-14"
-            )}
-          >
-            <span
-              className={cx(
-                "inline-flex h-[33px] items-center rounded-full px-3.5 text-[14px] font-medium leading-5",
-                c.tag
-              )}
-            >
-              {tag}
-            </span>
-            <h1
-              className={cx(
-                "mt-6 whitespace-pre-line font-bold",
-                c.title,
-                catalog
-                  ? "text-[36px] leading-[40px] lg:text-[52px] lg:leading-[57px]"
-                  : "text-[32px] leading-[36px] lg:text-[46px] lg:leading-[53px]"
-              )}
-            >
-              {title}
-            </h1>
-            <p
-              className={cx(
-                "mt-4 text-[16px] leading-6 lg:text-[18px] lg:leading-[27px]",
-                c.text,
-                catalog ? "lg:mt-[17px]" : "lg:mt-[15px]"
-              )}
-            >
-              {text}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3 lg:mt-[19px]">
-              <BcButton href={primary.href}>{primary.label}</BcButton>
-              {secondary ? (
-                <BcButton href={secondary.href} variant="white">
-                  {secondary.label}
-                </BcButton>
-              ) : null}
-            </div>
-            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 lg:mt-8">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col">
-                  <dt className={cx("order-2 text-[13px] leading-4", c.label)}>{s.label}</dt>
-                  <dd className={cx("order-1 text-[24px] font-bold leading-7", c.stat)}>
-                    {s.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div
-            className={cx(
-              "relative mx-5 mb-5 h-[260px] overflow-hidden rounded-2xl sm:h-[340px] lg:absolute lg:right-0 lg:mx-0 lg:mb-0 lg:rounded-none",
-              catalog
-                ? "lg:top-16 lg:h-[482px] lg:w-[560px]"
-                : "lg:top-[18px] lg:h-[460px] lg:w-[520px]",
-              imageClassName
-            )}
-          >
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 1024px) 100vw, 560px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </BcContainer>
-    </section>
+    <PageHero
+      crumbs={[...CRUMBS, ...(size === "page" ? [{ label: "Кредиты для бизнеса", href: "/biznes/kredity" }] : []), { label: plain }]}
+      eyebrow={tag}
+      title={plain}
+      lead={text}
+      cta={
+        <>
+          <Link href={primary.href} className="tb-btn tb-btn--sun">
+            {primary.label}
+            <Icon name="arrow" className="tb-arrow" />
+          </Link>
+          {secondary ? (
+            <Link href={secondary.href} className="tb-btn tb-btn--ghost">
+              {secondary.label}
+            </Link>
+          ) : null}
+        </>
+      }
+      aside={
+        <aside className="tf-links pg-hero-media">
+          <img src={image} alt={imageAlt} />
+          <dl className="pg-facts pg-facts--3">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="tb-num">{s.value}</dt>
+                <dd>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      }
+    />
   );
 }

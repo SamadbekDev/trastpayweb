@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CalculatorConfig, Language } from "@/types/pageConfig";
+import type { CalcModeId, CalculatorConfig, CalculatorMode, Language } from "@/types/pageConfig";
 import type { CreditProduct } from "@/types/credits";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getCreditsPage, getDepositsPage } from "@/api/pageService";
 
 /**
- * State and maths of the home-page calculator — the same rules as components/LoanCalculator
- * (deposit / credit / auto / mortgage tabs, toggles, annuity payment, «Вам также подойдёт»),
- * so the home page shows the same numbers as the calculator elsewhere on the site.
+ * State and maths of the home-page calculator. Rates, ranges and discounts of the four tabs
+ * (deposit / credit / auto / mortgage) come from the CMS («Калькулятор»); captions are static.
  */
-type Mode = "deposit" | "credit" | "auto" | "mortgage" | null;
+type Mode = CalcModeId | null;
+
+const MODE_ORDER: CalcModeId[] = ["deposit", "credit", "auto", "mortgage"];
 
 export type Suggested = {
   id: string;
@@ -24,14 +25,6 @@ export type Suggested = {
 };
 
 const pick = (lang: Language, ru: string, uz: string, en: string) => (lang === "uz" ? uz : lang === "en" ? en : ru);
-
-function modeOf(tabId: string): Mode {
-  if (tabId === "loan" || tabId === "deposits" || tabId === "deposit") return "deposit";
-  if (tabId === "auto") return "auto";
-  if (tabId === "mortgage" || tabId === "ipoteka") return "mortgage";
-  if (["credit", "credits", "loan-credit", "consumer"].includes(tabId)) return "credit";
-  return null;
-}
 
 function matchesCreditTab(p: CreditProduct, mode: Mode) {
   if (mode === "auto") return p.template === "auto" || p.groupId === "auto";
@@ -51,22 +44,27 @@ export function termText(months: number, lang: Language) {
   return pick(lang, `${months} мес.`, `${months} oy`, `${months} mo.`);
 }
 
-export function useCalcModel(config: CalculatorConfig | undefined, lang: Language) {
-  const tabs = useMemo(() => config?.tabs || [], [config?.tabs]);
-  const [activeTab, setActiveTab] = useState(tabs[0]?.id || "");
-  const mode = modeOf(activeTab);
-  const deposit = mode === "deposit";
+function tabLabel(id: CalcModeId, lang: Language) {
+  if (id === "deposit") return pick(lang, "Вклады", "Omonatlar", "Deposits");
+  if (id === "credit") return pick(lang, "Кредиты", "Kreditlar", "Loans");
+  if (id === "auto") return pick(lang, "Автокредит", "Avtokredit", "Car loan");
+  return pick(lang, "Ипотека", "Ipoteka", "Mortgage");
+}
 
-  const [amount, setAmount] = useState(config?.amountDefault || 5_000_000);
-  const [months, setMonths] = useState(config?.termDefaultMonths || 60);
-  const [toggles, setToggles] = useState<Record<string, boolean>>(() => {
-    const init: Record<string, boolean> = {};
-    config?.toggles?.forEach((x) => (init[x.id] = !!x.defaultOn));
-    return init;
-  });
-  const [selectId, setSelectId] = useState(
-    () => config?.toggles?.find((x) => x.defaultOn)?.id || config?.toggles?.[0]?.id || ""
+export function useCalcModel(config: CalculatorConfig | undefined, lang: Language) {
+  const modes = useMemo(
+    () => MODE_ORDER.filter((id) => config?.[id] && config[id]?.enabled !== false),
+    [config]
   );
+  const [activeTab, setActiveTab] = useState<string>(modes[0] || "");
+  const mode: Mode = (modes as string[]).includes(activeTab) ? (activeTab as CalcModeId) : (modes[0] ?? null);
+  const deposit = mode === "deposit";
+  const cfg: CalculatorMode | undefined = mode ? config?.[mode] : undefined;
+
+  const [amount, setAmount] = useState(cfg?.amountDefault || 5_000_000);
+  const [months, setMonths] = useState(cfg?.termDefaultMonths || 12);
+  const [salary, setSalary] = useState(false);
+  const [pensioner, setPensioner] = useState(false);
   const [topUp, setTopUp] = useState(true);
   const [partial, setPartial] = useState(false);
 
@@ -121,7 +119,7 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
               amount: L(p.amount),
               term: L(p.term),
               badge: badge(i),
-              href: p.primaryHref && p.primaryHref !== "#" ? p.primaryHref : `/vklady/${p.id}`,
+              href: `/vklady/${p.id}`,
             }))
           );
         })
@@ -153,82 +151,63 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
 
   // defaults per tab
   useEffect(() => {
-    if (!config) return;
-    if (deposit) {
-      setAmount(100_000_000);
-      setMonths(3);
-    } else if (mode === "auto") {
-      setAmount(150_000_000);
-      setMonths(36);
-    } else if (mode === "mortgage") {
-      setAmount(300_000_000);
-      setMonths(120);
-    } else {
-      setAmount(config.amountDefault || 5_000_000);
-      setMonths(config.termDefaultMonths || 60);
-    }
-  }, [activeTab, mode, deposit, config]);
+    if (!cfg) return;
+    setAmount(cfg.amountDefault);
+    setMonths(cfg.termDefaultMonths);
+  }, [cfg]);
 
+  /** annual rate as a fraction: base ± the options of the tab */
   const rate = useMemo(() => {
-    let v = config?.baseRate ?? 0.22;
+    if (!cfg) return 0;
+    let v = cfg.baseRate;
     if (deposit) {
-      v = 0.188;
-      if (topUp) v += 0.002;
-      if (partial) v -= 0.003;
-      return v;
-    }
-    if (mode === "auto") v = 0.24;
-    if (mode === "mortgage") v = 0.18;
-    if (config?.togglesAsSelect) {
-      const sel = config.toggles?.find((x) => x.id === selectId);
-      if (sel?.rate != null) v = sel.rate;
-      else if (selectId === "insurance") v += 0.01;
+      if (topUp) v += cfg.topUpBonus ?? 0;
+      if (partial) v -= cfg.partialPenalty ?? 0;
     } else {
-      if (toggles.salary) v -= 0.02;
-      if (toggles.pensioner) v -= 0.01;
+      if (salary) v -= cfg.salaryDiscount ?? 0;
+      if (pensioner) v -= cfg.pensionerDiscount ?? 0;
     }
-    return v;
-  }, [config, deposit, mode, partial, selectId, toggles, topUp]);
+    return Math.max(0, v) / 100;
+  }, [cfg, deposit, partial, pensioner, salary, topUp]);
 
+  /** deposit: amount at maturity (simple interest); loans: monthly annuity payment */
   const result = useMemo(() => {
-    if (deposit) {
-      let r = amount * (1 + rate * (months / 12));
-      if (topUp) r *= 1.002;
-      if (partial) r *= 0.997;
-      return r;
-    }
+    if (deposit) return amount * (1 + rate * (months / 12));
+    if (months <= 0) return 0;
     const r = rate / 12;
     if (r === 0) return amount / months;
     return (amount * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-  }, [amount, deposit, months, partial, rate, topUp]);
+  }, [amount, deposit, months, rate]);
 
   const L = (x: Parameters<typeof getLocalizedText>[0]) => getLocalizedText(x, lang);
 
   const range = {
-    amountMin: deposit ? 1_000_000 : mode === "mortgage" ? 50_000_000 : mode === "auto" ? 10_000_000 : config?.amountMin || 1_000_000,
-    amountMax: deposit ? 5_000_000_000 : mode === "mortgage" ? 5_000_000_000 : mode === "auto" ? 1_000_000_000 : config?.amountMax || 50_000_000,
-    termMin: deposit ? 3 : mode === "mortgage" || mode === "auto" ? 12 : config?.termMinMonths || 6,
-    termMax: deposit ? 24 : mode === "mortgage" ? 240 : mode === "auto" ? 60 : config?.termMaxMonths || 60,
+    amountMin: cfg?.amountMin ?? 1_000_000,
+    amountMax: cfg?.amountMax ?? 50_000_000,
+    termMin: cfg?.termMinMonths ?? 3,
+    termMax: cfg?.termMaxMonths ?? 60,
   };
 
   const labels = {
-    result: deposit ? pick(lang, "Сумма в конце срока", "Muddat oxiridagi summa", "Amount at maturity") : L(config?.resultLabel),
+    result: deposit
+      ? pick(lang, "Сумма в конце срока", "Muddat oxiridagi summa", "Amount at maturity")
+      : pick(lang, "Ежемесячный платёж", "Oylik to‘lov", "Monthly payment"),
     amount: deposit
       ? pick(lang, "Какую сумму хотите вложить?", "Qancha summa kiritmoqchisiz?", "How much do you want to invest?")
-      : L(config?.amountLabel),
+      : pick(lang, "Какую сумму хотите получить?", "Qancha summa olmoqchisiz?", "How much do you need?"),
     term: deposit
       ? pick(lang, "На какой срок хотите открыть вклад?", "Qancha muddatga ochmoqchisiz?", "For what term do you want to open a deposit?")
-      : L(config?.termLabel),
-    primary: deposit ? pick(lang, "Открыть вклад", "Omonat ochish", "Open deposit") : L(config?.primaryCta),
-    secondary: L(config?.secondaryCta),
+      : pick(lang, "На какой срок?", "Qancha muddatga?", "For what term?"),
+    primary: deposit
+      ? pick(lang, "Открыть вклад", "Omonat ochish", "Open deposit")
+      : pick(lang, "Оформить кредит", "Kredit rasmiylashtirish", "Apply for a loan"),
     disclaimer: L(config?.disclaimer),
-    note: L(config?.resultNote),
     amountStat: deposit
       ? pick(lang, "Сумма вклада", "Omonat summasi", "Deposit amount")
       : pick(lang, "Сумма кредита", "Kredit summasi", "Loan amount"),
     togglesTitle: deposit
       ? pick(lang, "Параметры вклада", "Omonat parametrlari", "Deposit parameters")
-      : L(config?.togglesLabel) || pick(lang, "Снизить ставку", "Stavkani pasaytirish", "Lower the rate"),
+      : pick(lang, "Снизить ставку", "Stavkani pasaytirish", "Lower the rate"),
     topUp: pick(lang, "Пополнение вклада", "Omonatni to‘ldirish", "Deposit top-up"),
     partial: pick(lang, "Частичное снятие", "Qisman yechib olish", "Partial withdrawal"),
     ratePill: deposit
@@ -248,30 +227,30 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
 
   const switches = deposit
     ? [
-        { id: "topUp", label: labels.topUp, on: topUp, set: setTopUp },
-        { id: "partial", label: labels.partial, on: partial, set: setPartial },
+        { id: "topUp", label: labels.topUp, on: topUp, set: setTopUp, shown: !!cfg?.topUpBonus },
+        { id: "partial", label: labels.partial, on: partial, set: setPartial, shown: !!cfg?.partialPenalty },
       ]
-    : config?.togglesAsSelect
-      ? []
-      : (config?.toggles || []).map((x) => ({
-          id: x.id,
-          label: L(x.label),
-          on: !!toggles[x.id],
-          set: (v: boolean) => setToggles((p) => ({ ...p, [x.id]: v })),
-        }));
-
-  const select = config?.togglesAsSelect
-    ? {
-        value: selectId,
-        set: setSelectId,
-        options: (config.toggles || []).map((x) => ({ id: x.id, label: L(x.label) })),
-      }
-    : null;
+    : [
+        {
+          id: "salary",
+          label: pick(lang, "Получаю зарплату в Трастбанке", "Ish haqini Trastbankda olaman", "I get my salary at Trastbank"),
+          on: salary,
+          set: setSalary,
+          shown: !!cfg?.salaryDiscount,
+        },
+        {
+          id: "pensioner",
+          label: pick(lang, "Неработающий пенсионер", "Ishlamaydigan pensioner", "Non-working pensioner"),
+          on: pensioner,
+          set: setPensioner,
+          shown: !!cfg?.pensionerDiscount,
+        },
+      ];
 
   return {
     sectionRef,
-    tabs: tabs.map((x) => ({ id: x.id, label: L(x.label) })),
-    activeTab,
+    tabs: modes.map((id) => ({ id, label: tabLabel(id, lang) })),
+    activeTab: mode ?? "",
     setActiveTab,
     amount,
     setAmount,
@@ -281,8 +260,7 @@ export function useCalcModel(config: CalculatorConfig | undefined, lang: Languag
     result,
     range,
     labels,
-    switches,
-    select,
+    switches: switches.filter((x) => x.shown),
     catalogHref: mode === "deposit" ? "/vklady" : mode ? "/kredity" : "#",
     suggested: suggestedRaw,
   };

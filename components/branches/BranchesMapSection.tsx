@@ -19,9 +19,11 @@ const BranchesLeafletMap = dynamic(() => import("./BranchesLeafletMap"), {
 
 interface BranchesMapSectionProps {
   config: OfficesMapConfig;
+  /** only the map box (no own section / heading) — for pages that put it into their own section */
+  bare?: boolean;
 }
 
-export default function BranchesMapSection({ config }: BranchesMapSectionProps) {
+export default function BranchesMapSection({ config, bare }: BranchesMapSectionProps) {
   const { i18n } = useTranslation();
   const lang = (i18n.language?.split("-")[0].toLowerCase() as Language) || "ru";
   const [tab, setTab] = useState<"offices" | "atms">("offices");
@@ -71,10 +73,7 @@ export default function BranchesMapSection({ config }: BranchesMapSectionProps) 
   }, [items, activeId]);
 
   const active = items.find((i) => i.id === activeId) || items[0];
-  const rawCityLabel = getLocalizedText(
-    config.defaultCity || config.city,
-    lang,
-  ).trim();
+  const rawCityLabel = getLocalizedText(config.city, lang).trim();
   const cityLabel =
     cityFilter === "all"
       ? usableCityLabel(rawCityLabel) ||
@@ -86,13 +85,7 @@ export default function BranchesMapSection({ config }: BranchesMapSectionProps) 
           : "Город Ташкент")
       : cityFilter;
 
-  return (
-    <section id="offices" className="w-full bg-[#FAFAFA] px-4 py-9 lg:px-[120px]">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <h2 className="mb-5 text-[28px] font-bold leading-[36px] text-[#0F172A] lg:mb-6 lg:text-[36px] lg:leading-[44px]">
-          {getLocalizedText(config.officesTitle, lang)}
-        </h2>
-
+  const box = (
         <div className="relative flex min-h-[480px] overflow-visible rounded-[22px] border border-[#E7EAF0] bg-white shadow-[0px_9px_28px_rgba(26,38,64,0.06)] sm:min-h-[560px] lg:min-h-[665px]">
           <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-[22px] border-r border-[#E7EAF0] p-[18px] lg:w-[351px] lg:shrink-0 lg:rounded-none lg:rounded-l-[22px]">
             <div className="mb-3.5 flex items-center gap-2 lg:hidden">
@@ -194,6 +187,20 @@ export default function BranchesMapSection({ config }: BranchesMapSectionProps) 
             </div>
           </div>
         </div>
+  );
+
+  if (bare) return box;
+  return (
+    <section id="offices" className="w-full bg-[#FAFAFA] px-4 py-9 lg:px-[120px]">
+      <div className="mx-auto w-full max-w-[1200px]">
+        <h2 className="mb-5 text-[28px] font-bold leading-[36px] text-[#0F172A] lg:mb-6 lg:text-[36px] lg:leading-[44px]">
+          {lang === "uz"
+            ? "Ofislar va bankomatlar"
+            : lang === "en"
+              ? "Offices and ATMs"
+              : "Офисы и банкоматы"}
+        </h2>
+        {box}
       </div>
     </section>
   );

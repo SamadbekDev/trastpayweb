@@ -1,14 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "@/components/ui/SkeletonImage";
 import { Check } from "lucide-react";
-import {
-  BC_APP_BANNER,
-  CATALOG_GROUPS,
-  CATALOG_LEAD,
-  CATALOG_POPULAR,
-  CATALOG_SIDE_CARDS,
-  CATALOG_TRANSPORT,
-} from "@/data/businessCredits";
+import { usePageSection } from "@/components/content/PageSectionData";
 import { CatalogLeadForm } from "./BcInteractive";
 import {
   BcButton,
@@ -25,15 +20,16 @@ import {
 /* ───────────── Popular credits (2 + 3 cards with artwork) ───────────── */
 
 export function CatalogPopular() {
+  const bc = usePageSection("business").credits;
   return (
     <BcSection className="lg:!pt-16">
       <BcH2>Популярные кредиты для бизнеса</BcH2>
       <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:mt-[30px] lg:grid-cols-6 lg:gap-y-8">
-        {CATALOG_POPULAR.map((c, i) => {
+        {bc.popular.map((c, i) => {
           const wide = i < 2;
           return (
             <article
-              key={c.title}
+              key={c.id}
               className={cx(
                 "flex flex-col overflow-hidden rounded-3xl bg-[#EEF2F8]",
                 wide ? "lg:col-span-3" : "lg:col-span-2",
@@ -82,12 +78,13 @@ export function CatalogPopular() {
 /* ───────────── All credits by task ───────────── */
 
 export function CatalogGroups() {
+  const bc = usePageSection("business").credits;
   return (
     <BcSection id="programs">
       <BcH2>Все кредиты по задачам</BcH2>
       <BcLead>Выберите группу — внутри собраны программы с ключевыми условиями.</BcLead>
       <div className="mt-8 flex flex-col gap-8">
-        {CATALOG_GROUPS.map((g) => (
+        {bc.groups.map((g) => (
           <div key={g.id} id={`group-${g.id}`} className="scroll-mt-24">
             <div className="flex items-center gap-3.5">
               <BcIconTile icon={g.icon} size={40} tone="soft" />
@@ -103,7 +100,7 @@ export function CatalogGroups() {
                 const lastRow = total % 3 === 2 && i >= total - 2;
                 return (
                   <article
-                    key={p.title}
+                    key={p.id}
                     className={cx(
                       "flex flex-col rounded-[20px] border border-[#E7EAF0] bg-white p-6",
                       "w-full md:w-[calc((100%-16px)/2)]",
@@ -117,7 +114,7 @@ export function CatalogGroups() {
                     </h4>
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {p.chips.map((c) => (
-                        <BcChip key={c}>{c}</BcChip>
+                        <BcChip key={c.id}>{c.text}</BcChip>
                       ))}
                     </div>
                     <BcMoreLink href={p.href} className="mt-3" />
@@ -135,7 +132,8 @@ export function CatalogGroups() {
 /* ───────────── Transport banner + factoring / refinancing ───────────── */
 
 export function CatalogHighlights() {
-  const t = CATALOG_TRANSPORT;
+  const bc = usePageSection("business").credits;
+  const t = bc.transport;
   return (
     <BcSection id="group-transport">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[668px_minmax(0,1fr)]">
@@ -147,7 +145,7 @@ export function CatalogHighlights() {
           <p className="mt-5 max-w-[560px] text-[16px] leading-[26px] text-white/75">{t.text}</p>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {t.stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-white/10 px-4 py-[17px]">
+              <div key={s.id} className="rounded-2xl bg-white/10 px-4 py-[17px]">
                 <div className="text-[22px] font-bold leading-7 lg:text-[24px]">{s.value}</div>
                 <div className="mt-0.5 text-[13px] leading-4 text-white/60">{s.label}</div>
               </div>
@@ -159,9 +157,9 @@ export function CatalogHighlights() {
         </article>
 
         <div className="flex flex-col gap-6">
-          {CATALOG_SIDE_CARDS.map((c) => (
+          {bc.sideCards.map((c) => (
             <article
-              key={c.title}
+              key={c.id}
               className="flex flex-1 flex-col rounded-[32px] bg-[#F3F4F7] px-6 pb-5 pt-6 lg:px-8 lg:pb-4 lg:pt-8"
             >
               <Link href={c.href} className="flex items-center gap-3.5">
@@ -174,11 +172,11 @@ export function CatalogHighlights() {
               <div className="mt-[15px] flex flex-wrap gap-2">
                 {c.chips.map((chip) => (
                   <span
-                    key={chip}
+                    key={chip.id}
                     className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-4 text-[14px] leading-5 text-[#374151]"
                   >
                     <Check size={14} strokeWidth={2.25} />
-                    {chip}
+                    {chip.text}
                   </span>
                 ))}
               </div>
@@ -193,15 +191,16 @@ export function CatalogHighlights() {
 /* ───────────── Lead block ───────────── */
 
 export function CatalogLead() {
+  const bc = usePageSection("business").credits;
   return (
     <BcSection id="lead">
       <div className="grid grid-cols-1 items-center gap-8 rounded-[32px] bg-[#EEF2F8] px-5 py-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-10 lg:px-14 lg:py-12">
         <div>
           <h2 className="max-w-[560px] text-[30px] font-bold leading-[36px] text-[#0F0F17] lg:text-[40px] lg:leading-[41px]">
-            {CATALOG_LEAD.title}
+            {bc.lead.title}
           </h2>
           <p className="mt-3 max-w-[640px] text-[16px] leading-6 text-[#6B7280] lg:text-[18px] lg:leading-[26px]">
-            {CATALOG_LEAD.text}
+            {bc.lead.text}
           </p>
         </div>
         <CatalogLeadForm />
@@ -213,7 +212,8 @@ export function CatalogLead() {
 /* ───────────── Trastbank Business app banner ───────────── */
 
 export function BcAppBanner() {
-  const b = BC_APP_BANNER;
+  const bc = usePageSection("business").credits;
+  const b = bc.appBanner;
   return (
     <section className="bg-white pb-[58px] pt-10">
       <BcContainer className="lg:!px-[120px]">

@@ -10,7 +10,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import type { BcIcon } from "@/data/businessCredits";
+import type { BcIcon } from "@/types/pages";
 
 /**
  * Building blocks of the «Кредиты для бизнеса» pages (Figma «Юр продукты — новые типы страниц»).

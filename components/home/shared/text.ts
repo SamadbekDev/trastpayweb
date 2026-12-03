@@ -16,6 +16,13 @@ const T = {
   converter: { ru: "Конвертер", uz: "Konverter", en: "Converter" },
   currency: { ru: "Валюта", uz: "Valyuta", en: "Currency" },
   rateUzs: { ru: "Курс, сум", uz: "Kurs, so‘m", en: "Rate, UZS" },
+  buy: { ru: "Покупка", uz: "Sotib olish", en: "Buy" },
+  sell: { ru: "Продажа", uz: "Sotish", en: "Sell" },
+  cbu: { ru: "Курс ЦБ", uz: "MB kursi", en: "CBU rate" },
+  updated: { ru: "Обновлено", uz: "Yangilangan", en: "Updated" },
+  haveLabel: { ru: "У меня есть", uz: "Menda bor", en: "I have" },
+  wantLabel: { ru: "Хочу получить", uz: "Olmoqchiman", en: "I want" },
+  allRates: { ru: "Все курсы", uz: "Barcha kurslar", en: "All rates" },
   calculator: { ru: "Калькулятор", uz: "Kalkulyator", en: "Calculator" },
   calcTitleA: { ru: "Рассчитайте", uz: "O‘z foydangizni", en: "Calculate" },
   calcTitleB: { ru: "свою выгоду", uz: "hisoblang", en: "your benefit" },
@@ -32,7 +39,6 @@ const T = {
   alsoFits: { ru: "Вам также подойдёт", uz: "Sizga ham mos keladi", en: "Also suitable for you" },
   // trust facts (data/aboutSection.ts → ABOUT_OVERVIEW.stats)
   founded: { ru: "год основания", uz: "tashkil etilgan yil", en: "year founded" },
-  ratingSp: { ru: "рейтинг S&P, прогноз «Стабильный»", uz: "S&P reytingi, «Barqaror» prognoz", en: "S&P rating, «Stable» outlook" },
   offices: { ru: "офисов и центров банковских услуг", uz: "ofis va bank xizmatlari markazi", en: "offices and banking centres" },
   scanQr: { ru: "Наведите камеру телефона, чтобы скачать", uz: "Yuklab olish uchun telefon kamerasini qarating", en: "Point your phone camera to download" },
   download: { ru: "Скачать приложение", uz: "Ilovani yuklab olish", en: "Download the app" },
@@ -44,13 +50,17 @@ export function t(lang: Language, key: TextKey): string {
   return T[key][lang] ?? T[key].ru;
 }
 
-/** Trust facts shown in the heroes (same numbers as the «О банке» overview). */
-export function trustFacts(lang: Language) {
-  return [
+/**
+ * Trust facts of the heroes: the founding year is fixed; the rating and the number of offices come from the CMS
+ * (hero.ratingValue / ratingLabel, «Офисы и банкоматы»). Facts without data are skipped.
+ */
+export function trustFacts(lang: Language, cms: { ratingValue: string; ratingLabel: string; officeCount: number }) {
+  const facts: { value: string; count?: number; label: string }[] = [
     { value: "1994", count: 1994, label: t(lang, "founded") },
-    { value: "B+/B", label: t(lang, "ratingSp") },
-    { value: "19", count: 19, label: t(lang, "offices") },
   ];
+  if (cms.ratingValue) facts.push({ value: cms.ratingValue, label: cms.ratingLabel });
+  if (cms.officeCount > 0) facts.push({ value: String(cms.officeCount), count: cms.officeCount, label: t(lang, "offices") });
+  return facts;
 }
 
 const MONTHS: Record<Language, string[]> = {

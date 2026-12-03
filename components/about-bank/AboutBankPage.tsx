@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CHARTER_DOCS, LEGAL_DOCS } from "@/data/aboutBankContent";
+import type { HomePageConfig } from "@/types/pageConfig";
 import AboutBankLayout from "./AboutBankLayout";
 import AnticorruptionPage from "./pages/AnticorruptionPage";
 import AuditPage from "./pages/AuditPage";
@@ -8,7 +8,7 @@ import RatingsPage from "./pages/RatingsPage";
 import BoardPage from "./pages/BoardPage";
 import BusinessPlanPage from "./pages/BusinessPlanPage";
 import CommitteesPage from "./pages/CommitteesPage";
-import DocsPage from "./pages/DocsPage";
+import { CharterDocs, LegalDocs } from "./pages/CmsDocsPages";
 import EmptyPage from "./pages/EmptyPage";
 import LicensePage from "./pages/LicensePage";
 import HistoryPage from "./pages/HistoryPage";
@@ -22,9 +22,7 @@ import SubsidiariesPage from "./pages/SubsidiariesPage";
 import TextPage from "./pages/TextPage";
 import VacanciesPage from "./pages/VacanciesPage";
 
-const pdf = (d: { title: string; meta: string; href?: string }) => ({ ...d, meta: `PDF, ${d.meta}` });
-
-const BODIES: Record<string, () => ReactNode> = {
+const BODIES: Record<string, (config?: HomePageConfig | null) => ReactNode> = {
   missiya: () => <MissionPage />,
   istoriya: () => <HistoryPage />,
   strategiya: () => <StrategyPage />,
@@ -38,9 +36,9 @@ const BODIES: Record<string, () => ReactNode> = {
   nagrady: () => <AwardsPage />,
   revizor: () => <EmptyPage>На текущем сайте страница «Ревизор Банка» не содержит данных.</EmptyPage>,
   dochernie: () => <SubsidiariesPage />,
-  ustav: () => <DocsPage items={[...CHARTER_DOCS].reverse().map(pdf)} lastMinHeight={100} />,
+  ustav: () => <CharterDocs />,
   litsenzii: () => <LicensePage />,
-  "pravoustanavlivayushchie-dokumenty": () => <DocsPage compact items={LEGAL_DOCS.map(pdf)} />,
+  "pravoustanavlivayushchie-dokumenty": () => <LegalDocs />,
   antikorruptsiya: () => <AnticorruptionPage />,
   "gendernaya-politika": () => (
     <EmptyPage>На текущем сайте вместо текста политики стоит заглушка «Текст….».</EmptyPage>
@@ -54,7 +52,7 @@ const BODIES: Record<string, () => ReactNode> = {
       ]}
     />
   ),
-  vakansii: () => <VacanciesPage />,
+  vakansii: (config) => <VacanciesPage vacancies={config?.vacancies} />,
   rekvizity: () => <RequisitesPage />,
   filialy: () => <OfficesPage />,
 };
@@ -64,8 +62,8 @@ export function hasAboutBankBody(slug: string) {
 }
 
 /** One «О банке» page of the new design (Figma «Разделы о банке»): hero, body, sidebar and pager. */
-export default function AboutBankPage({ slug }: { slug: string }) {
+export default function AboutBankPage({ slug, config }: { slug: string; config?: HomePageConfig | null }) {
   const body = BODIES[slug];
   if (!body) return null;
-  return <AboutBankLayout slug={slug}>{body()}</AboutBankLayout>;
+  return <AboutBankLayout slug={slug}>{body(config)}</AboutBankLayout>;
 }

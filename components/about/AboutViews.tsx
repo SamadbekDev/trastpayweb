@@ -1,27 +1,16 @@
 /**
- * «О банке» — overview + inner pages (Figma Ultimate Design · «О банке — страницы»).
- * Server components: migrated content is read from data/legacy on the server and every page is
- * prerendered in ru / uz / en; <ByLang> shows the one matching the UI language.
+ * «О банке» — overview + inner pages in Uzbek / English (the new Russian pages are components/about-bank) and the
+ * migrated third-level pages, in the main page's design (components/home kit).
+ * Server components: migrated content is read from data/legacy on the server and every page is prerendered in
+ * ru / uz / en; <ByLang> shows the one matching the UI language. The frame (PageShell + PageRoot) comes from the route.
  */
 import type { ReactNode } from "react";
-import StaticPageShell from "@/components/layout/StaticPageShell";
 import ByLang from "@/components/i18n/ByLang";
 import { ContentBlocks } from "@/components/content/ContentBlocks";
 import { RussianOnlyNote } from "@/components/content/LegacySectionView";
 import AnticorruptionForm from "@/components/forms/AnticorruptionForm";
-import {
-  Breadcrumbs,
-  CardGrid,
-  LinkCard,
-  PageContainer,
-  PageHero,
-  PagerNav,
-  Panel,
-  PendingContent,
-  SectionHeading,
-  SectionLayout,
-  SideNav,
-} from "@/components/ui/PageKit";
+import { PendingContent } from "@/components/ui/PageKit";
+import { CardGrid, HeroFacts, PageHero, PageSection, Pager, SideLayout, SideMenu, TileCard } from "@/components/home/page/kit";
 import {
   ABOUT_BASE,
   ABOUT_GROUPS,
@@ -43,19 +32,15 @@ const ALL: Language[] = ["ru", "uz", "en"];
 /** Renders `render(lang)` for each language and shows the current one. */
 function Localized({ render }: { render: (lang: Language) => ReactNode }) {
   const [ru, uz, en] = ALL.map(render);
-  return (
-    <StaticPageShell>
-      <ByLang ru={ru} uz={uz} en={en} />
-    </StaticPageShell>
-  );
+  return <ByLang ru={ru} uz={uz} en={en} />;
 }
 
 function AboutSideNav({ activeHref, lang }: { activeHref: string; lang: Language }) {
   return (
-    <SideNav
+    <SideMenu
       title={ui(lang, "О банке")}
-      overview={{ label: ui(lang, "Обзор раздела"), href: ABOUT_BASE }}
-      items={trDeep(lang, ABOUT_SIDENAV, UI_DICT)}
+      titleHref={ABOUT_BASE}
+      items={[{ label: ui(lang, "Обзор раздела"), href: ABOUT_BASE }, ...trDeep(lang, ABOUT_SIDENAV, UI_DICT)]}
       activeHref={activeHref}
     />
   );
@@ -67,30 +52,24 @@ export function AboutOverview() {
       render={(lang) => {
         const o = trDeep(lang, ABOUT_OVERVIEW, UI_DICT);
         return (
-          <PageContainer className="flex flex-col gap-6 pb-6 pt-6">
-            <Breadcrumbs items={[{ label: ui(lang, "Главная"), href: "/" }, { label: o.title }]} />
-            <SectionLayout sidebar={<AboutSideNav activeHref={ABOUT_BASE} lang={lang} />}>
-              <PageHero
-                variant="brand"
-                eyebrow={o.eyebrow}
-                title={o.title}
-                subtitle={o.text}
-                image="/images/static/about-bank-hero.jpg"
-                imageAlt={ui(lang, "Головной офис ЧАБ «Трастбанк»")}
-                stats={o.stats}
-              />
-              {ABOUT_GROUPS.map((g) => (
-                <section key={g.id} className="flex flex-col gap-4">
-                  <SectionHeading id={g.id} title={ui(lang, g.title)} />
-                  <CardGrid cols={3}>
-                    {g.pages.map((p) => (
-                      <LinkCard key={p.slug} href={aboutHref(p)} icon={p.icon} title={ui(lang, p.title)} description={ui(lang, p.description)} />
-                    ))}
-                  </CardGrid>
-                </section>
-              ))}
-            </SectionLayout>
-          </PageContainer>
+          <>
+            <PageHero
+              crumbs={[{ label: ui(lang, "Главная"), href: "/" }, { label: o.title }]}
+              eyebrow={o.eyebrow}
+              title={o.title}
+              lead={o.text}
+              aside={<HeroFacts items={o.stats} />}
+            />
+            {ABOUT_GROUPS.map((g, gi) => (
+              <PageSection key={g.id} id={g.id} alt={gi % 2 === 1} side={gi % 2 ? "left" : "right"} tight eyebrow={o.title} title={ui(lang, g.title)}>
+                <CardGrid>
+                  {g.pages.map((p, i) => (
+                    <TileCard key={p.slug} index={i} href={aboutHref(p)} title={ui(lang, p.title)} text={ui(lang, p.description)} />
+                  ))}
+                </CardGrid>
+              </PageSection>
+            ))}
+          </>
         );
       }}
     />
@@ -119,27 +98,34 @@ export function AboutSubpage({ slug }: { slug: string }) {
       render={(lang) => {
         const { blocks, fallback } = aboutBody(page, lang);
         return (
-          <PageContainer className="flex flex-col gap-6 pb-6 pt-6">
-            <Breadcrumbs
-              items={[
+          <>
+            <PageHero
+              crumbs={[
                 { label: ui(lang, "Главная"), href: "/" },
                 { label: ui(lang, "О банке"), href: ABOUT_BASE },
                 { label: ui(lang, group.title), href: aboutHref(group.pages[0]) },
                 { label: ui(lang, page.title) },
               ]}
+              eyebrow={ui(lang, group.title)}
+              title={ui(lang, page.title)}
+              lead={ui(lang, page.heroSubtitle ?? page.description)}
             />
-            <SectionLayout sidebar={<AboutSideNav activeHref={href} lang={lang} />}>
-              <PageHero variant="soft" eyebrow={ui(lang, group.title)} title={ui(lang, page.title)} subtitle={ui(lang, page.heroSubtitle ?? page.description)} />
-              {fallback ? <RussianOnlyNote lang={lang} /> : null}
-              <Panel>{blocks?.length ? <ContentBlocks blocks={blocks} lang={lang} /> : <PendingContent lang={lang} />}</Panel>
-              {PAGE_EXTRAS[slug]}
-              <PagerNav
-                lang={lang}
-                prev={prev ? { label: ui(lang, prev.title), href: aboutHref(prev) } : undefined}
-                next={next ? { label: ui(lang, next.title), href: aboutHref(next) } : undefined}
-              />
-            </SectionLayout>
-          </PageContainer>
+            <PageSection tight>
+              <SideLayout side={<AboutSideNav activeHref={href} lang={lang} />}>
+                {fallback ? <RussianOnlyNote lang={lang} /> : null}
+                <div className="pg-panel" data-rv>
+                  {blocks?.length ? <ContentBlocks blocks={blocks} lang={lang} /> : <PendingContent lang={lang} />}
+                </div>
+                {PAGE_EXTRAS[slug]}
+                <Pager
+                  prev={prev ? { label: ui(lang, prev.title), href: aboutHref(prev) } : undefined}
+                  next={next ? { label: ui(lang, next.title), href: aboutHref(next) } : undefined}
+                  prevCaption={ui(lang, "Предыдущий раздел")}
+                  nextCaption={ui(lang, "Следующий раздел")}
+                />
+              </SideLayout>
+            </PageSection>
+          </>
         );
       }}
     />
@@ -151,7 +137,7 @@ export function AboutSubpage({ slug }: { slug: string }) {
 /** Old-site prefixes of «О банке» pages that have migrated detail pages. */
 const aboutLegacyRoots = () => ABOUT_LOCAL_PAGES.flatMap((p) => (p.legacyKey ? [p.legacyKey] : []));
 
-/** Slug arrays of all «О банке» detail pages, for generateStaticParams. */
+/** Slug arrays of all «О банке» detail pages (sitemaps). */
 export function aboutDetailParams(): { slug: string[] }[] {
   return aboutLegacyRoots()
     .flatMap((root) => legacyDetailKeys(root))
@@ -180,28 +166,31 @@ export function AboutDetail({ slug }: { slug: string[] }) {
         const { page, fallback } = getLegacyPageIn(key, lang)!;
         const label = (k: string) => (k === owner?.legacyKey ? ui(lang, owner.title) : legacyTitleIn(k, lang));
         return (
-          <PageContainer className="flex flex-col gap-6 pb-6 pt-6">
-            <Breadcrumbs
-              items={[
+          <>
+            <PageHero
+              crumbs={[
                 { label: ui(lang, "Главная"), href: "/" },
                 { label: ui(lang, "О банке"), href: ABOUT_BASE },
                 ...ancestors.filter((k) => k !== "about").map((k) => ({ label: label(k), href: LEGACY_PAGES[k].path! })),
                 { label: page.title },
               ]}
+              eyebrow={owner ? ui(lang, owner.title) : ui(lang, "О банке")}
+              title={page.title}
             />
-            <SectionLayout sidebar={<AboutSideNav activeHref={ownerHref} lang={lang} />}>
-              <PageHero variant="soft" eyebrow={owner ? ui(lang, owner.title) : ui(lang, "О банке")} title={page.title} />
-              {fallback ? <RussianOnlyNote lang={lang} /> : null}
-              <Panel>
-                <ContentBlocks blocks={page.blocks} lang={lang} />
-              </Panel>
-              <PagerNav
-                lang={lang}
-                prevLabel="Назад к разделу"
-                prev={parentKey ? { label: label(parentKey), href: LEGACY_PAGES[parentKey].path! } : undefined}
-              />
-            </SectionLayout>
-          </PageContainer>
+            <PageSection tight>
+              <SideLayout side={<AboutSideNav activeHref={ownerHref} lang={lang} />}>
+                {fallback ? <RussianOnlyNote lang={lang} /> : null}
+                <div className="pg-panel" data-rv>
+                  <ContentBlocks blocks={page.blocks} lang={lang} />
+                </div>
+                <Pager
+                  prev={parentKey ? { label: label(parentKey), href: LEGACY_PAGES[parentKey].path! } : undefined}
+                  prevCaption={ui(lang, "Назад к разделу")}
+                  nextCaption={ui(lang, "Следующий раздел")}
+                />
+              </SideLayout>
+            </PageSection>
+          </>
         );
       }}
     />

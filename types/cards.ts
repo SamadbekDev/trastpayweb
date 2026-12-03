@@ -30,15 +30,8 @@ export interface CardProduct {
   title: I18nText;
   description: I18nText;
   rate: I18nText;
-  rateLabel: I18nText;
   amount: I18nText;
-  amountLabel: I18nText;
   term: I18nText;
-  termLabel: I18nText;
-  primaryCta: I18nText;
-  primaryHref?: string;
-  secondaryCta: I18nText;
-  secondaryHref?: string;
   image: string;
 }
 
@@ -53,9 +46,8 @@ export interface CardsPageHeader {
 }
 
 export interface CardsPageConfig {
-  header: CardsPageHeader;
+  header?: CardsPageHeader;
   title: I18nText;
-  tabs: CardTab[];
   groups: CardGroup[];
   products: CardProduct[];
   footer?: FooterConfig;
@@ -77,7 +69,7 @@ export interface CardVirtualOnlineConfig {
 }
 
 export interface CardDetailPageConfig extends OfficesMapConfig {
-  header: CardsPageHeader;
+  header?: CardsPageHeader;
   product: CardProduct;
   breadcrumbs: CardBreadcrumb[];
   heroTitle: I18nText;
@@ -89,11 +81,8 @@ export interface CardDetailPageConfig extends OfficesMapConfig {
   highlights: DepositHighlight[];
   stepsTitle: I18nText;
   steps: DepositStep[];
-  suggestedTitle: I18nText;
   suggested: CardProduct[];
-  virtualOnline: CardVirtualOnlineConfig;
   faqTitle: I18nText;
   faq: DepositFaqItem[];
-  faqMoreText: I18nText;
-  footer: FooterConfig;
+  footer?: FooterConfig;
 }

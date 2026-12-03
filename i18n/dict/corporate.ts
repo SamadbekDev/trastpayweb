@@ -1,4 +1,4 @@
-/** Uzbek / English versions of data/corporatePage.ts and the /biznes pages (keys = Russian source). */
+/** Uzbek / English versions of the /biznes page chrome (keys = Russian source); product content comes from the CMS. */
 import type { Dict } from "@/i18n/tr";
 
 export const CORPORATE_DICT: Dict = {

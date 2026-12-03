@@ -1,88 +1,85 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { Panel, SectionHeading } from "@/components/ui/PageKit";
-import OFFICES from "@/data/legacy/offices.json";
-import OFFICES_UZ from "@/data/legacy/offices.uz.json";
-import OFFICES_EN from "@/data/legacy/offices.en.json";
 import { useLang } from "@/hooks/useLang";
+import useOfficesPageConfig from "@/hooks/useOfficesPageConfig";
+import type { DepositOffice, OfficesPageConfig } from "@/types/deposits";
+import { getLocalizedText } from "@/utils/i18nHelper";
 import { tr } from "@/i18n/tr";
 import { UI_DICT } from "@/i18n/dict/ui";
-
-interface Office {
-  name: string;
-  slug: string;
-  address: string;
-  phone: string;
-  fax: string;
-  inn?: string;
-  helpline?: string;
-}
+import { Icon } from "@/components/home/shared/icons";
 
 const quotes = (s: string) => s.replace(/"([^"]+)"/g, "«$1»");
 const tel = (s: string) => `tel:${s.replace(/[^\d+]/g, "")}`;
 
-/** Offices list from the old trustbank.uz («Контакты филиалов»), Figma «Офисы и филиалы» table. */
-export default function OfficesDirectory({ title = "Офисы банковских услуг" }: { title?: string }) {
+/**
+ * Offices of «Офисы и банкоматы» (CMS, GET /content/published/offices → locations) with a search, in the main
+ * page's design (a white pg-panel; the heading comes from the surrounding PageSection). Used on /kontakty and
+ * /filialy; pass `config` when the page already has the offices loaded.
+ */
+export default function OfficesDirectory({ config: given }: { config?: OfficesPageConfig | null }) {
   const lang = useLang();
   const t = (s: string) => tr(lang, s, UI_DICT);
   const [q, setQ] = useState("");
+  const { config: fetched } = useOfficesPageConfig(given ?? undefined);
+  const config = given ?? fetched;
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    // Uzbek / English names and addresses from the old site, matched by office slug; Russian otherwise
-    const local = ((lang === "uz" ? OFFICES_UZ : lang === "en" ? OFFICES_EN : []) as Office[]);
-    const all = (OFFICES as Office[]).map((o) => {
-      const l = local.find((x) => x.slug === o.slug);
-      return { ...o, name: quotes(l?.name || o.name), address: l?.address || o.address };
-    });
-    return needle ? all.filter((o) => `${o.name} ${o.address}`.toLowerCase().includes(needle)) : all;
-  }, [q, lang]);
+    const source: DepositOffice[] = config?.locations ?? [...(config?.offices ?? []), ...(config?.atms ?? [])];
+    const all = source
+      .filter((o) => o.type !== "atm")
+      .map((o) => ({
+        id: o.id,
+        name: quotes(getLocalizedText(o.name, lang)),
+        address: getLocalizedText(o.address, lang),
+        city: getLocalizedText(o.city, lang),
+        phone: o.phone?.trim() || "",
+        helpline: o.helpline?.trim() || "",
+        inn: o.inn?.trim() || "",
+      }))
+      .filter((o) => o.name.trim());
+    return needle ? all.filter((o) => `${o.name} ${o.address} ${o.city}`.toLowerCase().includes(needle)) : all;
+  }, [q, lang, config]);
 
   return (
-    <Panel id="ofisy" className="flex flex-col gap-5">
-      <SectionHeading title={t(title)} description={t("Адреса, телефоны и ИНН всех офисов и центров банковских услуг.")} />
-      <label className="relative block">
-        <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
+    <div id="ofisy" className="pg-panel" data-rv style={{ scrollMarginTop: 96 }}>
+      <label style={{ position: "relative", display: "block", marginBottom: 18 }}>
+        <span style={{ position: "absolute", left: 16, top: 16, color: "var(--line-400)" }}>
+          <Icon name="search" size={20} />
+        </span>
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("Поиск по городу или названию офиса")}
-          className="h-12 w-full rounded-tile border border-line bg-page pl-11 pr-4 text-[14px] text-ink outline-none transition-colors focus:border-primary"
+          aria-label={t("Поиск по городу или названию офиса")}
+          className="pg-input"
+          style={{ paddingLeft: 48 }}
         />
       </label>
-      <div className="-mx-2 overflow-x-auto px-2">
-        <table className="w-full min-w-[720px] text-left text-[13px] leading-5">
+      <div className="pg-table-wrap pg-prose">
+        <table style={{ minWidth: 720 }}>
           <thead>
-            <tr className="border-b border-line text-[12px] font-semibold uppercase tracking-[0.04em] text-text-muted">
-              <th className="px-3 py-2.5">{t("Офис")}</th>
-              <th className="px-3 py-2.5">{t("Адрес")}</th>
-              <th className="px-3 py-2.5">{t("Телефон")}</th>
-              <th className="px-3 py-2.5">{t("Телефон доверия")}</th>
-              <th className="px-3 py-2.5">{t("ИНН")}</th>
+            <tr>
+              <th>{t("Офис")}</th>
+              <th>{t("Адрес")}</th>
+              <th>{t("Телефон")}</th>
+              <th>{t("Телефон доверия")}</th>
+              <th>{t("ИНН")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody>
             {list.map((o) => (
-              <tr key={o.slug} className="align-top">
-                <td className="px-3 py-3 font-semibold text-ink">{o.name}</td>
-                <td className="px-3 py-3 text-ink-soft">{o.address || "—"}</td>
-                <td className="whitespace-nowrap px-3 py-3">
-                  {o.phone ? (
-                    <a href={tel(o.phone)} className="text-primary hover:underline">
-                      {o.phone}
-                    </a>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-                <td className="whitespace-nowrap px-3 py-3 text-ink-soft">{o.helpline || "—"}</td>
-                <td className="px-3 py-3 text-ink-soft">{o.inn || "—"}</td>
+              <tr key={o.id}>
+                <td style={{ fontWeight: 600 }}>{o.name}</td>
+                <td>{o.address || "—"}</td>
+                <td style={{ whiteSpace: "nowrap" }}>{o.phone ? <a href={tel(o.phone)}>{o.phone}</a> : "—"}</td>
+                <td style={{ whiteSpace: "nowrap" }}>{o.helpline || "—"}</td>
+                <td>{o.inn || "—"}</td>
               </tr>
             ))}
             {!list.length ? (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-text-muted">
+                <td colSpan={5} className="pg-empty">
                   {t("Ничего не найдено")}
                 </td>
               </tr>
@@ -90,6 +87,6 @@ export default function OfficesDirectory({ title = "Офисы банковск�
           </tbody>
         </table>
       </div>
-    </Panel>
+    </div>
   );
 }

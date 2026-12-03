@@ -42,14 +42,25 @@ interface UseTransfersPageConfigResult {
   refetch: () => Promise<void>;
 }
 
-export function useTransfersPageConfig(): UseTransfersPageConfigResult {
+/** The transfers page (CMS); `initialConfig` = the server's copy (no request on mount). */
+export function useTransfersPageConfig(
+  initialConfig?: TransfersPageConfig | null
+): UseTransfersPageConfigResult {
   const [config, setConfig] = useState<TransfersPageConfig | null>(
-    () => cachedTransfers
+    () => initialConfig ?? cachedTransfers
   );
-  const [loading, setLoading] = useState(!cachedTransfers);
+  const [loading, setLoading] = useState(!(initialConfig ?? cachedTransfers));
   const [error, setError] = useState<Error | null>(null);
 
   const fetchConfig = useCallback(async (force = false) => {
+    if (!force && initialConfig) {
+      cachedTransfers = initialConfig;
+      setConfig(initialConfig);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     if (!force && cachedTransfers) {
       setConfig(cachedTransfers);
       setLoading(false);
@@ -73,7 +84,7 @@ export function useTransfersPageConfig(): UseTransfersPageConfigResult {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [initialConfig]);
 
   useEffect(() => {
     void fetchConfig(false);

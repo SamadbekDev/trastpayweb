@@ -1,7 +1,10 @@
-import { BUSINESS_PLAN_ARCHIVE, BUSINESS_PLAN_TASKS } from "@/data/aboutBankContent";
+"use client";
+
+import { usePageSection } from "@/components/content/PageSectionData";
 import { Accordion, Card, DocGrid, H2, Pill } from "../ui";
 
 export default function BusinessPlanPage() {
+  const { tasks, archive } = usePageSection("about").businessPlan;
   return (
     <Card tall>
       <p className="text-sm leading-5 text-[#636678]">
@@ -19,17 +22,17 @@ export default function BusinessPlanPage() {
         <Pill>Рентабельность и баланс риск — доходность</Pill>
         <Pill>Новые направления бизнеса</Pill>
       </div>
-      <Accordion className="mt-4" title={`Основные задачи банка (${BUSINESS_PLAN_TASKS.length})`}>
+      <Accordion className="mt-4" title={`Основные задачи банка (${tasks.length})`}>
         <ol className="list-decimal space-y-2 pl-5">
-          {BUSINESS_PLAN_TASKS.map((t) => (
-            <li key={t}>{t}</li>
+          {tasks.map((t) => (
+            <li key={t.id}>{t.text}</li>
           ))}
         </ol>
       </Accordion>
       <H2 className="mt-4">Архив бизнес-планов</H2>
       <DocGrid
         className="mt-4"
-        items={BUSINESS_PLAN_ARCHIVE.map((d) => ({ ...d, meta: `PDF, ${d.meta}` }))}
+        items={archive.map((d) => ({ ...d, meta: `PDF, ${d.meta}` }))}
       />
     </Card>
   );

@@ -5,16 +5,11 @@ import type { HomePageConfig, Language } from "@/types/pageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getMediaUrl } from "@/utils/mediaHelper";
 import {
-  HERO_SIDE_CARD_FALLBACKS,
   NEWS_PROMO_FALLBACK,
   OFFER_CARD_FALLBACKS,
   productIconFallback,
 } from "@/utils/figmaAssets";
-import { PRESS_NEWS } from "@/data/extraSections";
-import type { AppBannerConfig } from "@/api/pageService";
-import { trDeep } from "@/i18n/tr";
-import { PAGES_DICT } from "@/i18n/dict/pages";
-import { UI_DICT } from "@/i18n/dict/ui";
+import { newsHref } from "@/utils/news";
 import { t } from "./text";
 
 /** CMS media → URL; empty values and placehold.co stubs fall back to the bundled Figma artwork. */
@@ -63,8 +58,6 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
       buttonText: L(h?.buttonText),
       buttonHref:
         !h?.buttonHref || h.buttonHref === "#" || h.buttonHref === "#calculator" ? "/vklady" : h.buttonHref,
-      video: "/videos/hero-deposits.mp4",
-      poster: "/videos/hero-deposits-poster.webp",
       sideCards: (h?.sideCards || []).map((c, index) => {
         const title = L(c.title);
         const bonus = index === 1 || /bonus|бонус|ставк|stavka/i.test(`${c.id} ${title}`);
@@ -72,11 +65,8 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
           id: c.id,
           title,
           subtitle: L(c.subtitle),
-          button: L(c.buttonText),
-          href: real(c.buttonHref) || "/zayavki",
           badge: L(c.badge),
           bonus,
-          image: media(c.image, bonus ? HERO_SIDE_CARD_FALLBACKS.bonusRate : HERO_SIDE_CARD_FALLBACKS.openAccount),
         };
       }),
     };
@@ -89,7 +79,6 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
         return {
           id: p.id,
           label,
-          featured: !!p.featured,
           href: productHref(p.id, label, p.href),
           icon: media(p.icon, productIconFallback(p.id, label, idx)),
         };
@@ -100,49 +89,36 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
     const c = config.currency;
     const currency = {
       title: L(c?.title),
-      haveLabel: L(c?.haveLabel),
-      wantLabel: L(c?.wantLabel),
-      amountLabel: L(c?.amountLabel),
-      currencyLabel: L(c?.currencyLabel),
-      seeAllText: L(c?.seeAllText),
-      seeAllHref: real(c?.seeAllHref) || "/valyuta",
-      defaultFrom: c?.defaultFrom || "USD",
-      defaultTo: c?.defaultTo || "UZS",
-      rates: (c?.rates || []).map((r) => ({
+      updatedAt: c?.updatedAt || "",
+      seeAllHref: "/valyuta",
+            rates: (c?.rates || []).map((r) => ({
         id: r.id,
         code: r.code,
         name: L(r.name),
-        rate: r.rate,
-        flag: getMediaUrl(r.flag),
+        buy: Number(r.buy) || 0,
+        sell: Number(r.sell) || 0,
+        cbu: Number(r.cbu) || 0,
+        /** The rate shown on «/» (ticker, headline): the central-bank rate. */
+        rate: Number(r.cbu) || Number(r.buy) || 0,
+        flag: getMediaUrl(r.flag || ""),
       })),
     };
 
-    /* ---------- news: CMS items first, then the latest press-centre news, then the Telegram promo ---------- */
+    /* ---------- news: the CMS items marked «show on home» (in CMS order), then the Telegram promo ---------- */
     const n = config.news;
     const offersTitle = L(config.offers?.title);
     const cmsTitle = L(n?.title);
-    const cmsNews: NewsSlide[] = (n?.items || []).map((item, idx) => ({
-      id: item.id,
-      kind: "cms",
-      title: L(item.title),
-      category: L(item.category),
-      date: item.date,
-      summary: "",
-      href: real(item.href) || "/press-tsentr",
-      image: media(item.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
-    }));
-    const press = trDeep(lang, PRESS_NEWS, PAGES_DICT, UI_DICT);
-    const pressNews: NewsSlide[] = press
-      .filter((_, i) => PRESS_NEWS[i].category === "Новости" || PRESS_NEWS[i].category === "Объявления")
-      .slice(0, 4)
-      .map((p) => ({
-        id: p.id,
-        kind: "press",
-        title: lang === "uz" ? p.titleUz : p.titleRu,
-        category: p.category,
-        date: p.date,
-        summary: p.summary,
-        href: "/press-tsentr",
+    const cmsNews: NewsSlide[] = (n?.items || [])
+      .filter((item) => item.showOnHome !== false)
+      .map((item, idx) => ({
+        id: item.id,
+        kind: "cms",
+        title: L(item.title),
+        category: L(item.category),
+        date: item.date,
+        summary: L(item.summary),
+        href: newsHref(item),
+        image: media(item.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
       }));
     const promo: NewsSlide[] = n?.promo
       ? [
@@ -162,7 +138,7 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
     const news = {
       // the CMS seed repeats «Предложения для вас» here — keep a real news heading in that case
       title: cmsTitle && cmsTitle !== offersTitle ? cmsTitle : t(lang, "bankNews"),
-      slides: [...cmsNews, ...pressNews, ...promo],
+      slides: [...cmsNews, ...promo],
       allHref: "/press-tsentr",
     };
 
@@ -175,32 +151,32 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
         title: L(s.title),
         cta: L(s.ctaText),
         href: real(s.href) || "#",
-        bg: s.backgroundColor || "#0A2540",
         image: media(s.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
       })),
     };
 
-    /* ---------- trastpay ---------- */
-    const tp = config.trastpay;
-    const trastpay = {
-      title: L(tp?.title) || "Trastpay",
-      paragraphs: (tp?.paragraphs || []).map((p) => L(p)).filter(Boolean),
-      cta: L(tp?.ctaText),
-      href: real(tp?.ctaHref) || "/servisy#trastpay",
-      image: media(tp?.image, OFFER_CARD_FALLBACKS[2]),
-      stores: (config.footer?.qr || []).map((q) => ({ id: q.id, label: q.label, url: q.url })),
-    };
-
-    /* ---------- app banner («Мобильное приложение на ваш смартфон», CMS appBanner) ---------- */
-    const ab = (config as HomePageConfig & { appBanner?: AppBannerConfig }).appBanner;
+    /* ---------- app banner («Мобильное приложение», CMS appBanner): also the 2nd hero button ---------- */
+    const ab = config.appBanner;
+    const stores = (ab?.stores || [])
+      .filter((x) => real(x.url))
+      .map((x) => ({ id: x.id, label: L(x.label), url: x.url.trim() }));
     const app = {
+      eyebrow: L(ab?.eyebrow) || "Trastpay",
       title: L(ab?.title),
       text: L(ab?.text),
       primary: L(ab?.primary),
-      href: real(ab?.primaryHref) || trastpay.stores[0]?.url || "https://trastbank.uz/app",
+      href: real(ab?.primaryHref) || stores[0]?.url || "https://trastbank.uz/app",
+      stores,
     };
 
-    return { hero, products, currency, news, offers, trastpay, app };
+    /* ---------- trust facts: the founding year is fixed, the rest comes from the CMS ---------- */
+    const trust = {
+      ratingValue: h?.ratingValue?.trim() || "",
+      ratingLabel: L(h?.ratingLabel),
+      officeCount: typeof config.officeCount === "number" ? config.officeCount : 0,
+    };
+
+    return { hero, products, currency, news, offers, app, trust };
   }, [config, lang]);
 }
 
