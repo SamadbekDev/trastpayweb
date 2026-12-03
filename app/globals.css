@@ -46,6 +46,8 @@
 :root {
   --font-display: 'SF Pro Display', system-ui, sans-serif;
   --font-body:    'SF Pro Display', system-ui, -apple-system, sans-serif;
+  --hv1-display:  'SF Pro Display', system-ui, sans-serif;
+  --hv1-sans:     'SF Pro Display', system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --primary:        #2D68FF;
   --primary-bright: #4B7FFF;

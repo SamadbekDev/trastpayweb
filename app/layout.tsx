@@ -1,14 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto } from "next/font/google";
 import "./globals.css";
 import LangBoot from "@/components/i18n/LangBoot";
-
-const roboto = Roboto({
-  weight: ["400"],
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-roboto",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -110,7 +102,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`scroll-smooth ${roboto.variable}`}>
+    <html lang="ru" className="scroll-smooth">
       <head>
         <link
           rel="preload"
