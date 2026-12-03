@@ -1,0 +1,69 @@
+/* =====================================================================
+   Main page «/» — decor placements (naqsh, dolphins) around the home
+   sections. Scoped under .hm.
+   ===================================================================== */
+
+/* the scroll dolphin's wave lane at the bottom is the progress indicator — no second bar on top */
+.hm .tb-progress { display: none; }
+
+/* light sections: more air so the mandala can be seen */
+.hm #home-products,
+.hm #home-rates,
+.hm #home-calc { padding: 120px 0 112px; }
+.hm #home-products .tb-section__head,
+.hm #home-rates .tb-section__head,
+.hm #home-calc .tb-section__head { margin-bottom: 60px; }
+
+/* news on the navy surface with the girih field and a swimming dolphin */
+.hm .hm-news { background: radial-gradient(900px 480px at 88% 10%, rgba(1, 76, 230, 0.32), transparent 70%), var(--deep-surface); color: var(--on-deep); }
+.hm .hm-news .tb-news__list button { border-color: rgba(255, 255, 255, 0.12); color: var(--on-deep); }
+.hm .hm-news .tb-news__list button.is-active { background: rgba(255, 255, 255, 0.06); }
+.hm .hm-news .tb-news__list button::before { background: var(--sun-400); }
+.hm .hm-news .tb-news__list time { color: var(--on-deep-muted); }
+.hm .hm-news .tb-news__list time b { color: var(--on-deep); }
+.hm .hm-news .tb-news__list svg { color: var(--on-deep-muted); }
+.hm .hm-news .tb-news__list button.is-active svg,
+.hm .hm-news .tb-news__list button:hover svg { color: var(--sun-400); }
+.hm .hm-news .tb-round { background: rgba(255, 255, 255, 0.08); color: var(--on-deep); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.hm .hm-news .tb-round:hover { background: var(--sun-400); color: var(--on-sun); }
+.hm .tb-slide__mark { color: #fff; }
+
+/* scroll-driven dolphin echoes */
+.hm .dsw--news { z-index: 0; right: -28px; bottom: 60px; width: 440px; color: rgba(255, 216, 77, 0.08); }
+.hm .tb-calc__result { isolation: isolate; }
+.hm .dsw--calc { z-index: -1; right: -24px; top: 22px; width: 240px; color: rgba(255, 255, 255, 0.12); }
+.hm .dsw--app { z-index: 0; right: 30%; bottom: -24px; width: 390px; color: rgba(255, 216, 77, 0.08); }
+
+/* «Предложения»: heading column on the left with the logo's dolphin, big, behind it */
+.hm #home-offers .de--offers { left: max(-30px, calc((100% - 1440px) / 2 - 30px)); bottom: 34px; width: 540px; transform: rotate(-9deg); color: #fff3c4; }
+.hm #home-offers .de--offers .de__mark { opacity: 0.22; filter: drop-shadow(0 0 34px rgba(255, 216, 77, 0.25)); }
+.hm #home-offers .de--offers .de__echo { opacity: 0.3; }
+@media (min-width: 1100px) {
+  .hm #home-offers .tb-container { display: grid; grid-template-columns: minmax(330px, 0.9fr) 2fr; column-gap: 40px; align-items: stretch; }
+  .hm #home-offers .tb-section__head { display: block; margin: 0; padding-top: 8px; }
+  .hm #home-offers .tb-h2 { font-size: clamp(30px, 2.75vw, 42px); line-height: 1.1; }
+  .hm #home-offers .tb-offers { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+/* Trastpay block: gold naqsh + QR chip */
+.hm .tb-app > .nq { z-index: 0; }
+.hm .hm-qr { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; padding: 10px 18px 10px 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); font-size: 13px; line-height: 1.35; color: var(--on-deep-muted); max-width: 340px; transition: background var(--dur-base); }
+.hm .hm-qr:hover { background: rgba(255, 255, 255, 0.12); }
+.hm .hm-qr span:first-child { flex: none; padding: 6px; border-radius: 12px; background: #fff; }
+.hm .tb-store-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 960px) {
+  .hm #home-products,
+  .hm #home-rates,
+  .hm #home-calc { padding: 80px 0 72px; }
+  .hm #home-products .tb-section__head,
+  .hm #home-rates .tb-section__head,
+  .hm #home-calc .tb-section__head { margin-bottom: 36px; }
+  .hm .dsw--news { right: -20px; bottom: 40px; width: 250px; }
+  .hm .dsw--calc { width: 170px; }
+  .hm .dsw--app { right: -24px; width: 240px; }
+  .hm #home-offers .de--offers { left: -60px; top: 24px; bottom: auto; width: 460px; }
+}
+@media (max-width: 640px) {
+  .hm #home-offers .de--offers { left: -70px; top: 12px; width: 330px; }
+}
