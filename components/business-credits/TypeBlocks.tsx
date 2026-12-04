@@ -166,9 +166,11 @@ export function BcHowTo({
             >
               {cta.label}
             </Link>
-            <div className="pointer-events-none absolute right-0 top-0 hidden h-[288px] w-[400px] lg:block">
-              <Image src={image} alt="" fill unoptimized sizes="400px" className="object-cover" />
-            </div>
+            {image ? (
+              <div className="pointer-events-none absolute right-0 top-0 hidden h-[288px] w-[400px] lg:block">
+                <Image src={image} alt="" fill unoptimized sizes="400px" className="object-cover" />
+              </div>
+            ) : null}
           </div>
           <div className="relative -mt-8 rounded-[32px] bg-white px-4 pb-8 pt-12 shadow-[0_8px_32px_rgba(18,59,120,0.12)] lg:px-8 lg:pb-[60px] lg:pt-[76px]">
             <ol className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">

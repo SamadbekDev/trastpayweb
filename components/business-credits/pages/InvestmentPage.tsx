@@ -1,3 +1,4 @@
+import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 import { Box, Building2, Cog, Coins, FileText, Wrench } from "lucide-react";
 import BcFaq from "../BcFaq";
 import BcHero from "../BcHero";
@@ -8,7 +9,9 @@ import { BcSection } from "../ui";
 import { PageFrame } from "./shared";
 
 /** Type 2 · Проектное финансирование — «Инвестиционный кредит» (Figma «Тип 2»). */
-export default function InvestmentPage() {
+export default async function InvestmentPage() {
+  const images = await getSiteImages();
+  const img = (id: string) => siteImageUrl(images, id);
   return (
     <PageFrame>
       <BcHero
@@ -23,7 +26,7 @@ export default function InvestmentPage() {
           { value: "от 24% / от 12%", label: "сум / валюта" },
           { value: "до 60 мес.", label: "срок" },
         ]}
-        image="/images/business-credits/hero-investment.jpg"
+        image={img("businessCredits.hero.investment")}
       />
 
       <BcBlock

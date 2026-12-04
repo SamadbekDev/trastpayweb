@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import { OffersConfig, Language } from "@/types/pageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getMediaUrl } from "@/utils/mediaHelper";
-import { OFFER_CARD_FALLBACKS } from "@/utils/figmaAssets";
 import { useHScroll } from "@/hooks/useHScroll";
 import ScrollArrows from "@/components/ui/ScrollArrows";
 
@@ -70,28 +69,20 @@ export default function OffersCarousel({
           ref={strip.ref}
           className={`${strip.dragClassName} -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:gap-6 lg:mx-0 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden`}
         >
-          {config.slides.map((slide, idx) => {
+          {config.slides.map((slide) => {
             const tag = getLocalizedText(slide.tag, lang);
             const slideTitle = getLocalizedText(slide.title, lang);
             const cta = getLocalizedText(slide.ctaText, lang);
-            const fallbackImg =
-              OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length];
-            const resolvedImg = slide.image?.trim()
-              ? getMediaUrl(slide.image, fallbackImg)
-              : fallbackImg;
+            const resolvedImg = getMediaUrl(slide.image);
             const imgSrc =
-              failedSlides[slide.id] ||
-              !resolvedImg ||
-              resolvedImg.includes("placehold.co")
-                ? fallbackImg
-                : resolvedImg;
+              failedSlides[slide.id] || resolvedImg.includes("placehold.co") ? "" : resolvedImg;
 
             return (
               <div
                 key={slide.id}
                 className="group relative flex h-[380px] w-[min(340px,85vw)] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl px-6 py-5 text-white"
               >
-                <Image
+                {imgSrc ? <Image
                   src={imgSrc}
                   alt={slideTitle || ""}
                   fill
@@ -104,7 +95,7 @@ export default function OffersCarousel({
                     }
                   }}
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+                /> : <div className="absolute inset-0 bg-[#0c3366]" />}
                 <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
 
                 <div className="relative z-10 flex flex-col gap-1">

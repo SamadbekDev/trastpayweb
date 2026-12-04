@@ -1,6 +1,6 @@
 import type { CardVirtualOnlineConfig } from "@/types/cards";
 
-/** «Виртуальная карта онлайн» on every card page: fixed texts (not edited in the CMS). */
+/** «Виртуальная карта онлайн» on every card page: fixed texts; the picture is the CMS slot «cards.virtualOnline». */
 export const CARD_VIRTUAL_ONLINE: CardVirtualOnlineConfig = {
   title: {
     ru: "Вы можете оформить виртуальную карту онлайн",
@@ -12,7 +12,7 @@ export const CARD_VIRTUAL_ONLINE: CardVirtualOnlineConfig = {
     uz: "Kartani ochish uchun ilovani yuklab olish kerak",
     en: "To open a card, download the mobile app",
   },
-  image: "/images/cards/virtual-card.png",
+  image: "",
   stepsTitle: { ru: "Как открыть карту", uz: "Kartani qanday ochish mumkin", en: "How to open a card" },
   steps: [
     {

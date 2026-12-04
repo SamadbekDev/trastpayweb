@@ -5,6 +5,7 @@
  */
 
 export type InvArt = {
+  /** CMS «Изображения сайта» slot id of the hero picture (e.g. "investors.dividendy"). */
   src: string;
   /** Box of the 3D picture inside the 1280×326 hero, in px of the 1440 frame (left/top from the hero's top-left corner). */
   left: number;
@@ -41,7 +42,6 @@ export const INV_GROUPS: { id: InvGroupId; title: string }[] = [
   { id: "support", title: "Поддержка инвесторов" },
 ];
 
-const IMG = "/images/investors";
 
 /** Hero art boxes are measured from the frames: the 422×300 cut-out is scaled 0.95 / 0.89 / 0.87 and centred vertically. */
 export const INV_PAGES: InvPage[] = [
@@ -50,63 +50,63 @@ export const INV_PAGES: InvPage[] = [
     group: "fin",
     title: "Финансовая отчётность и аудит",
     subtitle: "Годовые отчёты независимых аудиторов и промежуточная отчётность банка с 2015 года.",
-    art: { src: `${IMG}/financial-reports.png`, left: 847, top: 21, width: 401 },
+    art: { src: "investors.finansovaya-otchetnost", left: 847, top: 21, width: 401 },
   },
   {
     slug: "otchety-emitenta",
     group: "fin",
     title: "Отчёты эмитента",
     subtitle: "Квартальные и годовые отчёты эмитента ценных бумаг.",
-    art: { src: `${IMG}/issuer-reports.png`, left: 864, top: 33, width: 366 },
+    art: { src: "investors.otchety-emitenta", left: 864, top: 33, width: 366 },
   },
   {
     slug: "struktura-kapitala",
     group: "cap",
     title: "Структура капитала",
     subtitle: "Уставный капитал, структура владения и крупные акционеры банка.",
-    art: { src: `${IMG}/capital.png`, left: 864, top: 33, width: 366, dashed: true },
+    art: { src: "investors.struktura-kapitala", left: 864, top: 33, width: 366, dashed: true },
   },
   {
     slug: "emissii-cennyh-bumag",
     group: "cap",
     title: "Эмиссии ценных бумаг",
     subtitle: "Решения о выпуске и проспекты эмиссий акций, облигации и депозитные сертификаты.",
-    art: { src: `${IMG}/securities.png`, left: 864, top: 33, width: 366 },
+    art: { src: "investors.emissii-cennyh-bumag", left: 864, top: 33, width: 366 },
   },
   {
     slug: "dividendy",
     group: "cap",
     title: "Дивиденды и распределение прибыли",
     subtitle: "Доход по акциям, выплаченные дивиденды и решения о распределении прибыли.",
-    art: { src: `${IMG}/dividends.png`, left: 864, top: 33, width: 366 },
+    art: { src: "investors.dividendy", left: 864, top: 33, width: 366 },
   },
   {
     slug: "vykup-akcij",
     group: "cap",
     title: "Выкуп акций",
     subtitle: "Порядок приобретения банком собственных акций.",
-    art: { src: `${IMG}/buyback.png`, left: 860, top: 30, width: 376 },
+    art: { src: "investors.vykup-akcij", left: 860, top: 30, width: 376 },
   },
   {
     slug: "nabljudatelnyj-sovet",
     group: "gov",
     title: "Наблюдательный совет",
     subtitle: "Состав Наблюдательного совета банка.",
-    art: { src: `${IMG}/board.png`, left: 864, top: 33, width: 366 },
+    art: { src: "investors.nabljudatelnyj-sovet", left: 864, top: 33, width: 366 },
   },
   {
     slug: "affilirovannye-lica",
     group: "gov",
     title: "Аффилированные лица",
     subtitle: "Организации, в которых банку принадлежит доля, и связанные лица.",
-    art: { src: `${IMG}/affiliates.png`, left: 860, top: 33, width: 365 },
+    art: { src: "investors.affilirovannye-lica", left: 860, top: 33, width: 365 },
   },
   {
     slug: "korporativnye-dokumenty",
     group: "gov",
     title: "Корпоративные документы",
     subtitle: "Положения об органах управления, внутренний контроль и Кодекс корпоративного управления.",
-    art: { src: `${IMG}/documents.png`, left: 847, top: 20, width: 402 },
+    art: { src: "investors.korporativnye-dokumenty", left: 847, top: 20, width: 402 },
     subtitleWidth: 515,
   },
   {
@@ -114,14 +114,14 @@ export const INV_PAGES: InvPage[] = [
     group: "gov",
     title: "Оценка Comply or Explain",
     subtitle: "Результаты оценки системы корпоративного управления по годам.",
-    art: { src: `${IMG}/comply.png`, left: 864, top: 33, width: 366 },
+    art: { src: "investors.comply-or-explain", left: 864, top: 33, width: 366 },
   },
   {
     slug: "obshchie-sobraniya",
     group: "meet",
     title: "Общие собрания акционеров",
     subtitle: "Объявления, повестки и материалы годовых и внеочередных собраний.",
-    art: { src: `${IMG}/meetings.png`, left: 863, top: 32, width: 368 },
+    art: { src: "investors.obshchie-sobraniya", left: 863, top: 32, width: 368 },
     titleInter: true,
   },
   {
@@ -129,21 +129,21 @@ export const INV_PAGES: InvPage[] = [
     group: "disc",
     title: "Существенные факты",
     subtitle: "Реестр существенных фактов в деятельности эмитента.",
-    art: { src: `${IMG}/facts.png`, left: 847, top: 33, width: 401, height: 261 },
+    art: { src: "investors.sushchestvennye-fakty", left: 847, top: 33, width: 401, height: 261 },
   },
   {
     slug: "analiticheskie-obzory",
     group: "disc",
     title: "Аналитические обзоры",
     subtitle: "Аналитические материалы о результатах банка.",
-    art: { src: `${IMG}/analytics.png`, left: 847, top: 21, width: 400 },
+    art: { src: "investors.analiticheskie-obzory", left: 847, top: 21, width: 400 },
   },
   {
     slug: "goryachaya-liniya",
     group: "support",
     title: "Горячая линия и контакты",
     subtitle: "Контакты для акционеров и инвесторов, частые вопросы.",
-    art: { src: `${IMG}/hotline.png`, left: 847, top: 33, width: 398, height: 260 },
+    art: { src: "investors.goryachaya-liniya", left: 847, top: 33, width: 398, height: 260 },
   },
 ];
 

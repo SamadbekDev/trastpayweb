@@ -4,19 +4,13 @@ import { useMemo } from "react";
 import type { HomePageConfig, Language } from "@/types/pageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getMediaUrl } from "@/utils/mediaHelper";
-import {
-  NEWS_PROMO_FALLBACK,
-  OFFER_CARD_FALLBACKS,
-  productIconFallback,
-} from "@/utils/figmaAssets";
 import { newsHref } from "@/utils/news";
 import { t } from "./text";
 
-/** CMS media → URL; empty values and placehold.co stubs fall back to the bundled Figma artwork. */
-export function media(src: string | undefined, fallback: string): string {
-  if (!src?.trim()) return fallback;
-  const url = getMediaUrl(src, fallback);
-  return !url || url.includes("placehold.co") ? fallback : url;
+/** CMS media → URL; empty values and leftover placehold.co stubs → "" (no picture). */
+export function media(src: string | undefined): string {
+  const url = getMediaUrl(src);
+  return url.includes("placehold.co") ? "" : url;
 }
 
 const real = (href?: string) => (href && href.trim() && href.trim() !== "#" ? href.trim() : "");
@@ -74,13 +68,13 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
     /* ---------- products ---------- */
     const products = {
       title: L(config.products?.title),
-      items: (config.products?.items || []).map((p, idx) => {
+      items: (config.products?.items || []).map((p) => {
         const label = L(p.label);
         return {
           id: p.id,
           label,
           href: productHref(p.id, label, p.href),
-          icon: media(p.icon, productIconFallback(p.id, label, idx)),
+          icon: media(p.icon),
         };
       }),
     };
@@ -110,7 +104,7 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
     const cmsTitle = L(n?.title);
     const cmsNews: NewsSlide[] = (n?.items || [])
       .filter((item) => item.showOnHome !== false)
-      .map((item, idx) => ({
+      .map((item) => ({
         id: item.id,
         kind: "cms",
         title: L(item.title),
@@ -118,7 +112,7 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
         date: item.date,
         summary: L(item.summary),
         href: newsHref(item),
-        image: media(item.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
+        image: media(item.image),
       }));
     const promo: NewsSlide[] = n?.promo
       ? [
@@ -130,7 +124,7 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
             date: "",
             summary: L(n.promo.subtitle),
             href: real(n.promo.href) || "https://t.me/trustbankuz",
-            image: media(n.promo.image, NEWS_PROMO_FALLBACK),
+            image: media(n.promo.image),
             cta: L(n.promo.ctaText),
           },
         ]
@@ -145,13 +139,13 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
     /* ---------- offers ---------- */
     const offers = {
       title: offersTitle,
-      slides: (config.offers?.slides || []).map((s, idx) => ({
+      slides: (config.offers?.slides || []).map((s) => ({
         id: s.id,
         tag: L(s.tag),
         title: L(s.title),
         cta: L(s.ctaText),
         href: real(s.href) || "#",
-        image: media(s.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
+        image: media(s.image),
       })),
     };
 
