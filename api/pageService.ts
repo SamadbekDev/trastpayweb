@@ -8,7 +8,7 @@ import { CardDetailPageConfig, CardsPageConfig } from "@/types/cards";
 import { CreditDetailConfig, CreditsPageConfig } from "@/types/credits";
 import { TariffsPageConfig } from "@/types/tariffs";
 import { TransfersPageConfig } from "@/types/transfers";
-import type { AppBannerConfig } from "@/types/pageConfig";
+import type { AppBannerConfig, OffersConfig } from "@/types/pageConfig";
 import type { PageSectionKey } from "@/types/pages";
 import { apiFetch } from "@/api/client";
 
@@ -141,6 +141,12 @@ export async function getPageSection(key: PageSectionKey): Promise<Record<string
 }
 
 /** Shared mobile app banner across product & transfer pages. */
+/** «Предложения для вас» (CMS offers): shared by the home page and the product pages. */
+export async function getOffers(): Promise<OffersConfig> {
+  const res = await apiFetch("/content/published/offers");
+  return parseContentResponse<OffersConfig>(res, "предложения");
+}
+
 export async function getAppBanner(): Promise<AppBannerConfig> {
   const res = await apiFetch("/content/published/app-banner");
   return parseContentResponse<AppBannerConfig>(res, "баннер приложения");

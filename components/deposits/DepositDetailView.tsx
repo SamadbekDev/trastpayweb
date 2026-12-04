@@ -2,7 +2,7 @@
 
 import { DepositDetailPageConfig } from "@/types/deposits";
 import DepositDetailHero from "./DepositDetailHero";
-import OffersCarousel from "@/components/OffersCarousel";
+import OffersBlock from "@/components/home/OffersBlock";
 import {
   BenefitsSection,
   DepositCalcSection,
@@ -21,7 +21,7 @@ export default function DepositDetailView({ config }: { config: DepositDetailPag
     <>
       <DepositDetailHero config={config} />
       <FactsSection title={config.highlightsTitle} items={config.highlights} />
-      <BenefitsSection items={config.benefits} alt />
+      <BenefitsSection title={config.benefitsTitle} items={config.benefits} alt />
       <StepsSection
         title={config.stepsTitle}
         subtitle={config.stepsSubtitle}
@@ -38,11 +38,7 @@ export default function DepositDetailView({ config }: { config: DepositDetailPag
           atms: config.atms ?? [],
         }}
       />
-      {config.offers ? (
-        <div className="pg-product-body">
-          <OffersCarousel config={config.offers} />
-        </div>
-      ) : null}
+      <OffersBlock config={config.offers} />
       <FaqSection title={config.faqTitle} items={config.faq} alt />
     </>
   );

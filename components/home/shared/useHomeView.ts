@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import type { HomePageConfig, Language } from "@/types/pageConfig";
+import type { HomePageConfig, Language, OffersConfig } from "@/types/pageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getMediaUrl } from "@/utils/mediaHelper";
 import {
@@ -45,6 +45,22 @@ export type NewsSlide = {
   image?: string;
   cta?: string;
 };
+
+/** «Предложения для вас» (CMS `offers`) → what the <Offers> slider shows; the home page and every other page use it. */
+export function offersView(o: OffersConfig | undefined, lang: Language) {
+  const L = (x: Parameters<typeof getLocalizedText>[0]) => getLocalizedText(x, lang);
+  return {
+    title: L(o?.title),
+    slides: (o?.slides || []).map((s, idx) => ({
+      id: s.id,
+      tag: L(s.tag),
+      title: L(s.title),
+      cta: L(s.ctaText),
+      href: real(s.href) || "#",
+      image: media(s.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
+    })),
+  };
+}
 
 export function useHomeView(config: HomePageConfig, lang: Language) {
   return useMemo(() => {
@@ -143,17 +159,7 @@ export function useHomeView(config: HomePageConfig, lang: Language) {
     };
 
     /* ---------- offers ---------- */
-    const offers = {
-      title: offersTitle,
-      slides: (config.offers?.slides || []).map((s, idx) => ({
-        id: s.id,
-        tag: L(s.tag),
-        title: L(s.title),
-        cta: L(s.ctaText),
-        href: real(s.href) || "#",
-        image: media(s.image, OFFER_CARD_FALLBACKS[idx % OFFER_CARD_FALLBACKS.length]),
-      })),
-    };
+    const offers = offersView(config.offers, lang);
 
     /* ---------- app banner («Мобильное приложение», CMS appBanner): also the 2nd hero button ---------- */
     const ab = config.appBanner;

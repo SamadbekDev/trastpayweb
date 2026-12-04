@@ -701,8 +701,8 @@ export function Calculator({
 /* ================= OFFERS ================= */
 
 /** «Предложения для вас»: a horizontal slider — auto-advances, and moves by hand (swipe, drag, arrows). */
-export function Offers({ v, lang, decor }: P & { decor?: ReactNode }) {
-  const slides = v.offers.slides;
+export function Offers({ offers, lang, decor }: { offers: HomeView["offers"]; lang: Language; decor?: ReactNode }) {
+  const slides = offers.slides;
   const rail = useRail();
   if (!slides.length) return null;
   const tilt = tiltHandlers(12, 9);
@@ -712,14 +712,14 @@ export function Offers({ v, lang, decor }: P & { decor?: ReactNode }) {
       {decor}
       <div className="tb-container" style={{ position: "relative" }}>
         <div className="tb-section__head">
-          <Heading eyebrow={t(lang, "offers")} title={v.offers.title} />
+          <Heading eyebrow={t(lang, "offers")} title={offers.title} />
           {slides.length > 1 && (
             <div className="tb-head-actions" data-rv>
               <RailArrows onDeep prev={rail.prev} next={rail.next} labels={[t(lang, "prev"), t(lang, "next")]} />
             </div>
           )}
         </div>
-        <RailTrack rail={rail} className="tb-offers" label={v.offers.title}>
+        <RailTrack rail={rail} className="tb-offers" label={offers.title}>
           {slides.map((o) => (
             <Link key={o.id} href={o.href} className="tb-offer" {...tilt}>
               <img src={o.image} alt="" loading="lazy" />

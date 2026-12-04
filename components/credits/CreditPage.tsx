@@ -10,6 +10,8 @@ import type { I18nText } from "@/types/pageConfig";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getMediaUrl } from "@/utils/mediaHelper";
 import { SharedAppDownload } from "@/components/home/AppDownload";
+import OffersBlock from "@/components/home/OffersBlock";
+import { cardIcon } from "@/components/home/page/benefitIcon";
 import { RailArrows, RailTrack, SuggestRail, useRail } from "@/components/home/shared/Rail";
 import { brandHref } from "./autoBrands";
 import CreditHero from "./CreditHero";
@@ -304,14 +306,15 @@ export default function CreditPage({
     if (when) blocks.push({ key, render });
   };
 
-  const tiles = (items: CreditTextItem[], icon: string, hrefOf?: (x: CreditTextItem) => string | undefined) =>
+  /** `icon`: one name for every tile, or a name per tile (e.g. matching its wording) */
+  const tiles = (items: CreditTextItem[], icon: string | ((x: CreditTextItem) => string), hrefOf?: (x: CreditTextItem) => string | undefined) =>
     items.map((x, i) => {
       const href = hrefOf?.(x) ?? x.href;
       return (
         <TileCard
           key={x.id}
           index={i}
-          icon={icon}
+          icon={typeof icon === "function" ? icon(x) : icon}
           image={x.image ? getMediaUrl(x.image) : undefined}
           imageFit="contain"
           href={href && href !== "#" ? href : undefined}
@@ -337,7 +340,7 @@ export default function CreditPage({
 
   add("benefits", page.benefits?.length, (alt) => (
     <PageSection alt={alt} side={alt ? "left" : "right"} eyebrow={pickText(lang, "Преимущества", "Afzalliklar", "Benefits")} title={t(page.whyTitle) || pickText(lang, "Почему удобно", "Nega qulay", "Why it is convenient")}>
-      <CardGrid cols={cols(page.benefits.length)}>{tiles(page.benefits, "shield")}</CardGrid>
+      <CardGrid cols={cols(page.benefits.length)}>{tiles(page.benefits, (x) => cardIcon(x.icon, t(x.title), t(x.text), "shield"))}</CardGrid>
     </PageSection>
   ));
 
@@ -540,6 +543,9 @@ export default function CreditPage({
       {suggest}
     </PageSection>
   ));
+
+  // «Предложения для вас»: the main page's slider, from CMS «Предложения» (same on every page; hidden when empty)
+  add("offers", true, () => <OffersBlock />);
 
   const faq = page.faq ?? [];
   add("faq", faq.length, (alt) => (

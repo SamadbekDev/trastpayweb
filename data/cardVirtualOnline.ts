@@ -1,6 +1,9 @@
 import type { CardVirtualOnlineConfig } from "@/types/cards";
 
-/** «Виртуальная карта онлайн» on every card page: fixed texts (not edited in the CMS). */
+/**
+ * «Виртуальная карта онлайн» fallback, used only when the API sends no `virtualOnline`
+ * (texts are edited in CMS «Карты» → «Виртуальная карта»; the picture stays the bundled one).
+ */
 export const CARD_VIRTUAL_ONLINE: CardVirtualOnlineConfig = {
   title: {
     ru: "Вы можете оформить виртуальную карту онлайн",

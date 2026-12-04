@@ -172,7 +172,16 @@
 
 /* artwork + figures in the glass card */
 .hv1.pg .pg-hero-media { padding: 14px 14px 6px; }
-.hv1.pg .pg-hero-media > img { width: 100%; height: 220px; object-fit: cover; border-radius: 20px; box-shadow: 0 18px 40px rgba(0, 12, 48, 0.35); }
+/* no glass frame around the hero picture (and the figures under it) */
+.hv1.pg.pg .pg-hero-media {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* whole picture, no crop: natural aspect ratio, capped height */
+.hv1.pg .pg-hero-media > img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; border-radius: 20px; box-shadow: 0 18px 40px rgba(0, 12, 48, 0.35); }
 .hv1.pg .pg-hero-media .pg-facts { padding: 6px 10px 0; }
 .hv1.pg .pg-facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hv1.pg .pg-facts--3 > div { border-top: 0; padding-left: 0; border-left: 0; }

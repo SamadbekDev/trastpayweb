@@ -61,6 +61,8 @@ export interface CreditTextItem {
   primary?: boolean;
   wide?: boolean;
   image?: string;
+  /** Icon chosen in CMS (empty = picked from the wording). */
+  icon?: string;
 }
 
 export interface CreditInfoTab {
