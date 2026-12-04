@@ -1,4 +1,3 @@
-import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 import { CalendarDays, Clock, ShieldCheck, Wallet } from "lucide-react";
 import { bcFont } from "../font";
 import BcCalculator from "../BcCalculator";
@@ -10,9 +9,7 @@ import { BcBlock, BcCheckLists, BcFeatureCards, BcHowTo, BcRates } from "../Type
 import { BcSection } from "../ui";
 
 /** Type 1 · Оборотный кредит — «Андеррайтер» (the reference page; Figma «Тип 1»). */
-export default async function UnderwriterPage() {
-  const images = await getSiteImages();
-  const img = (id: string) => siteImageUrl(images, id);
+export default function UnderwriterPage() {
   return (
     <div className={`${bcFont.className} bg-white`}>
       <BcHero
@@ -26,7 +23,7 @@ export default async function UnderwriterPage() {
           { value: "от 22%", label: "ставка" },
           { value: "до 36 мес.", label: "срок" },
         ]}
-        image={img("businessCredits.hero.underwriter")}
+        image="/images/business-credits/hero-underwriter.jpg"
       />
 
       <BcBlock
@@ -63,7 +60,7 @@ export default async function UnderwriterPage() {
         title={"Как получить\nкредит Андеррайтер"}
         text="Онлайн-заявка на сайте или в офисе банка"
         cta={{ label: "Оставить заявку", href: "#calculator" }}
-        image={img("businessCredits.howto")}
+        image="/images/business-credits/howto-money-box.jpg"
         steps={[
           { title: "Оставьте заявку", text: "Онлайн-форма на сайте — для компаний и ИП", link: { label: "Узнать больше", href: "#calculator" } },
           { title: "Рассмотрение", text: "Банк изучит заявку и запросит документы", link: { label: "Подробнее", href: "#docs" } },
@@ -86,7 +83,7 @@ export default async function UnderwriterPage() {
           }}
           note="Методика расчёта уточняется в банке. Итоговые условия — по решению кредитного комитета."
           cta={{ label: "Рассчитать", href: "#docs" }}
-          image={img("businessCredits.calculator")}
+          image="/images/business-credits/calculator-bg.jpg"
         />
       </div>
 

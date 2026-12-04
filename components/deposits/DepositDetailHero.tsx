@@ -6,7 +6,8 @@ import { Checks, Icon, PageHero, SmartLink } from "@/components/home/page/kit";
 import { DepositDetailPageConfig } from "@/types/deposits";
 import { getLocalizedText } from "@/utils/i18nHelper";
 import { getMediaUrl } from "@/utils/mediaHelper";
-import { useSiteImage } from "@/components/SiteImagesProvider";
+
+const DEPOSIT_HERO_ART = "/images/figma/deposits/hero-safe.png";
 
 /** A deposit's hero in the main page's design: crumbs, title, subtitle, bullets, CTAs and the product picture. */
 export default function DepositDetailHero({ config }: { config: DepositDetailPageConfig }) {
@@ -18,8 +19,7 @@ export default function DepositDetailHero({ config }: { config: DepositDetailPag
   const primaryCta = t(config.heroPrimaryCta) || pickText(lang, "Открыть вклад", "Omonat ochish", "Open deposit");
   const secondaryCta = t(config.heroSecondaryCta) || pickText(lang, "Подробнее", "Batafsil", "Details");
   const bullets = (config.heroBullets ?? []).map(t).filter(Boolean);
-  const defaultArt = useSiteImage("deposits.detailHero");
-  const image = getMediaUrl(config.product.image) || defaultArt;
+  const image = config.product.image?.trim() ? getMediaUrl(config.product.image) : DEPOSIT_HERO_ART;
 
   const crumbs = (config.breadcrumbs ?? []).map((c) => ({ label: t(c.label), href: c.href }));
   if (!crumbs.length || crumbs[0].href !== "/") crumbs.unshift({ label: pickText(lang, "Главная", "Bosh sahifa", "Home"), href: "/" });
@@ -50,11 +50,9 @@ export default function DepositDetailHero({ config }: { config: DepositDetailPag
         ) : undefined
       }
       aside={
-        image ? (
-          <aside className="tf-links pg-hero-media">
-            <img src={image} alt="" />
-          </aside>
-        ) : undefined
+        <aside className="tf-links pg-hero-media">
+          <img src={image} alt="" />
+        </aside>
       }
     />
   );

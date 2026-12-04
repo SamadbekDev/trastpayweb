@@ -6,7 +6,6 @@ import { INV_BASE, INV_GROUPS, invHref } from "@/data/investorsNav";
 import { PageHero, PageSection, Pager, SideLayout, SideMenu, type SideItem } from "@/components/home/page/kit";
 import { invFont } from "./font";
 import { useInvTexts } from "./useInvTexts";
-import { useSiteImages } from "@/components/SiteImagesProvider";
 
 /** The «Акционерам и инвесторам» menu: overview + the groups with their pages (the active group is open). */
 export function InvSidebar({ activeSlug }: { activeSlug?: string }) {
@@ -28,10 +27,8 @@ export function InvSidebar({ activeSlug }: { activeSlug?: string }) {
  */
 export default function InvestorsLayout({ slug, children }: { slug: string; children: ReactNode }) {
   const { ui, groupTitle, page: pageOf, pages, order } = useInvTexts();
-  const siteImage = useSiteImages();
   const page = pageOf(slug);
   if (!page) return null;
-  const picture = siteImage(page.art.src);
   const group = groupTitle(page.group);
   const idx = order.findIndex((p) => p.href === invHref(slug));
   const toLink = (p?: { title: string; href: string }) => (p ? { label: p.title, href: p.href } : undefined);
@@ -50,11 +47,9 @@ export default function InvestorsLayout({ slug, children }: { slug: string; chil
         title={page.title}
         lead={page.subtitle}
         aside={
-          picture ? (
-            <aside className="tf-links pg-hero-media">
-              <img src={picture} alt="" />
-            </aside>
-          ) : undefined
+          <aside className="tf-links pg-hero-media">
+            <img src={page.art.src} alt="" />
+          </aside>
         }
       />
       <PageSection tight>

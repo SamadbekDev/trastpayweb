@@ -16,7 +16,8 @@ import {
   TileCard,
   vars,
 } from "@/components/home/page/kit";
-import { useSiteImage, useSiteImages } from "@/components/SiteImagesProvider";
+
+const IMG = "/images/about-bank";
 
 /* «О банке» overview (Russian; uz / en keep components/about/AboutViews) in the main page's design. */
 
@@ -105,7 +106,6 @@ const OFFICES = [
 function Everything() {
   const [tab, setTab] = useState<TabId>("bank");
   const cur = TABS.find((t) => t.id === tab) ?? TABS[0];
-  const mission = useSiteImage("about.overviewMission");
   return (
     <PageSection
       alt
@@ -122,18 +122,15 @@ function Everything() {
             Подробнее →
           </Link>
         </div>
-        {mission ? (
-          <div className="pg-panel" data-rv style={{ ...vars({ "--i": 1 }), padding: 0, overflow: "hidden", minHeight: 320 }}>
-            <img src={mission} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          </div>
-        ) : null}
+        <div className="pg-panel" data-rv style={{ ...vars({ "--i": 1 }), padding: 0, overflow: "hidden", minHeight: 320 }}>
+          <img src={`${IMG}/overview-mission.jpg`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
       </div>
     </PageSection>
   );
 }
 
 export default function AboutBankOverview() {
-  const siteImage = useSiteImages();
   return (
     <>
       <PageHero
@@ -176,7 +173,7 @@ export default function AboutBankOverview() {
       <PageSection alt side="left" eyebrow="О банке" title="Управление">
         <CardGrid>
           {MGMT.map((m, i) => (
-            <TileCard key={m.title} index={i} media={siteImage(`about.mgmt.${m.icon}`) || undefined} href={m.href} title={m.title} text={m.text} />
+            <TileCard key={m.title} index={i} media={`${IMG}/mgmt-${m.icon}.png`} href={m.href} title={m.title} text={m.text} />
           ))}
         </CardGrid>
       </PageSection>
@@ -184,7 +181,7 @@ export default function AboutBankOverview() {
       <PageSection eyebrow="Trastbank" title="Экосистема Trastbank">
         <CardGrid cols={4}>
           {ECO.map((e, i) => (
-            <TileCard key={e.n} index={i} image={siteImage(`about.eco.${e.n}`) || undefined} imageFit="contain" title={e.title} text={e.text} />
+            <TileCard key={e.n} index={i} image={`${IMG}/eco-${e.n}.jpg`} imageFit="contain" title={e.title} text={e.text} />
           ))}
         </CardGrid>
       </PageSection>

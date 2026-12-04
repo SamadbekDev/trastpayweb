@@ -1,4 +1,3 @@
-import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 import BcCalculator from "../BcCalculator";
 import BcFaq from "../BcFaq";
 import BcHero from "../BcHero";
@@ -6,12 +5,10 @@ import { BcDownPayment } from "../BcInteractive";
 import { BcAppBanner } from "../CatalogSections";
 import { BcBlock, BcHowTo, BcRates } from "../TypeBlocks";
 import { BcTransportPrograms } from "../TypeSpecific";
-import { DOCS_PENDING, PageFrame, howToSteps } from "./shared";
+import { CALC_IMAGE, DOCS_PENDING, HOWTO_IMAGE, PageFrame, howToSteps } from "./shared";
 
 /** Type 4 · Автокредит — «Автокредит для бизнеса» (Figma «Тип 4»). */
-export default async function AutoPage() {
-  const images = await getSiteImages();
-  const img = (id: string) => siteImageUrl(images, id);
+export default function AutoPage() {
   return (
     <PageFrame>
       <BcHero
@@ -26,7 +23,7 @@ export default async function AutoPage() {
           { value: "до 60 мес.", label: "срок" },
           { value: "от 0%", label: "первый взнос" },
         ]}
-        image={img("businessCredits.hero.auto")}
+        image="/images/business-credits/hero-auto.jpg"
       />
 
       <BcBlock
@@ -87,11 +84,11 @@ export default async function AutoPage() {
           }}
           note="Методика расчёта уточняется в банке. Итоговые условия — по решению кредитного комитета."
           cta={{ label: "Рассчитать", href: "#docs" }}
-          image={img("businessCredits.calculator")}
+          image={CALC_IMAGE}
         />
       </div>
 
-      <HowToBlock image={img("businessCredits.howto")} />
+      <HowToBlock />
 
       <div id="docs">
         <BcRates
@@ -132,14 +129,14 @@ export default async function AutoPage() {
   );
 }
 
-function HowToBlock({ image }: { image: string }) {
+function HowToBlock() {
   return (
     <BcHowTo
       className="lg:!pt-[41px]"
       title={"Как получить\nавтокредит для бизнеса"}
       text="Онлайн-заявка на сайте или в офисе банка"
       cta={{ label: "Оставить заявку", href: "#docs" }}
-      image={image}
+      image={HOWTO_IMAGE}
       steps={howToSteps()}
     />
   );

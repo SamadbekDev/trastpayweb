@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { AB_BASE, AB_GROUPS, AB_PAGES, abGroup, abHref, abPage } from "@/data/aboutBank";
 import { PageHero, PageSection, Pager, QuickLinks, SideLayout, SideMenu, type SideItem } from "@/components/home/page/kit";
 import { abFont } from "./font";
-import { useSiteImages } from "@/components/SiteImagesProvider";
 
 /** The «О банке» menu: overview + the groups with their pages (the active group is open). */
 export function AbSidebar({ activeSlug }: { activeSlug?: string }) {
@@ -27,7 +26,6 @@ const ORDER = AB_PAGES.map((p) => ({ label: p.title, href: abHref(p.slug) }));
  * Rendered inside PageShell + PageRoot (AboutBankRoute).
  */
 export default function AboutBankLayout({ slug, children }: { slug: string; children: ReactNode }) {
-  const siteImage = useSiteImages();
   const page = abPage(slug);
   if (!page) return null;
   const group = abGroup(page.group);
@@ -36,14 +34,11 @@ export default function AboutBankLayout({ slug, children }: { slug: string; chil
   const prev = idx > 0 ? ORDER[idx - 1] : { label: "Обзор раздела", href: AB_BASE };
   const next = idx < ORDER.length - 1 ? ORDER[idx + 1] : undefined;
 
-  const picture = "picture" in page.art ? siteImage(page.art.picture) : "";
   const aside =
     "picture" in page.art ? (
-      picture ? (
-        <aside className="tf-links pg-hero-media">
-          <img src={picture} alt="" />
-        </aside>
-      ) : undefined
+      <aside className="tf-links pg-hero-media">
+        <img src={page.art.picture} alt="" />
+      </aside>
     ) : siblings.length > 1 ? (
       <QuickLinks title={group.title} items={siblings.map((p) => ({ id: p.slug, label: p.title, href: abHref(p.slug) }))} />
     ) : undefined;

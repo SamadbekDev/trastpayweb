@@ -1,16 +1,23 @@
 import { getApiBaseUrl } from "@/api/client";
+import { figmaForStub } from "@/utils/figmaAssets";
 
 /**
- * Resolve a CMS media value (path / id / absolute URL) for <img> and CSS backgrounds.
- * Bare ids are served via dashboard-api `GET /api/media/:id`. There are no bundled
- * copies of content pictures: an empty value resolves to `fallback` (default "").
+ * Resolve media path / id / absolute URL for <Image> and CSS backgrounds.
+ * Bare ids are served via dashboard-api `GET /api/media/:id`.
  */
-export const getMediaUrl = (pathOrId?: string, fallback: string = ""): string => {
+export const getMediaUrl = (
+  pathOrId?: string,
+  fallback: string = "https://placehold.co/600x400/e8eef5/0c3366?text=Image"
+): string => {
   if (!pathOrId || pathOrId.trim() === "") {
     return fallback;
   }
 
   const cleanPath = pathOrId.trim();
+
+  // CMS seed stubs (placehold.co / Unsplash) → artwork from the Figma «Ultimate Design» page
+  const figma = figmaForStub(cleanPath);
+  if (figma) return figma;
 
   // CMS media saved with the API's local origin (http://localhost:4000/api/media/…): serve it through
   // this site's /api proxy, so it also loads on other devices (a phone on the LAN, a deployed site).

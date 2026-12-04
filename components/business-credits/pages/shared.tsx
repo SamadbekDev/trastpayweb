@@ -7,6 +7,9 @@ export function PageFrame({ children }: { children: ReactNode }) {
   return <div className={`${bcFont.className} bg-white`}>{children}</div>;
 }
 
+export const HOWTO_IMAGE = "/images/business-credits/howto-money-box.jpg";
+export const CALC_IMAGE = "/images/business-credits/calculator-bg.jpg";
+
 export const DOCS_PENDING = {
   title: "Документы",
   items: [
