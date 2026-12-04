@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import LangBoot from "@/components/i18n/LangBoot";
+import AiChat from "@/components/chat/AiChat";
 import { SiteImagesProvider } from "@/components/SiteImagesProvider";
 import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 
@@ -120,6 +121,7 @@ export default async function RootLayout({
       <body className="antialiased overflow-x-hidden text-[#08243f] [padding:env(safe-area-inset-top)_env(safe-area-inset-right)_env(safe-area-inset-bottom)_env(safe-area-inset-left)]">
         <LangBoot />
         <SiteImagesProvider images={siteImages}>{children}</SiteImagesProvider>
+        <AiChat />
       </body>
     </html>
   );
