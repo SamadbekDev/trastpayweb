@@ -1,10 +1,27 @@
 import { CreditProduct } from "@/types/credits";
+import { creditProductFallback } from "@/utils/figmaAssets";
 
 const SHOWCASE_ORDER = ["golden-house", "ipoteka-refinance", "sharq-bahori", "ipoteka-bank"];
 
-/** Image from the CMS (`product.image` → media id/url); "" when the product has none. */
-export function creditProductImage(product: Pick<CreditProduct, "image">) {
-  return product.image?.trim() || "";
+/** Artwork of a product group, for products that have neither a CMS image nor their own Figma artwork. */
+const GROUP_FALLBACK: Record<string, string> = {
+  auto: "/images/figma/home/product-car-loan.webp",
+  mortgage: "/images/figma/home/product-mortgage.webp",
+  green: "/images/figma/credits/green-energy.svg",
+  overdraft: "/images/figma/credits/overdraft.webp",
+  consumer: "/images/figma/credits/universal.webp",
+  micro: "/images/figma/credits/micro-income.webp",
+  business: "/images/figma/credits/micro-first-step.webp",
+};
+
+/** Image from CMS (`product.image` → Mongo media id/url); empty fields fall back to the Figma artwork (by id, then by group). */
+export function creditProductImage(product: Pick<CreditProduct, "id" | "title" | "image"> & { groupId?: string }) {
+  return (
+    product.image?.trim() ||
+    creditProductFallback(product.id) ||
+    (product.groupId ? GROUP_FALLBACK[product.groupId] : undefined) ||
+    "/images/figma/home/product-credits.webp"
+  );
 }
 
 export function mortgageShowcaseProducts(products: CreditProduct[]) {

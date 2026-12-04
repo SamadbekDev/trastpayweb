@@ -2,7 +2,6 @@
 
 import { CardDetailPageConfig } from "@/types/cards";
 import { CARD_VIRTUAL_ONLINE } from "@/data/cardVirtualOnline";
-import { useSiteImage } from "@/components/SiteImagesProvider";
 import CardDetailHero from "./CardDetailHero";
 import {
   FactsSection,
@@ -16,7 +15,6 @@ import "@/i18n";
 
 /** One card (/karty/[id]) in the main page's design. Rendered inside PageShell + PageRoot. */
 export default function CardDetailView({ config }: { config: CardDetailPageConfig }) {
-  const virtualCard = useSiteImage("cards.virtualOnline");
   return (
     <>
       <CardDetailHero config={config} />
@@ -24,7 +22,7 @@ export default function CardDetailView({ config }: { config: CardDetailPageConfi
       <StepsSection title={config.stepsTitle} steps={config.steps} alt />
       <OfficesSection config={config} />
       <SuggestedCardsSection products={config.suggested} alt />
-      <VirtualOnlineSection config={{ ...CARD_VIRTUAL_ONLINE, image: virtualCard }} />
+      <VirtualOnlineSection config={CARD_VIRTUAL_ONLINE} />
       <FaqSection title={config.faqTitle} items={config.faq} alt />
     </>
   );

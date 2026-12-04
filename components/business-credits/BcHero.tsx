@@ -53,7 +53,7 @@ export default function BcHero({ tag, title, text, primary, secondary, stats, im
       }
       aside={
         <aside className="tf-links pg-hero-media">
-          {image ? <img src={image} alt={imageAlt} /> : null}
+          <img src={image} alt={imageAlt} />
           <dl className="pg-facts pg-facts--3">
             {stats.map((s) => (
               <div key={s.label}>

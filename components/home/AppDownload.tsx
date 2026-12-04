@@ -16,6 +16,9 @@ import { DolphinSwim } from "./shared/Dolphin";
 import { Naqsh } from "./shared/Naqsh";
 import { StoreMark } from "@/components/ui/StoreLogos";
 
+/** App screens of Trastpay (two phones) — the default picture of the download block. */
+export const APP_SHOT = "/images/offers/trastpay.webp";
+
 export type AppStore = { id: string; label: string; url: string; platform?: string };
 
 export type AppDownloadData = {
@@ -62,7 +65,7 @@ export function appDownloadFromBanner(
     href: real(b?.primaryHref) || real(fallback?.href) || stores[0]?.url || "https://trastbank.uz/app",
     stores,
     qrText: L(b?.qrText) || fallback?.qrText || t(lang, "scanQr"),
-    image: getMediaUrl(b?.phonesImage) || fallback?.image || "",
+    image: b?.phonesImage?.trim() ? getMediaUrl(b.phonesImage) : fallback?.image || APP_SHOT,
   };
 }
 
@@ -128,7 +131,7 @@ export function AppDownload({ data, id = "hv1-trastpay", alt = false }: { data: 
           <div className="app4__stage" ref={stage} aria-hidden>
             <span className="app4__light" />
             <div className="app4__device">
-              {data.image && <img src={data.image} alt="" />}
+              <img src={data.image} alt="" />
             </div>
           </div>
         </div>

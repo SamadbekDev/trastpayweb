@@ -105,11 +105,9 @@ export default function BcCalculator({
 
   return (
     <section className={cx("relative mt-12 overflow-hidden bg-black lg:mt-[68px]", className)}>
-      {image ? (
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[1440px] -translate-x-1/2 min-[1440px]:block">
-          <Image src={image} alt="" fill unoptimized sizes="1440px" className="object-cover" />
-        </div>
-      ) : null}
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[1440px] -translate-x-1/2 min-[1440px]:block">
+        <Image src={image} alt="" fill unoptimized sizes="1440px" className="object-cover" />
+      </div>
       <div className="pointer-events-none absolute inset-0 min-[1440px]:hidden bg-[radial-gradient(60%_80%_at_80%_100%,#1E9BE8_0%,rgba(7,29,70,0.9)_55%,#04122B_100%)]" />
 
       <div className="relative mx-auto w-full max-w-[1440px] px-4 py-10 md:px-8 lg:px-[92px] lg:py-[50px]">
