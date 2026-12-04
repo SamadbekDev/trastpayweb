@@ -1,6 +1,7 @@
 import type { VacanciesConfig } from "@/types/pageConfig";
 import { fileHref, fileKind, textLines } from "@/utils/cmsText";
 import { Card, DocCard, EmptyNote } from "../ui";
+import { SiteImage } from "@/components/SiteImage";
 
 /** «О банке → Вакансии» (Russian design): the open vacancies of the CMS, or the «no vacancies» note, and the form. */
 export default function VacanciesPage({ vacancies }: { vacancies?: VacanciesConfig }) {
@@ -14,8 +15,7 @@ export default function VacanciesPage({ vacancies }: { vacancies?: VacanciesConf
         <EmptyNote
           solid
           icon={
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src="/images/about-bank/mail.png" alt="" width={34} height={26} className="max-w-none" />
+            <SiteImage id="about.vacanciesMail" alt="" width={34} height={26} className="max-w-none" />
           }
           title="Сейчас открытых вакансий нет"
           className="[&>span:first-child]:w-8"

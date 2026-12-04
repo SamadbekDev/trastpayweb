@@ -1,12 +1,15 @@
+import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 import BcFaq from "../BcFaq";
 import BcHero from "../BcHero";
 import { BcAppBanner } from "../CatalogSections";
 import { BcBlock, BcHowTo, BcRates } from "../TypeBlocks";
 import { BcBeforeAfter, BcRateStairs } from "../TypeSpecific";
-import { DOCS_PENDING, HOWTO_IMAGE, PageFrame, howToSteps } from "./shared";
+import { DOCS_PENDING, PageFrame, howToSteps } from "./shared";
 
 /** Type 6 · Рефинансирование — «Refinans» (Figma «Тип 6»). */
-export default function RefinancePage() {
+export default async function RefinancePage() {
+  const images = await getSiteImages();
+  const img = (id: string) => siteImageUrl(images, id);
   return (
     <PageFrame>
       <BcHero
@@ -20,7 +23,7 @@ export default function RefinancePage() {
           { value: "от 20%", label: "ставка" },
           { value: "до 12 мес.", label: "льготный период" },
         ]}
-        image="/images/business-credits/hero-refinance.jpg"
+        image={img("businessCredits.hero.refinance")}
       />
 
       <BcBlock title="Что изменится после рефинансирования" className="lg:!pt-[74px]">
@@ -64,7 +67,7 @@ export default function RefinancePage() {
           title={"Как перекредитоваться\nв Трастбанке"}
           text="Онлайн-заявка на сайте или в офисе банка"
           cta={{ label: "Оставить заявку", href: "#docs" }}
-          image={HOWTO_IMAGE}
+          image={img("businessCredits.howto")}
           steps={howToSteps({
             1: { text: "Банк проверит текущий кредит и выручку" },
             2: { text: "Можно оставить прежний залог" },

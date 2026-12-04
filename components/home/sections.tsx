@@ -383,7 +383,7 @@ export function Products({ v, lang, decor }: P & { decor?: ReactNode }) {
               </span>
               <h3>{p.label}</h3>
               <span className="tb-tile__more">{t(lang, "more")} →</span>
-              <img className="tb-tile__icon" src={p.icon} alt="" loading="lazy" />
+              {p.icon && <img className="tb-tile__icon" src={p.icon} alt="" loading="lazy" />}
             </Link>
           ))}
         </div>
@@ -722,7 +722,7 @@ export function Offers({ v, lang, decor }: P & { decor?: ReactNode }) {
         <RailTrack rail={rail} className="tb-offers" label={v.offers.title}>
           {slides.map((o) => (
             <Link key={o.id} href={o.href} className="tb-offer" {...tilt}>
-              <img src={o.image} alt="" loading="lazy" />
+              {o.image && <img src={o.image} alt="" loading="lazy" />}
               <div>
                 {o.tag && <span className="tb-badge">{o.tag}</span>}
                 <h3>{o.title}</h3>

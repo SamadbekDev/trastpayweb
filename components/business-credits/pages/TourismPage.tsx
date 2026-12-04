@@ -1,13 +1,16 @@
+import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 import { TrendingUp, Wallet } from "lucide-react";
 import BcFaq from "../BcFaq";
 import BcHero from "../BcHero";
 import { BcAppBanner } from "../CatalogSections";
 import { BcBlock, BcHowTo, BcRates } from "../TypeBlocks";
 import { BcCompensation, BcInfoCards } from "../TypeSpecific";
-import { DOCS_PENDING, HOWTO_IMAGE, PageFrame, howToSteps } from "./shared";
+import { DOCS_PENDING, PageFrame, howToSteps } from "./shared";
 
 /** Type 3 · Отраслевая программа — «Кредит для туризма» (Figma «Тип 3»). */
-export default function TourismPage() {
+export default async function TourismPage() {
+  const images = await getSiteImages();
+  const img = (id: string) => siteImageUrl(images, id);
   return (
     <PageFrame>
       <BcHero
@@ -22,7 +25,7 @@ export default function TourismPage() {
           { value: "≤ 2 ставок ЦБ", label: "ставка" },
           { value: "до 5 лет", label: "компенсация" },
         ]}
-        image="/images/business-credits/hero-tourism.jpg"
+        image={img("businessCredits.hero.tourism")}
       />
 
       <BcBlock title="На что можно взять кредит" className="lg:!pt-[74px]">
@@ -62,7 +65,7 @@ export default function TourismPage() {
           title={"Как получить\nкредит для туризма"}
           text="Онлайн-заявка на сайте или в офисе банка"
           cta={{ label: "Оставить заявку", href: "#docs" }}
-          image={HOWTO_IMAGE}
+          image={img("businessCredits.howto")}
           steps={howToSteps()}
         />
       </div>

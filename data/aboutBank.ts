@@ -33,7 +33,7 @@ export type AbIconName =
   | "circle-equal"
   | "graduation-cap";
 
-/** Hero art: a blue icon tile with rings (most pages) or a picture box cut out of the frame (400×260). */
+/** Hero art: a blue icon tile with rings (most pages) or a picture box (400×260); `picture` is a CMS «Изображения сайта» slot id. */
 export type AbArt = { icon: AbIconName } | { picture: string };
 
 export type AbPage = {
@@ -57,7 +57,6 @@ export const AB_GROUPS: { id: AbGroupId; title: string }[] = [
   { id: "requisites", title: "Реквизиты" },
 ];
 
-const IMG = "/images/about-bank";
 
 export const AB_PAGES: AbPage[] = [
   {
@@ -156,7 +155,7 @@ export const AB_PAGES: AbPage[] = [
     group: "documents",
     title: "Устав банка",
     subtitle: "Действующая редакция устава и изменения к нему.",
-    art: { picture: `${IMG}/hero-ustav.jpg` },
+    art: { picture: "about.hero.ustav" },
   },
   {
     slug: "litsenzii",
@@ -170,7 +169,7 @@ export const AB_PAGES: AbPage[] = [
     group: "documents",
     title: "Правоустанавливающие документы",
     subtitle: "Сведения о юридическом лице и выписка из реестра банков.",
-    art: { picture: `${IMG}/hero-pravoustanavlivayushchie.jpg` },
+    art: { picture: "about.hero.pravoustanavlivayushchie-dokumenty" },
   },
   {
     slug: "antikorruptsiya",
@@ -198,21 +197,21 @@ export const AB_PAGES: AbPage[] = [
     group: "career",
     title: "Вакансии",
     subtitle: "Открытые позиции и анкета для отправки резюме.",
-    art: { picture: `${IMG}/hero-vakansii.jpg` },
+    art: { picture: "about.hero.vakansii" },
   },
   {
     slug: "rekvizity",
     group: "requisites",
     title: "Реквизиты банка",
     subtitle: "Банковские реквизиты головного офиса.",
-    art: { picture: `${IMG}/hero-rekvizity.jpg` },
+    art: { picture: "about.hero.rekvizity" },
   },
   {
     slug: "filialy",
     group: "requisites",
     title: "Офисы и филиалы",
     subtitle: "Адреса и телефоны всех офисов банковских услуг.",
-    art: { picture: `${IMG}/hero-filialy.jpg` },
+    art: { picture: "about.hero.filialy" },
   },
 ];
 

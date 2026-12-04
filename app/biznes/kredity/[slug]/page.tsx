@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import type { ReactNode } from "react";
 import { getHomePageConfig } from "@/api/pageService";
 import PageShell from "@/components/home/PageShell";
 import { PageRoot } from "@/components/home/page/kit";
@@ -13,7 +13,7 @@ import TourismPage from "@/components/business-credits/pages/TourismPage";
 import UnderwriterPage from "@/components/business-credits/pages/UnderwriterPage";
 
 /** Product pages of «Кредиты для бизнеса»: slug → page of its type (Figma «Тип 1…6»). */
-const PAGES: Record<string, { title: string; description: string; Page: ComponentType }> = {
+const PAGES: Record<string, { title: string; description: string; Page: () => Promise<ReactNode> }> = {
   underwriter: {
     title: "Андеррайтер — оборотный кредит для бизнеса",
     description: "Возобновляемая кредитная линия до 10 млрд сум на срок до 36 месяцев для юридических лиц и ИП.",

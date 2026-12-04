@@ -1,13 +1,16 @@
+import { getSiteImages, siteImageUrl } from "@/api/siteImages";
 import { Eye, EyeOff } from "lucide-react";
 import BcFaq from "../BcFaq";
 import BcHero from "../BcHero";
 import { BcAppBanner } from "../CatalogSections";
 import { BcBlock, BcHowTo, BcRates } from "../TypeBlocks";
 import { BcCrossList, BcFactoringScheme, BcOpenClosed } from "../TypeSpecific";
-import { HOWTO_IMAGE, PageFrame, howToSteps } from "./shared";
+import { PageFrame, howToSteps } from "./shared";
 
 /** Type 5 · Факторинг (Figma «Тип 5»). */
-export default function FactoringPage() {
+export default async function FactoringPage() {
+  const images = await getSiteImages();
+  const img = (id: string) => siteImageUrl(images, id);
   return (
     <PageFrame>
       <BcHero
@@ -22,7 +25,7 @@ export default function FactoringPage() {
           { value: "от 2%", label: "дисконт" },
           { value: "без залога", label: "обеспечение" },
         ]}
-        image="/images/business-credits/hero-factoring.jpg"
+        image={img("businessCredits.hero.factoring")}
       />
 
       <BcBlock
@@ -54,7 +57,7 @@ export default function FactoringPage() {
           title={"Как получить\nфакторинг"}
           text="В офисе банка или через электронную платформу"
           cta={{ label: "Оставить заявку", href: "#docs" }}
-          image={HOWTO_IMAGE}
+          image={img("businessCredits.howto")}
           steps={howToSteps({
             0: { text: "В банке или на электронной платформе факторинга" },
             1: { title: "Счёт-фактура", text: "Выставьте счёт-фактуру к оплате" },
