@@ -1,0 +1,127 @@
+/* AI chat launcher: gentle float + soft glow pulse + an occasional icon wiggle. */
+.tb-ai-launcher {
+  animation: tb-ai-float 3.2s ease-in-out infinite, tb-ai-glow 2.4s ease-in-out infinite;
+}
+/* expanding halo ring behind the button */
+.tb-ai-launcher::before,
+.tb-ai-launcher::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--primary, #2d68ff);
+  z-index: -1;
+  opacity: 0;
+  animation: tb-ai-ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.tb-ai-launcher::after { animation-delay: 1.2s; }
+.tb-ai-launcher__icon {
+  animation: tb-ai-wiggle 6s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+/* calm down while the chat is open or on hover */
+.tb-ai-launcher.is-open,
+.tb-ai-launcher:hover { animation-play-state: paused; }
+.tb-ai-launcher.is-open::before,
+.tb-ai-launcher.is-open::after,
+.tb-ai-launcher.is-open .tb-ai-launcher__icon { animation: none; opacity: 0; }
+.tb-ai-launcher.is-open .tb-ai-launcher__icon { opacity: 1; }
+
+@keyframes tb-ai-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes tb-ai-glow {
+  0%, 100% { box-shadow: 0 10px 30px rgba(45, 104, 255, 0.45), 0 0 0 0 rgba(75, 127, 255, 0); }
+  50% { box-shadow: 0 14px 36px rgba(45, 104, 255, 0.6), 0 0 22px 4px rgba(75, 127, 255, 0.55); }
+}
+@keyframes tb-ai-ring {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes tb-ai-wiggle {
+  0%, 82%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-14deg); }
+  88% { transform: rotate(12deg); }
+  91% { transform: rotate(-8deg); }
+  94% { transform: rotate(4deg); }
+}
+
+/* greeting tooltip: pops up from the launcher */
+.tb-ai-hint {
+  transform-origin: 100% 100%;
+  animation: tb-ai-hint-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.tb-ai-hint.is-leaving {
+  animation: tb-ai-hint-out 260ms ease-in both;
+  pointer-events: none;
+}
+@keyframes tb-ai-hint-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tb-ai-hint-out {
+  to { opacity: 0; transform: translateY(6px) scale(0.92); }
+}
+
+/* launcher icon swap (chat ↔ ×) */
+.tb-ai-icon-swap { animation: tb-ai-icon-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes tb-ai-icon-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  to { opacity: 1; transform: none; }
+}
+
+/* chat panel: grows out of the launcher (bottom-right) on desktop, slides up on phones */
+.tb-ai-panel {
+  transform-origin: calc(100% - 28px) calc(100% + 40px);
+  animation: tb-ai-panel-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.tb-ai-panel.is-closing {
+  animation: tb-ai-panel-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+@keyframes tb-ai-panel-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.85); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes tb-ai-panel-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(12px) scale(0.9); }
+}
+/* header, body and composer follow the panel with a short stagger */
+.tb-ai-panel > * { animation: tb-ai-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tb-ai-panel > :nth-child(2) { animation-delay: 60ms; }
+.tb-ai-panel > :nth-child(3) { animation-delay: 120ms; }
+.tb-ai-panel.is-closing > * { animation: none; }
+@keyframes tb-ai-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 639.98px) {
+  .tb-ai-panel { animation-name: tb-ai-sheet-in; }
+  .tb-ai-panel.is-closing { animation-name: tb-ai-sheet-out; }
+}
+@keyframes tb-ai-sheet-in {
+  from { opacity: 0.6; transform: translateY(100%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tb-ai-sheet-out {
+  to { opacity: 0.6; transform: translateY(100%); }
+}
+
+/* new messages fade up */
+.tb-ai-msg { animation: tb-ai-rise 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-ai-hint,
+  .tb-ai-icon-swap,
+  .tb-ai-panel,
+  .tb-ai-panel > *,
+  .tb-ai-msg,
+  .tb-ai-launcher,
+  .tb-ai-launcher::before,
+  .tb-ai-launcher::after,
+  .tb-ai-launcher__icon { animation: none; }
+}

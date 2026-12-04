@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import LangBoot from "@/components/i18n/LangBoot";
+import AiChat from "@/components/chat/AiChat";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -119,6 +120,7 @@ export default function RootLayout({
       <body className="antialiased overflow-x-hidden text-[#08243f] [padding:env(safe-area-inset-top)_env(safe-area-inset-right)_env(safe-area-inset-bottom)_env(safe-area-inset-left)]">
         <LangBoot />
         {children}
+        <AiChat />
       </body>
     </html>
   );
