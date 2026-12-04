@@ -64,6 +64,8 @@ export interface DepositBenefitCard {
   extra?: I18nText;
   extraHref?: string;
   image?: string;
+  /** Icon chosen in CMS (empty = picked from the wording). */
+  icon?: string;
 }
 
 export interface DepositStep {
@@ -154,6 +156,8 @@ export interface DepositDetailPageConfig {
   heroImage: string;
   highlightsTitle?: I18nText;
   highlights: DepositHighlight[];
+  /** «Почему удобно» heading from CMS (empty → the site's default). */
+  benefitsTitle?: I18nText;
   benefits: DepositBenefitCard[];
   stepsTitle: I18nText;
   stepsSubtitle?: I18nText;

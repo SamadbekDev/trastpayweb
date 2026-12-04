@@ -4,6 +4,7 @@ import { CardDetailPageConfig } from "@/types/cards";
 import { CARD_VIRTUAL_ONLINE } from "@/data/cardVirtualOnline";
 import { useSiteImage } from "@/components/SiteImagesProvider";
 import CardDetailHero from "./CardDetailHero";
+import OffersBlock from "@/components/home/OffersBlock";
 import {
   FactsSection,
   FaqSection,
@@ -24,7 +25,8 @@ export default function CardDetailView({ config }: { config: CardDetailPageConfi
       <StepsSection title={config.stepsTitle} steps={config.steps} alt />
       <OfficesSection config={config} />
       <SuggestedCardsSection products={config.suggested} alt />
-      <VirtualOnlineSection config={{ ...CARD_VIRTUAL_ONLINE, image: virtualCard }} />
+      <VirtualOnlineSection config={{ ...CARD_VIRTUAL_ONLINE, ...config.virtualOnline, image: virtualCard }} />
+      <OffersBlock />
       <FaqSection title={config.faqTitle} items={config.faq} alt />
     </>
   );

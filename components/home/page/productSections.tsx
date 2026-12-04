@@ -13,6 +13,7 @@ import { getMediaUrl } from "@/utils/mediaHelper";
 import { useTween } from "../shared/motion";
 import { SuggestRail } from "../shared/Rail";
 import { statLabels } from "./catalogText";
+import { cardIcon } from "./benefitIcon";
 import { CardGrid, Checks, Chips, DocList, Faq, Icon, PageSection, SmartLink, TileCard, vars } from "./kit";
 
 /*
@@ -27,24 +28,7 @@ function useT() {
   return { lang, t: (v: Txt) => getLocalizedText(v, lang) };
 }
 
-const HIGHLIGHT_ICONS: Record<string, string> = {
-  percent: "percent",
-  rate: "percent",
-  calendar: "calendar",
-  term: "calendar",
-  clock: "clock",
-  wallet: "wallet",
-  money: "wallet",
-  amount: "wallet",
-  card: "card",
-  shield: "shield",
-  globe: "globe",
-  phone: "phone2",
-  mobile: "phone2",
-  bolt: "bolt",
-};
-
-/** Key figures of the product (rate, term, amount…). */
+/** Key figures of the product (rate, term, amount…); icon chosen in CMS, else matching the wording. */
 export function FactsSection({ title, items, alt }: { title?: Txt; items: DepositHighlight[]; alt?: boolean }) {
   const { lang, t } = useT();
   if (!items?.length) return null;
@@ -52,31 +36,32 @@ export function FactsSection({ title, items, alt }: { title?: Txt; items: Deposi
     <PageSection alt={alt} tight eyebrow={pickText(lang, "Условия", "Shartlar", "Terms")} title={t(title) || pickText(lang, "Главное о продукте", "Mahsulot haqida asosiysi", "Key facts")}>
       <CardGrid cols={items.length >= 4 ? 4 : 3}>
         {items.map((h, i) => (
-          <TileCard key={h.id} index={i} icon={HIGHLIGHT_ICONS[h.icon] ?? "check"} title={t(h.value)} text={t(h.label)} />
+          <TileCard key={h.id} index={i} icon={cardIcon(h.icon, t(h.value), t(h.label))} title={t(h.value)} text={t(h.label)} />
         ))}
       </CardGrid>
     </PageSection>
   );
 }
 
-/** Benefit cards (pictures from the CMS when set). */
-export function BenefitsSection({ items, alt }: { items: DepositDetailPageConfig["benefits"]; alt?: boolean }) {
+/** «Почему удобно»: the same title and tiles as a credit page's «Почему удобно» — an icon matching the wording, title, text; no picture, no link. Heading from CMS. */
+export function BenefitsSection({ title, items, alt }: { title?: Txt; items: DepositDetailPageConfig["benefits"]; alt?: boolean }) {
   const { lang, t } = useT();
   if (!items?.length) return null;
   return (
-    <PageSection alt={alt} side={alt ? "left" : "right"} eyebrow={pickText(lang, "Преимущества", "Afzalliklar", "Benefits")} title={pickText(lang, "Почему это удобно", "Nega bu qulay", "Why it is convenient")}>
+    <PageSection
+      alt={alt}
+      side={alt ? "left" : "right"}
+      eyebrow={pickText(lang, "Преимущества", "Afzalliklar", "Benefits")}
+      title={t(title) || pickText(lang, "Почему удобно", "Nega qulay", "Why it is convenient")}
+    >
       <CardGrid cols={items.length === 4 ? 4 : items.length === 2 ? 2 : 3}>
         {items.map((b, i) => (
           <TileCard
             key={b.id}
             index={i}
-            icon="check"
-            image={b.image ? getMediaUrl(b.image) : undefined}
-            imageFit="contain"
-            href={b.extra && b.extraHref ? b.extraHref : undefined}
+            icon={cardIcon(b.icon, t(b.title), t(b.description))}
             title={t(b.title)}
             text={t(b.description)}
-            more={b.extra ? t(b.extra) : undefined}
           />
         ))}
       </CardGrid>
@@ -468,8 +453,13 @@ export function VirtualOnlineSection({ config, alt }: { config?: CardVirtualOnli
     >
       <div className={image ? "tf-grid tf-grid--2" : undefined} style={{ alignItems: "stretch" }}>
         {image ? (
-          <div className="pg-panel" data-rv style={{ padding: 0, overflow: "hidden", minHeight: 280, display: "grid", placeItems: "center" }}>
-            <img src={image} alt="" style={{ maxWidth: "100%", maxHeight: 360, objectFit: "contain" }} />
+          <div className="pg-panel" data-rv style={{ position: "relative", padding: 0, overflow: "hidden", minHeight: 320 }}>
+            {/* covers the whole panel (as tall as the steps column); edges may be cropped */}
+            <img
+              src={image}
+              alt=""
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+            />
           </div>
         ) : null}
         <div data-rv style={vars({ "--i": 1 })}>

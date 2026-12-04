@@ -175,7 +175,7 @@ export default function Home({ config }: { config: HomePageConfig }) {
         decor={<Naqsh kind="mandala" side="right" />}
         resultDecor={<DolphinSwim className="dsw--calc dsw--reverse" />}
       />
-      <Offers v={v} lang={lang} decor={<DolphinEmblem className="de--offers" />} />
+      <Offers offers={v.offers} lang={lang} decor={<DolphinEmblem className="de--offers" />} />
       <AppDownload data={app} />
       <DolphinDive />
     </div>

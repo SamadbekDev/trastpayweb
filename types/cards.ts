@@ -61,7 +61,8 @@ export interface CardBreadcrumb {
 export interface CardVirtualOnlineConfig {
   title: I18nText;
   subtitle: I18nText;
-  image: string;
+  /** Not sent by the API: the picture is the site-images slot «cards.virtualOnline». */
+  image?: string;
   stepsTitle: I18nText;
   steps: DepositStep[];
   ctaText: I18nText;
@@ -84,5 +85,7 @@ export interface CardDetailPageConfig extends OfficesMapConfig {
   suggested: CardProduct[];
   faqTitle: I18nText;
   faq: DepositFaqItem[];
+  /** «Виртуальная карта онлайн» texts from CMS «Карты» (missing on an older API → site defaults). */
+  virtualOnline?: CardVirtualOnlineConfig;
   footer?: FooterConfig;
 }
