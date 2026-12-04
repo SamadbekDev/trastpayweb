@@ -140,13 +140,13 @@ export async function getPageSection(key: PageSectionKey): Promise<Record<string
   return parseContentResponse<Record<string, unknown>>(res, key);
 }
 
-/** Shared mobile app banner across product & transfer pages. */
 /** «Предложения для вас» (CMS offers): shared by the home page and the product pages. */
 export async function getOffers(): Promise<OffersConfig> {
   const res = await apiFetch("/content/published/offers");
   return parseContentResponse<OffersConfig>(res, "предложения");
 }
 
+/** Shared mobile app banner across product & transfer pages. */
 export async function getAppBanner(): Promise<AppBannerConfig> {
   const res = await apiFetch("/content/published/app-banner");
   return parseContentResponse<AppBannerConfig>(res, "баннер приложения");
