@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "ЧАБ «Трастбанк» — Частный акционерный банк Узбекистана",
+    default: "ЧАБ «Трастбанк» — Частный акционерный банк Узбекистана.",
     template: "%s | ЧАБ «Трастбанк»",
   },
   description:
