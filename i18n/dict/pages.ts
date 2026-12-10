@@ -9,6 +9,9 @@ export const PAGES_DICT: Dict = {
   "Все": { uz: "Barchasi", en: "All" },
   "Все новости": { uz: "Barcha yangiliklar", en: "All news" },
   "Другие новости": { uz: "Boshqa yangiliklar", en: "More news" },
+  "Страницы новостей": { uz: "Yangiliklar sahifalari", en: "News pages" },
+  "Назад": { uz: "Oldingi", en: "Previous" },
+  "Далее": { uz: "Keyingi", en: "Next" },
   "Новость не найдена": { uz: "Yangilik topilmadi", en: "News item not found" },
   // vacancies / documents (CMS)
   "Открытые вакансии": { uz: "Bo‘sh ish o‘rinlari", en: "Open vacancies" },

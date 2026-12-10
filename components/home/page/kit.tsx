@@ -219,6 +219,73 @@ export function Chips<T extends string>({
   );
 }
 
+/** Page numbers with "…" gaps: 1 … 4 5 6 … 12 */
+function pageList(page: number, total: number): (number | "gap")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const out: (number | "gap")[] = [1];
+  const from = Math.max(2, Math.min(page - 1, total - 4));
+  const to = Math.min(total - 1, Math.max(page + 1, 5));
+  if (from > 2) out.push("gap");
+  for (let p = from; p <= to; p++) out.push(p);
+  if (to < total - 1) out.push("gap");
+  out.push(total);
+  return out;
+}
+
+/** Numbered pager under a list; hidden when everything fits on one page. */
+export function Pagination({
+  page,
+  total,
+  onChange,
+  label,
+  prevLabel,
+  nextLabel,
+  summary,
+}: {
+  page: number;
+  total: number;
+  onChange: (page: number) => void;
+  label: string;
+  prevLabel: string;
+  nextLabel: string;
+  /** e.g. "Showing 10 of 45" — shown on the right */
+  summary?: string;
+}) {
+  if (total <= 1) return null;
+  return (
+    <nav className="pg-paging" aria-label={label}>
+      <button type="button" className="pg-paging__step is-prev" disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label={prevLabel}>
+        <Icon name="chevronR" size={16} />
+        <span>{prevLabel}</span>
+      </button>
+      <div className="pg-paging__pages">
+        {pageList(page, total).map((p, i) =>
+          p === "gap" ? (
+            <span key={`g${i}`} className="pg-paging__gap" aria-hidden="true">
+              …
+            </span>
+          ) : (
+            <button
+              key={p}
+              type="button"
+              className={`pg-paging__num${p === page ? " is-active" : ""}`}
+              aria-current={p === page ? "page" : undefined}
+              onClick={() => onChange(p)}
+            >
+              {p}
+            </button>
+          ),
+        )}
+      </div>
+      <button type="button" className="pg-paging__step is-next" disabled={page >= total} onClick={() => onChange(page + 1)} aria-label={nextLabel}>
+        <span>{nextLabel}</span>
+        <Icon name="chevronR" size={16} />
+      </button>
+      {summary && <span className="pg-paging__summary">{summary}</span>}
+    </nav>
+  );
+}
+
 /** Glass card of numbered quick links (right side of the hero). */
 export function QuickLinks({ title, items, k }: { title?: string; items: HeroLink[]; k?: string }) {
   if (!items.length) return null;
@@ -332,10 +399,13 @@ export function TileCard({
   more,
   children,
   auto,
+  textLines,
 }: {
   href?: string;
   onClick?: () => void;
   index: number;
+  /** cut the text after N lines with "…" */
+  textLines?: number;
   icon?: string;
   /** a picture on top of the card instead of the icon */
   image?: string;
@@ -364,7 +434,23 @@ export function TileCard({
         </span>
       )}
       <h3>{title}</h3>
-      {text && <div className="tf-card__text">{text}</div>}
+      {text && (
+        <div
+          className="tf-card__text"
+          style={
+            textLines
+              ? {
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  WebkitLineClamp: textLines,
+                  overflow: "hidden",
+                }
+              : undefined
+          }
+        >
+          {text}
+        </div>
+      )}
       {children}
       {more && <span className="tf-card__more">{more}</span>}
     </>

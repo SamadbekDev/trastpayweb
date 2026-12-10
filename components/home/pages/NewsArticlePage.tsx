@@ -110,6 +110,7 @@ function Article({ id, initialConfig }: { id: string; initialConfig: HomePageCon
                 href={newsHref(n)}
                 title={L(n.title)}
                 text={L(n.summary) || undefined}
+                textLines={3}
                 more={t("Подробнее")}
               />
             ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useLang } from "@/hooks/useLang";
 import useHomePageConfig from "@/hooks/useHomePageConfig";
 import { tr, trDeep } from "@/i18n/tr";
@@ -13,7 +13,15 @@ import { getMediaUrl } from "@/utils/mediaHelper";
 import { NEWS_TYPES, newsHref, newsType } from "@/utils/news";
 import { splitDate } from "../shared/text";
 import StaticPage, { SectionMaterials } from "../page/StaticPage";
-import { CardGrid, Chips, Faq, GridSkeleton, HeroFacts, PageHero, PageSection, TileCard } from "../page/kit";
+import { CardGrid, Chips, Faq, GridSkeleton, HeroFacts, PageHero, PageSection, Pagination, TileCard } from "../page/kit";
+
+const PAGE_SIZE = 10;
+
+function showingText(lang: string, shown: number, total: number) {
+  if (lang === "uz") return `${total} tadan ${shown} tasi ko‘rsatilmoqda`;
+  if (lang === "en") return `Showing ${shown} of ${total} results`;
+  return `Показано ${shown} из ${total}`;
+}
 
 /** /press-tsentr — the CMS news (filtered by type), each opening its own page, and the FAQ. */
 export default function PressCenterPage({ initialConfig }: { initialConfig: HomePageConfig | null }) {
@@ -39,10 +47,24 @@ function PressCenter({ initialConfig }: { initialConfig: HomePageConfig | null }
   const t = (x: string) => tr(lang, x, PAGES_DICT, UI_DICT);
   const faq = trDeep(lang, PRESS_FAQ_RU, PAGES_DICT, UI_DICT);
   const { config, loading } = useHomePageConfig(initialConfig);
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilterState] = useState<Filter>("all");
+  const [page, setPage] = useState(1);
+  const listTop = useRef<HTMLDivElement>(null);
 
   const all = useMemo(() => config?.news?.items ?? [], [config]);
   const items = useMemo(() => (filter === "all" ? all : all.filter((n) => newsType(n) === filter)), [all, filter]);
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const current = Math.min(page, totalPages);
+  const pageItems = items.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+
+  const setFilter = (f: Filter) => {
+    setFilterState(f);
+    setPage(1);
+  };
+  const goToPage = (p: number) => {
+    setPage(p);
+    listTop.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const count = (f: Filter) => (f === "all" ? all.length : all.filter((n) => newsType(n) === f).length);
   const filters: Filter[] = ["all", ...NEWS_TYPES.filter((f) => count(f) > 0)];
 
@@ -59,11 +81,13 @@ function PressCenter({ initialConfig }: { initialConfig: HomePageConfig | null }
       />
 
       <PageSection eyebrow={t("Пресс-центр")} title={t(FILTER_LABEL[filter])}>
+        <div ref={listTop} style={{ scrollMarginTop: 120 }} />
         {loading && !all.length ? (
           <GridSkeleton />
         ) : (
-          <CardGrid k={`${filter}-${lang}`}>
-            {items.map((item, i) => {
+          <>
+          <CardGrid k={`${filter}-${current}-${lang}`}>
+            {pageItems.map((item, i) => {
               const date = splitDate(item.date, lang).full;
               return (
                 <TileCard
@@ -74,6 +98,7 @@ function PressCenter({ initialConfig }: { initialConfig: HomePageConfig | null }
                   href={newsHref(item)}
                   title={getLocalizedText(item.title, lang)}
                   text={getLocalizedText(item.summary, lang) || undefined}
+                  textLines={3}
                   more={t("Подробнее")}
                 >
                   <span className="tf-card__meta">
@@ -88,6 +113,16 @@ function PressCenter({ initialConfig }: { initialConfig: HomePageConfig | null }
               );
             })}
           </CardGrid>
+          <Pagination
+            page={current}
+            total={totalPages}
+            onChange={goToPage}
+            label={t("Страницы новостей")}
+            prevLabel={t("Назад")}
+            nextLabel={t("Далее")}
+            summary={showingText(lang, pageItems.length, items.length)}
+          />
+          </>
         )}
       </PageSection>
 
